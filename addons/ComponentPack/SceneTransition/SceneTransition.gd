@@ -7,7 +7,7 @@ signal transition_started
 ## Emitted the exact moment the transition animation completes.
 signal transition_finished
 
-## The [Control] Node that will play the transition, usally a full rect [ColorRect].
+## The [Control] Node that will play the transition, usually a full rect [ColorRect].
 @export var target:Control
 
 ## The total duration of the transition animation in seconds.
@@ -41,7 +41,7 @@ func transition_in() -> void:
 	_animate_transition(1.1, 0.0)
 
 func _animate_transition(start_val: float, end_val: float) -> void:
-	if material: # Add the matireial to the target
+	if material: # Add the matirial to the target
 		target.material = material
 		
 	var mat: ShaderMaterial = target.material as ShaderMaterial

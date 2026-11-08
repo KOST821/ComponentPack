@@ -9,19 +9,20 @@ uniform float edge_thickness : hint_range(0.0, 0.1) = 0.02;
 uniform vec4 edge_color : source_color = vec4(1.0, 0.5, 0.0, 1.0);
 
 void fragment() {
-    // Read the noise value at the current UV coordinate
     float noise_val = texture(noise_texture, UV).r;
     
-    // If the noise value is below the progress, make it transparent
-    if (noise_val < progress) {
+    // Expand the progress bounds to safely swallow exactly 0.0 and 1.0 pixels
+    float threshold = progress * (1.0 + edge_thickness * 2.0) - edge_thickness;
+    
+    // Everything ahead of the expanded threshold is discarded
+    if (noise_val > threshold) {
         discard;
     }
     
-    // Optional: Draw the glowing edge right at the threshold
-    if (noise_val < progress + edge_thickness) {
+    // Draw the glowing edge if we are just behind the threshold
+    if (noise_val > threshold - edge_thickness) {
         COLOR = edge_color;
     } else {
-        // Keep the original color of the ColorRect (usually black for a standard screen fade)
         COLOR = COLOR; 
     }
 }
