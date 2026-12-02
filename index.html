@@ -1,3 +1,17 @@
+<!--   COMPONENT MANAGER
+
+   This is the main HTML page for the Component Pack documentation manager.
+   It displays a sidebar with a searchable list of components and their
+   sections, and an iframe that loads the selected component's documentation.
+
+   The manager does not automatically discover component files; it relies on
+   the COMPONENTS registry defined below. Add new entries to register more
+   components.
+
+   The manager and component documents must be served from the same origin
+   (for example, both opened from a local web server) in order to read the
+   headings from the embedded iframe. Otherwise, only the component name will
+   be shown in the sidebar without its sections.-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
