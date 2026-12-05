@@ -1,696 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Page title dynamically updates from the COMPONENT config object below -->
-  <title id="page-title">Gravity — Component Docs</title>
-  <style>
-    /* =========================================================================
-       1. THEME & LAYOUT TOKENS
-       Mirrors Godot Docs' dark slate sidebar + high-contrast content column.
-       Change hex colors here to re-theme your entire asset pack docs at once.
-       ========================================================================= */
-    :root {
-      --bg-main: #232629;          /* Main reading background */
-      --bg-sidebar: #1b1d20;       /* Left navigation sidebar background */
-      --bg-card: #2c2e2f;          /* Elevated surface for tables & blocks */
-      --bg-code: #181a1c;          /* Code block & inline code background */
-      --bg-pill: #32373d;          /* Inline parameter / symbol pill background */
-      --border: #383e45;           /* Subtle divider line */
-      --text-main: #e6e9ef;        /* Primary body copy */
-      --text-muted: #9aa3ad;       /* Secondary labels & metadata */
-      --accent: #68b0ff;           /* Godot-style sky blue links & highlights */
-      --accent-soft: rgba(104, 176, 255, 0.12);
-      --type-color: #8ce0b8;       /* Type name accent (float, Node, etc.) */
-      --sidebar-w: 260px;          /* Left sidebar width on desktop */
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-      --font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.65;
-      background: var(--bg-main);
-      color: var(--text-main);
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* =========================================================================
-       2. LEFT SIDEBAR (Matches Godot Docs section navigation)
-       ========================================================================= */
-    .sidebar {
-      width: var(--sidebar-w);
-      flex-shrink: 0;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
-      padding: 20px 16px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .sidebar-class {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 0 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-group-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin: 14px 0 6px;
-    }
-
-    .nav-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .nav-list a {
-      display: block;
-      padding: 5px 8px;
-      border-radius: 5px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 13.5px;
-    }
-
-    .nav-list a:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* =========================================================================
-       3. MAIN CONTENT AREA (Class Header, Tables, Descriptions & Code)
-       ========================================================================= */
-    .content {
-      flex: 1;
-      max-width: 920px;
-      padding: 32px 40px 80px;
-    }
-
-    .class-header h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      line-height: 1.2;
-    }
-
-    .meta-line {
-      margin: 4px 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .meta-line strong {
-      color: var(--text-main);
-    }
-
-    .inheritance-separator {
-      color: var(--text-muted);
-      padding: 0 3px;
-    }
-
-    .brief-summary {
-      margin: 14px 0 24px;
-      padding: 12px 16px;
-      background: var(--bg-card);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 6px 6px 0;
-      font-size: 15px;
-    }
-
-    h2.section-heading {
-      font-size: 22px;
-      margin: 36px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h3.item-heading {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      margin: 24px 0 8px;
-      color: var(--accent);
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Inline code & Godot-like parameter pills */
-    code.inline-code {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      background: var(--bg-code);
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-
-    span.param-pill {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-      background: var(--bg-pill);
-      color: #f3f6fa;
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1px solid #474f58;
-    }
-
-    span.type-tag {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      color: var(--type-color);
-    }
-
-    /* Reference tables (Properties, Methods, Signals) */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      font-size: 14px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: rgba(0, 0, 0, 0.2);
-      font-weight: 600;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Code blocks + Copy button */
-    .code-block {
-      position: relative;
-      margin: 14px 0 22px;
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .code-block pre {
-      margin: 0;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #e6e9ef;
-    }
-
-    .copy-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--bg-pill);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .note-box {
-      margin: 12px 0 18px;
-      padding: 10px 14px;
-      background: rgba(28, 90, 156, 0.2);
-      border-left: 3px solid var(--accent);
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .warning-box {
-      margin: 12px 0 18px;
-      padding: 10px 14px;
-      background: rgba(156, 50, 50, 0.2);
-      border-left: 3px solid #e57373;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .tip-box {
-      margin: 12px 0 18px;
-      padding: 10px 14px;
-      background: rgba(50, 130, 85, 0.18);
-      border-left: 3px solid #70c99a;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .empty-msg {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    @media (max-width: 820px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .content {
-        padding: 24px 18px 60px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./Assets/docs_theme_revise.css">
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css">
+  <title>One Time Animation Sprite 2D - Component Docs</title>
 </head>
+
 <body>
-  <!-- =========================================================================
-       SIDEBAR SHELL: Populated automatically by the script at the bottom.
-       Duplicate this HTML file per component or expand it into a multi-page kit.
-       ========================================================================= -->
-  <aside class="sidebar" aria-label="Class Sections">
-    <div class="brand">Component Pack Docs</div>
-    <div id="sidebar-class-name" class="sidebar-class">One Time Animation Sprite 2D</div>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">
+      One Time Animation Sprite 2D
+    </h1>
+    <br />
 
-    <div class="nav-group-title">Sections</div>
-    <ul id="sidebar-nav" class="nav-list"></ul>
-  </aside>
+    <p class="inherit">
+      <strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html">
+        CanvasItem</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+    <br />
 
-  <!-- =========================================================================
-       MAIN DOCS CONTAINER: Rendered dynamically from COMPONENT below.
-       ========================================================================= -->
-  <main id="docs-root" class="content"></main>
+    <p class="inherit">
+      Plays an animation once and then removes itself (or an other node).
+    </p>
 
-  <script>
-    /* =========================================================================
-       To document another component:
-         1. Copy this file (e.g., `loot_pull-docs.html` or `marble_bag-docs.html`).
-         2. Edit ONLY the `COMPONENT` object below.
-         3. Set `inherits` to an array ordered direct parent -> root parent.
-            Each entry is { name: "ClassName", url: "https://..." }.
-         4. Inside text fields, you can use lightweight tokens:
-              - {p:varName}  -> renders a Godot-style parameter/var pill (e.g. delta)
-              - {c:Code}     -> renders inline code (e.g. 0.0)
-              - {t:float}    -> renders a typed highlight (e.g. float)
-              - {link:Label|https://...} -> renders a clickable link
-       ========================================================================= */
-    const COMPONENT = {
-      name: "One Time Animation Sprite 2D",
-      // List the inheritance chain from the component's direct parent to its root parent.
-      // Each entry can have its own Godot documentation URL. Use [] for no parent.
-      inherits: [
-        {
-          name: "AnimatedSprite2D",
-          url: "https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html"
-        },
+    <!-- Description -->
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">
+      The <b>One Time Animation Sprite 2D</b> component is used to play an animation once and then remove itself (or
+      another node) from the scene.
+      This is useful for temporary effects or animations that should not persist in the scene after they have completed.
+    </p>
 
-        {
-          name:"Node2D",
-          url:"https://docs.godotengine.org/en/stable/classes/class_node2d.html"
-        },
+    <!-- Properties -->
+    <h2 class="component-title" id="properties">Properties</h2>
 
-        {
-          name: "CanvasItem",
-          url: "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html"
-        },
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default Value</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-node_to_delete">
+              Node To Delete
+            </a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+              Node
+            </a></td>
+          <td><code>
+            self
+          </code></td>
+          <td>
+            The node that will be deleted after the animation finishes.
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-        {
-          name: "Node",
-          url: "https://docs.godotengine.org/en/stable/classes/class_node.html"
-        },
+    <h2 class="component-title" id="property-description">
+      Property Description
+    </h2>
 
-        {
-          name: "Object",
-          url: "https://docs.godotengine.org/en/stable/classes/class_object.html"
-        }
-      ],
+    <h3 class="detail-description-title" id="property-node_to_delete">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &nbsp;node_to_delete&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        self
+      </span>
+    </h3>
+    <p class="values-explanation">
+      The node that will be deleted after the animation finishes. By default, it is set to delete itself <i>(the One
+        Time Animation Player node)</i>.
+    </p>
 
-      inheritedBy: "None (leaf component node)",
-      brief: "Plays an animation once and then removes itself (or an other node).",
+    <div class="note">
+      Looping animations will not trigger the deletion of the node, as they do not finish.
+    </div>
 
-      // Detailed paragraphs under "## Description"
-      description: [
-        "Attach {b:One Time Animation Sprite 2D} as a child of a {link:Node2D|https://docs.godotengine.org/en/stable/classes/class_node2d.html}, then when the animation is finished; the node will remove itself (or an other node).",
-        {
-          type: "note",
-          text: "Looping animations are not finishing so they will not remove the node."
-        }
-      ],
+  </main>
 
-      // Inspector / script properties table + detailed descriptions below
-      properties: [
-        {
-          name: "node_to_delete",
-          type: "Node",
-          typeUrl: "https://docs.godotengine.org/en/stable/classes/class_node.html",
-          defaultValue: "self",
-          shortDesc: "The node to delete when the animation is finished.",
-          details: [
-            "This property allows you to specify which node should be deleted when the animation finishes. By default, it is set to {link:self|https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#self}, meaning the One Time Animation Sprite 2D node will delete itself. You can set it to any other node in the scene tree if you want a different node to be removed instead."
-          ]
-        }
-      ],
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
 
-      // Signals (leave as [] if the component has no signals)
-      signals: [],
-
-      // Public methods table + detailed parameter/behavior descriptions below
-      methods: [],
-
-      // Usage examples (Basic Use & Advanced Use)
-      examples: [
-        {
-          title: "Basic Use",
-          text: "Attach a {b:One Time Animation Sprite 2D} node to your {link:Node2D|https://docs.godotengine.org/en/stable/classes/class_node2d.html}, assign an {link:Animation|https://docs.godotengine.org/en/stable/classes/class_animation.html} in the Inspector, run the animation when needed with the {c:play()} method.",
-        }
-      ]
-    };
-
-    /* =========================================================================
-       RENDER ENGINE (Converts `COMPONENT` data into HTML safely)
-       You usually do NOT need to edit below this line when duplicating files.
-       ========================================================================= */
-
-    // Escape raw HTML first so special characters don't break layout tags
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // Format lightweight inline tokens ({p:...}, {c:...}, {t:...}, {link:Text|URL}, {b:...})
-    function formatText(raw) {
-      let out = escapeHtml(raw);
-      out = out.replace(/\{p:([^}]+)\}/g, '<span class="param-pill">$1</span>');
-      out = out.replace(/\{c:([^}]+)\}/g, '<code class="inline-code">$1</code>');
-      out = out.replace(/\{t:([^}]+)\}/g, '<span class="type-tag">$1</span>');
-      out = out.replace(/\{b:([^}]+)\}/g, '<strong>$1</strong>');
-      out = out.replace(
-        /\{link:([^|}]+)\|([^}]+)\}/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-      );
-      return out;
-    }
-
-    // Create a slug ID for anchor links in the sidebar
-    function slugify(text) {
-      return String(text)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-    }
-
-    // Render a type cell (linked to Godot docs if a URL is provided)
-    function renderType(typeName, url) {
-      if (!typeName) return '<span class="empty-msg">void</span>';
-      if (url) {
-        return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><code class="inline-code">${escapeHtml(typeName)}</code></a>`;
-      }
-      return `<code class="inline-code">${escapeHtml(typeName)}</code>`;
-    }
-
-    // Render an inheritance chain such as Child < Parent < Grandparent < Object.
-    // `inherits` is an array so every ancestor can have its own link.
-    function renderInheritance(chain) {
-      if (!Array.isArray(chain) || chain.length === 0) {
-        return '<span class="empty-msg">None</span>';
-      }
-
-      return chain.map((ancestor, index) => {
-        const name = typeof ancestor === "string" ? ancestor : ancestor.name;
-        const url = typeof ancestor === "string" ? "" : ancestor.url;
-        const rendered = renderType(name, url);
-        const separator = index < chain.length - 1 ? ' <span class="inheritance-separator">&lt;</span> ' : '';
-        return rendered + separator;
-      }).join("");
-    }
-
-    function renderDocs() {
-      document.getElementById("page-title").textContent = `${COMPONENT.name} — Component Docs`;
-      document.getElementById("sidebar-class-name").textContent = COMPONENT.name;
-
-      const navList = document.getElementById("sidebar-nav");
-      const root = document.getElementById("docs-root");
-      const navItems = [];
-
-      // 1. Class Header & Brief Summary (mirrors Godot Docs top block)
-      let html = `
-        <header class="class-header">
-          <h1>${escapeHtml(COMPONENT.name)}</h1>
-          <p class="meta-line"><strong>Inherits:</strong> ${renderInheritance(COMPONENT.inherits)}</p>
-          <p class="meta-line"><strong>Inherited By:</strong> ${formatText(COMPONENT.inheritedBy || "None")}</p>
-          <div class="brief-summary">${formatText(COMPONENT.brief)}</div>
-        </header>
-      `;
-
-      // 2. Description Section
-      html += `<h2 id="description" class="section-heading">Description</h2>`;
-      navItems.push({ label: "Description", href: "#description" });
-      for (const block of COMPONENT.description || []) {
-        // Backward compatibility: plain strings are treated as paragraphs.
-        if (typeof block === "string") {
-          html += `<p>${formatText(block)}</p>`;
-          continue;
-        }
-
-        const text = formatText(block.text || "");
-        switch (block.type) {
-          case "paragraph":
-          default:
-            html += `<p>${text}</p>`;
-            break;
-          case "note":
-            html += `<div class="note-box"><strong>Note:</strong> ${text}</div>`;
-            break;
-          case "warning":
-            html += `<div class="warning-box"><strong>Warning:</strong> ${text}</div>`;
-            break;
-          case "tip":
-            html += `<div class="tip-box"><strong>Tip:</strong> ${text}</div>`;
-            break;
-        }
-      }
-
-      // 3. Properties Summary Table
-      html += `<h2 id="properties" class="section-heading">Properties</h2>`;
-      navItems.push({ label: "Properties", href: "#properties" });
-      if ((COMPONENT.properties || []).length === 0) {
-        html += `<p class="empty-msg">No exported properties.</p>`;
-      } else {
-        html += `
-          <table>
-            <thead>
-              <tr>
-                <th>Type</th>
-                <th>Property</th>
-                <th>Default</th>
-                <th>Summary</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-        for (const prop of COMPONENT.properties) {
-          html += `
-            <tr>
-              <td>${renderType(prop.type, prop.typeUrl)}</td>
-              <td><a href="#prop-${slugify(prop.name)}"><center>${escapeHtml(prop.name)}</a></td>
-              <td><center><code class="inline-code">${escapeHtml(prop.defaultValue)}</code></center></td>
-              <td>${formatText(prop.shortDesc)}</td>
-            </tr>
-          `;
-        }
-        html += `</tbody></table>`;
-      }
-
-      // 4. Methods Summary Table
-      html += `<h2 id="methods" class="section-heading">Methods</h2>`;
-      navItems.push({ label: "Methods", href: "#methods" });
-      if ((COMPONENT.methods || []).length === 0) {
-        html += `<p class="empty-msg">No public methods.</p>`;
-      } else {
-        html += `
-          <table>
-            <thead>
-              <tr>
-                <th>Return</th>
-                <th>Signature</th>
-                <th>Summary</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-        for (const m of COMPONENT.methods) {
-          const anchorId = `method-${slugify(m.signature)}`;
-          html += `
-            <tr>
-              <td>${renderType(m.returnType, m.returnTypeUrl)}</td>
-              <td><a href="#${anchorId}"><code class="inline-code">${escapeHtml(m.signature)}</code></a></td>
-              <td>${formatText(m.shortDesc)}</td>
-            </tr>
-          `;
-        }
-        html += `</tbody></table>`;
-      }
-
-      // 5. Signals Summary Table
-      html += `<h2 id="signals" class="section-heading">Signals</h2>`;
-      navItems.push({ label: "Signals", href: "#signals" });
-      if ((COMPONENT.signals || []).length === 0) {
-        html += `<p class="empty-msg">No signals emitted.</p>`;
-      } else {
-        html += `
-          <table>
-            <thead>
-              <tr>
-                <th>Signal</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-        `;
-        for (const sig of COMPONENT.signals) {
-          html += `
-            <tr>
-              <td><code class="inline-code">${escapeHtml(sig.signature)}</code></td>
-              <td>${formatText(sig.description)}</td>
-            </tr>
-          `;
-        }
-        html += `</tbody></table>`;
-      }
-
-      // 6. Property Descriptions (mirrors Godot Docs bottom property breakdown)
-      if ((COMPONENT.properties || []).length > 0) {
-        html += `<h2 id="property-descriptions" class="section-heading">Property Descriptions</h2>`;
-        navItems.push({ label: "Property Descriptions", href: "#property-descriptions" });
-        for (const prop of COMPONENT.properties) {
-          html += `<h3 id="prop-${slugify(prop.name)}" class="item-heading">${renderType(prop.type, prop.typeUrl)} ${escapeHtml(prop.name)} = <code class="inline-code">${escapeHtml(prop.defaultValue)}</code></h3>`;
-          for (const d of prop.details || []) {
-            html += `<p>${formatText(d)}</p>`;
-          }
-          if (prop.note) {
-            html += `<div class="note-box"><strong>Note:</strong> ${formatText(prop.note)}</div>`;
-          }
-        }
-      }
-
-      // 7. Method Descriptions (mirrors Godot Docs bottom method breakdown)
-      if ((COMPONENT.methods || []).length > 0) {
-        html += `<h2 id="method-descriptions" class="section-heading">Method Descriptions</h2>`;
-        navItems.push({ label: "Method Descriptions", href: "#method-descriptions" });
-        for (const m of COMPONENT.methods) {
-          const anchorId = `method-${slugify(m.signature)}`;
-          html += `<h3 id="${anchorId}" class="item-heading">${renderType(m.returnType, m.returnTypeUrl)} ${escapeHtml(m.signature)}</h3>`;
-          for (const d of m.details || []) {
-            html += `<p>${formatText(d)}</p>`;
-          }
-          if ((m.params || []).length > 0) {
-            html += `<ul class="nav-list">`;
-            for (const p of m.params) {
-              html += `<li>${formatText(p)}</li>`;
-            }
-            html += `</ul>`;
-          }
-          if (m.note) {
-            html += `<div class="note-box"><strong>Note:</strong> ${formatText(m.note)}</div>`;
-          }
-        }
-      }
-
-      // 8. Usage Examples (Basic & Advanced)
-      for (const ex of COMPONENT.examples || []) {
-        const exId = `example-${slugify(ex.title)}`;
-        html += `<h2 id="${exId}" class="section-heading">${escapeHtml(ex.title)}</h2>`;
-        navItems.push({ label: ex.title, href: `#${exId}` });
-        if (ex.text) {
-          html += `<p>${formatText(ex.text)}</p>`;
-        }
-        if (ex.code) {
-          html += `
-            <div class="code-block">
-              <button class="copy-btn" type="button" onclick="copySnippet(this)">Copy</button>
-              <pre><code>${escapeHtml(ex.code)}</code></pre>
-            </div>
-          `;
-        }
-      }
-
-      root.innerHTML = html;
-      navList.innerHTML = navItems
-        .map((item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`)
-        .join("");
-    }
-
-    // Copy button helper for code snippets
-    function copySnippet(btn) {
-      const codeEl = btn.parentElement.querySelector("code");
-      if (!codeEl) return;
-      navigator.clipboard.writeText(codeEl.textContent).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = prev; }, 1200);
-      });
-    }
-
-    renderDocs();
-  </script>
 </body>
+
 </html>

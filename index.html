@@ -14,976 +14,674 @@
    be shown in the sidebar without its sections.-->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Component Pack — Class Reference</title>
 
-<!-- Makes the manager responsive on mobile devices. -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
+   <style>
+      :root {
+         --bg: #232629;
+         --sidebar: #1b1d20;
+         --surface: #2c2e2f;
+         --code: #181a1c;
+         --border: #383e45;
+         --text: #e6e9ef;
+         --muted: #9aa3ad;
+         --accent: #68b0ff;
+         --soft: rgba(104, 176, 255, .12);
+         --w: 290px;
 
-<!-- Browser tab title. -->
-<title>Component Pack — Class Reference</title>
+         --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+         --mono: "JetBrains Mono", "Fira Code", Consolas, monospace
+      }
 
-<style>
-/* =========================================================================
-   THEME VARIABLES
+      * {
+         box-sizing: border-box
+      }
 
-   CSS custom properties store reusable colors, dimensions and fonts.
-   Changing them here updates every rule that uses the variables.
-   ========================================================================= */
-:root{
- --bg:#232629;                 /* Main page background */
- --sidebar:#1b1d20;            /* Sidebar background */
- --surface:#2c2e2f;             /* Welcome panel background */
- --code:#181a1c;                /* Search input background */
- --border:#383e45;              /* Borders and separators */
- --text:#e6e9ef;                /* Main text */
- --muted:#9aa3ad;               /* Secondary text */
- --accent:#68b0ff;              /* Highlight color */
- --soft:rgba(104,176,255,.12);  /* Soft accent background */
- --w:290px;                     /* Sidebar width */
+      html,
+      body {
+         margin: 0;
+         min-height: 100%;
+         background: var(--bg);
+         color: var(--text);
+         font: 14px/1.55 var(--sans)
+      }
 
- --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,sans-serif;
- --mono:"JetBrains Mono","Fira Code",Consolas,monospace
-}
+      body {
+         display: flex
+      }
 
-/* Makes element sizing predictable by including padding and borders. */
-*{box-sizing:border-box}
+      .sidebar {
+         position: fixed;
+         inset: 0 auto 0 0;
+         width: var(--w);
+         background: var(--sidebar);
+         border-right: 1px solid var(--border);
+         display: flex;
+         flex-direction: column;
+         z-index: 5;
+      }
 
-/* General page typography and background. */
-html,body{
- margin:0;
- min-height:100%;
- background:var(--bg);
- color:var(--text);
- font:14px/1.55 var(--sans)
-}
+      .brand {
+         padding: 20px 17px 15px;
+         border-bottom: 1px solid var(--border)
+      }
 
-/* Places the sidebar and main area next to each other. */
-body{display:flex}
+      .brand-kicker {
+         font-size: 10px;
+         font-weight: 800;
+         letter-spacing: .11em;
+         color: var(--accent);
+         text-transform: uppercase
+      }
 
-/* =========================================================================
-   SIDEBAR
-   ========================================================================= */
+      .brand-title {
+         font-size: 19px;
+         font-weight: 750;
+         margin-top: 3px
+      }
 
-/* Fixed sidebar remains in place while the main page scrolls. */
-.sidebar{
- position:fixed;
- inset:0 auto 0 0;              /* top:0, right:auto, bottom:0, left:0 */
- width:var(--w);
- background:var(--sidebar);
- border-right:1px solid var(--border);
- display:flex;
- flex-direction:column;
- z-index:5;                     /* Keeps it above normal page content */
-}
+      .search-wrap {
+         padding: 13px 13px 8px
+      }
 
-/* Branding area at the top of the sidebar. */
-.brand{
- padding:20px 17px 15px;
- border-bottom:1px solid var(--border)
-}
+      .search {
+         width: 100%;
+         padding: 9px 10px;
+         border: 1px solid var(--border);
+         border-radius: 5px;
+         background: var(--code);
+         color: var(--text);
+         outline: none;
+         font: 13px var(--sans)
+      }
 
-/* Small uppercase brand label. */
-.brand-kicker{
- font-size:10px;
- font-weight:800;
- letter-spacing:.11em;
- color:var(--accent);
- text-transform:uppercase
-}
+      .search:focus {
+         border-color: var(--accent)
+      }
 
-/* Main sidebar title. */
-.brand-title{
- font-size:19px;
- font-weight:750;
- margin-top:3px
-}
+      .tree {
+         overflow: auto;
+         padding: 5px 10px 24px;
+         flex: 1
+      }
 
-/* Search input container. */
-.search-wrap{padding:13px 13px 8px}
+      .tree-label {
+         font-size: 10px;
+         text-transform: uppercase;
+         letter-spacing: .09em;
+         color: var(--muted);
+         font-weight: 750;
+         padding: 13px 8px 6px
+      }
 
-/* Search field styling. */
-.search{
- width:100%;
- padding:9px 10px;
- border:1px solid var(--border);
- border-radius:5px;
- background:var(--code);
- color:var(--text);
- outline:none;
- font:13px var(--sans)
-}
+      .category-row,
+      .component-row,
+      .toc-link {
+         width: 100%;
+         display: flex;
+         align-items: center;
+         gap: 7px;
+         border: 0;
+         background: transparent;
+         color: var(--text);
+         text-align: left;
+         cursor: pointer;
+         border-radius: 4px
+      }
 
-/* Highlight the search field when the user focuses it. */
-.search:focus{border-color:var(--accent)}
+      .category-row {
+         padding: 7px 8px;
+         font-weight: 700;
+         font-size: 12px
+      }
 
-/* Navigation tree fills the remaining sidebar height.
-   overflow:auto enables scrolling when there are many components. */
-.tree{
- overflow:auto;
- padding:5px 10px 24px;
- flex:1
-}
+      .category-row:hover,
+      .component-row:hover,
+      .toc-link:hover {
+         background: rgba(255, 255, 255, .045)
+      }
 
-/* Small label above the component list. */
-.tree-label{
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:.09em;
- color:var(--muted);
- font-weight:750;
- padding:13px 8px 6px
-}
+      .category-row .chev,
+      .component-row .chev {
+         color: var(--muted);
+         width: 12px;
+         flex: none;
+         font-size: 11px
+      }
 
-/* Shared layout and appearance for navigation buttons. */
-.category-row,.component-row,.toc-link{
- width:100%;
- display:flex;
- align-items:center;
- gap:7px;
- border:0;
- background:transparent;
- color:var(--text);
- text-align:left;
- cursor:pointer;
- border-radius:4px
-}
+      .category-children {
+         padding-left: 12px
+      }
 
-/* Category button. */
-.category-row{
- padding:7px 8px;
- font-weight:700;
- font-size:12px
-}
+      .component-row {
+         padding: 7px 8px;
+         font-size: 13px
+      }
 
-/* Hover feedback for categories, components and heading links. */
-.category-row:hover,.component-row:hover,.toc-link:hover{
- background:rgba(255,255,255,.045)
-}
+      .component-row.active {
+         color: var(--accent);
+         background: var(--soft)
+      }
 
-/* Arrow icon beside category/component names. */
-.category-row .chev,.component-row .chev{
- color:var(--muted);
- width:12px;
- flex:none;
- font-size:11px
-}
+      .component-name {
+         flex: 1;
+         min-width: 0;
+         overflow: hidden;
+         text-overflow: ellipsis;
+         white-space: nowrap
+      }
 
-/* Indents components inside their category. */
-.category-children{padding-left:12px}
+      .component-toc {
+         margin: 1px 0 7px 17px;
+         padding-left: 10px;
+         border-left: 1px solid #414850
+      }
 
-/* Component navigation button. */
-.component-row{
- padding:7px 8px;
- font-size:13px
-}
+      .toc-link {
+         font-size: 11.5px;
+         color: #b8c0c9;
+         padding: 4px 7px;
+         line-height: 1.35
+      }
 
-/* Highlight the currently selected component. */
-.component-row.active{
- color:var(--accent);
- background:var(--soft)
-}
+      .toc-link.active {
+         color: var(--accent);
+         background: var(--soft)
+      }
 
-/* Allows long component names to shrink and show ellipsis. */
-.component-name{
- flex:1;
- min-width:0;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap
-}
+      .hidden {
+         display: none !important
+      }
 
-/* Heading links are nested underneath the selected component. */
-.component-toc{
- margin:1px 0 7px 17px;
- padding-left:10px;
- border-left:1px solid #414850
-}
+      .sidebar-foot {
+         border-top: 1px solid var(--border);
+         padding: 10px 15px;
+         color: var(--muted);
+         font-size: 11px
+      }
 
-/* Individual heading navigation buttons. */
-.toc-link{
- font-size:11.5px;
- color:#b8c0c9;
- padding:4px 7px;
- line-height:1.35
-}
+      main {
+         margin-left: var(--w);
+         width: calc(100% - var(--w));
+         min-height: 100vh
+      }
 
-/* Highlight the currently active heading. */
-.toc-link.active{
- color:var(--accent);
- background:var(--soft)
-}
+      .topbar {
+         height: 48px;
+         border-bottom: 1px solid var(--border);
+         display: flex;
+         align-items: center;
+         padding: 0 27px;
+         gap: 9px;
+         color: var(--muted);
+         font-size: 12px
+      }
 
-/* Utility class used to hide elements. */
-.hidden{display:none!important}
+      .topbar strong {
+         color: var(--text);
+         font-weight: 600
+      }
 
-/* Footer at the bottom of the sidebar. */
-.sidebar-foot{
- border-top:1px solid var(--border);
- padding:10px 15px;
- color:var(--muted);
- font-size:11px
-}
+      .content-shell {
+         padding: 26px clamp(18px, 4vw, 48px) 60px;
+         max-width: 1250px;
+         margin: auto
+      }
 
-/* =========================================================================
-   MAIN CONTENT
-   ========================================================================= */
+      .welcome {
+         max-width: 720px;
+         margin: 10vh auto;
+         text-align: center
+      }
 
-/* Main area starts after the fixed sidebar. */
-main{
- margin-left:var(--w);
- width:calc(100% - var(--w));
- min-height:100vh
-}
+      .welcome-mark {
+         font-size: 36px;
+         color: var(--accent)
+      }
 
-/* Small top bar showing the current navigation location. */
-.topbar{
- height:48px;
- border-bottom:1px solid var(--border);
- display:flex;
- align-items:center;
- padding:0 27px;
- gap:9px;
- color:var(--muted);
- font-size:12px
-}
+      .welcome h1 {
+         font-size: 29px;
+         margin: 10px 0
+      }
 
-/* Current page name in the breadcrumb. */
-.topbar strong{
- color:var(--text);
- font-weight:600
-}
+      .welcome p {
+         color: var(--muted)
+      }
 
-/* Main welcome/document content padding and maximum width. */
-.content-shell{
- padding:26px clamp(18px,4vw,48px) 60px;
- max-width:1250px;
- margin:auto
-}
+      .welcome-list {
+         margin: 24px auto;
+         text-align: left;
+         max-width: 450px;
+         background: var(--surface);
+         border: 1px solid var(--border);
+         border-radius: 7px;
+         padding: 17px 20px
+      }
 
-/* Initial welcome panel shown before selecting a component. */
-.welcome{
- max-width:720px;
- margin:10vh auto;
- text-align:center
-}
+      .welcome-list div {
+         padding: 4px 0
+      }
 
-/* Large symbol above the welcome title. */
-.welcome-mark{
- font-size:36px;
- color:var(--accent)
-}
+      .doc-frame {
+         display: block;
+         width: 100%;
+         height: calc(100vh - 49px);
+         min-height: 650px;
+         border: 0;
+         background: var(--bg)
+      }
 
-/* Welcome title. */
-.welcome h1{
- font-size:29px;
- margin:10px 0
-}
+      .loading {
+         padding: 40px;
+         color: var(--muted)
+      }
 
-/* Muted welcome description. */
-.welcome p{color:var(--muted)}
+      .error {
+         margin: 35px;
+         padding: 20px;
+         border: 1px solid #805b42;
+         border-radius: 6px;
+         background: #332a25;
+         color: #f0d1b9
+      }
 
-/* Box containing the three navigation instructions. */
-.welcome-list{
- margin:24px auto;
- text-align:left;
- max-width:450px;
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:7px;
- padding:17px 20px
-}
+      @media(max-width:760px) {
+         body {
+            display: block
+         }
 
-/* Spacing between welcome instructions. */
-.welcome-list div{padding:4px 0}
+         .sidebar {
+            position: relative;
+            width: 100%;
+            height: auto;
+            max-height: 48vh
+         }
 
-/* The component documentation is displayed inside this iframe. */
-.doc-frame{
- display:block;
- width:100%;
- height:calc(100vh - 49px);
- min-height:650px;
- border:0;
- background:var(--bg)
-}
+         .tree {
+            max-height: 30vh
+         }
 
-/* Message shown while a component document is loading. */
-.loading{
- padding:40px;
- color:var(--muted)
-}
+         .sidebar-foot {
+            display: none
+         }
 
-/* Error panel shown when a component document cannot be loaded. */
-.error{
- margin:35px;
- padding:20px;
- border:1px solid #805b42;
- border-radius:6px;
- background:#332a25;
- color:#f0d1b9
-}
+         main {
+            margin: 0;
+            width: 100%
+         }
 
-/* =========================================================================
-   RESPONSIVE LAYOUT
+         .topbar {
+            height: 42px;
+            padding: 0 15px
+         }
 
-   On narrow screens the sidebar becomes part of the normal page flow
-   instead of remaining fixed to the left.
-   ========================================================================= */
-@media(max-width:760px){
- body{display:block}
- .sidebar{
-  position:relative;
-  width:100%;
-  height:auto;
-  max-height:48vh
- }
- .tree{max-height:30vh}
- .sidebar-foot{display:none}
- main{margin:0;width:100%}
- .topbar{height:42px;padding:0 15px}
- .doc-frame{height:calc(100vh - 42px)}
-}
-</style>
+         .doc-frame {
+            height: calc(100vh - 42px)
+         }
+      }
+   </style>
 </head>
+
 <body>
 
-<!-- =========================================================================
-     SIDEBAR HTML STRUCTURE
+   <aside class="sidebar">
+      <div class="brand">
+         <div class="brand-kicker">Component Pack</div>
+         <div class="brand-title">Class Reference</div>
+      </div>
 
-     JavaScript fills treeContent with categories and components.
-     The search input filters the component registry.
-     ========================================================================= -->
-<aside class="sidebar">
- <div class="brand">
-  <div class="brand-kicker">Component Pack</div>
-  <div class="brand-title">Class Reference</div>
- </div>
+      <div class="search-wrap">
+         <input id="search" class="search" type="search" placeholder="Search classes…" aria-label="Search components">
+      </div>
 
- <!-- Search field: the input event triggers renderTree(). -->
- <div class="search-wrap">
-  <input
-   id="search"
-   class="search"
-   type="search"
-   placeholder="Search classes…"
-   aria-label="Search components"
-  >
- </div>
+      <nav class="tree" id="tree" aria-label="Documentation navigation">
+         <div class="tree-label">Components</div>
+         <div id="treeContent"></div>
+      </nav>
 
- <!-- Navigation tree populated by JavaScript. -->
- <nav class="tree" id="tree" aria-label="Documentation navigation">
-  <div class="tree-label">Components</div>
-  <div id="treeContent"></div>
- </nav>
+      <div class="sidebar-foot">Component documentation · Class reference</div>
+   </aside>
 
- <div class="sidebar-foot">Component documentation · Class reference</div>
-</aside>
+   <main>
+      <div class="topbar">
+         <span>Component Pack</span>
+         <span>›</span>
+         <strong id="breadcrumb">Overview</strong>
+      </div>
 
-<!-- =========================================================================
-     MAIN AREA
+      <section id="welcome" class="content-shell">
+         <div class="welcome">
+            <div class="welcome-mark">⌘</div>
+            <h1>Component Documentation</h1>
+            <p>Select a component from the class reference to browse its documentation. Its own section headings will
+               appear nested underneath its name in the sidebar.</p>
+            <div class="welcome-list">
+               <div>▸ Browse components by category</div>
+               <div>▸ Expand a class to reveal its section headings</div>
+               <div>▸ Select a heading to jump to that section</div>
+            </div>
+         </div>
+      </section>
 
-     The welcome panel is visible initially.
-     Once a component is selected, JavaScript hides the welcome panel and
-     displays the iframe inside #viewer.
-     ========================================================================= -->
-<main>
+      <div id="viewer" hidden></div>
+   </main>
 
- <!-- Breadcrumb displays the currently selected component. -->
- <div class="topbar">
-  <span>Component Pack</span>
-  <span>›</span>
-  <strong id="breadcrumb">Overview</strong>
- </div>
+   <script>
 
- <!-- Initial screen shown before a component is selected. -->
- <section id="welcome" class="content-shell">
-  <div class="welcome">
-   <div class="welcome-mark">⌘</div>
-   <h1>Component Documentation</h1>
-   <p>Select a component from the class reference to browse its documentation. Its own sections and member descriptions will appear nested underneath its name in the sidebar.</p>
-   <div class="welcome-list">
-    <div>▸ Browse components by category</div>
-    <div>▸ Expand a class to reveal its headings</div>
-    <div>▸ Select a heading to jump to that section</div>
-   </div>
-  </div>
- </section>
+      // Here I add the HTML files
 
- <!-- Hidden initially. The selected component iframe is inserted here. -->
- <div id="viewer" hidden></div>
-</main>
+      const COMPONENTS = [
+         { name: "Gravity", category: "Physics", file: "./addons/ComponentPack/Documentation/gravity_docs.html", description: "Vertical gravity and falling acceleration" },
+         { name: "One Time Animation Player", category: "Animations", file: "./addons/ComponentPack/Documentation/one_time_animation_player_docs.html", description: "Plays an animation once and then removes itself (or another node)." },
+         { name: "One Time Animation Sprite 2D", category: "Animations/Sprites", file: "./addons/ComponentPack/Documentation/one_time_animation_sprite2d_docs.html", description: "Plays an animation once and then removes itself (or another node)." },
+         { name: "One Time Animation Sprite 3D", category: "Animations/Sprites", file: "./addons/ComponentPack/Documentation/one_time_animation_sprite3d_docs.html", description: "Plays an animation once and then removes itself (or another node)." },
+         { name: "Drag and Drop", category: "Input/Mouse", file: "./addons/ComponentPack/Documentation/drag_and_drop_docs.html", description: "Enables a node to be dragged and dropped with the mouse." }
+      ];
 
-<script>
-/* =========================================================================
-   COMPONENT REGISTRY
+      const treeContent = document.getElementById("treeContent");
+      const search = document.getElementById("search");
+      const welcome = document.getElementById("welcome");
+      const viewer = document.getElementById("viewer");
+      const breadcrumb = document.getElementById("breadcrumb");
 
-   This is the manager's list of available documentation pages.
+      let selected = null;
+      let frame = null;
+      let headingItems = [];
+      let categoryOpen = new Set();
+      let expandedComponents = new Set();
+      let loadToken = 0;
 
-   Each object describes one component:
-     name        = visible component name
-     category    = sidebar group
-     file        = path to its HTML documentation file
-     description = short explanation used in the sidebar tooltip/search
+      function esc(s) {
+         return String(s).replace(/[&<>"']/g, c => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+         }[c]));
+      }
 
-   Add another object to register another component.
-   The manager does not automatically discover files; this list is manual.
-   ========================================================================= */
-const COMPONENTS = [
- {name:"Gravity", category:"Physics", file:"./addons/ComponentPack/Documentation/gravity_docs.html", description:"Vertical gravity and falling acceleration"},
- {name:"One Time Animation Player", category:"Animations", file:"./addons/ComponentPack/Documentation/one_time_animation_player_docs.html", description:"Plays an animation once and and then removes itself (or an other node)."},
- {name:"One Time Animation Sprite 2D", category:"Animations/Sprites", file:"./addons/ComponentPack/Documentation/one_time_animation_sprite2d_docs.html", description:"Plays an animation once and then removes itself (or an other node)."},
- {name:"One Time Animation Sprite 3D", category:"Animations/Sprites", file:"./addons/ComponentPack/Documentation/one_time_animation_sprite3d_docs.html", description:"Plays an animation once and then removes itself (or an other node)."},
+      function grouped() {
+         const groups = {};
 
+         COMPONENTS.forEach(c => {
+            const parts = (c.category || "Other")
+               .split("/")
+               .map(part => part.trim())
+               .filter(Boolean);
 
- // Add more entries, for example:
- // {name:"Knockback", category:"Physics", file:"./Physics/knockback.html"},
- // {name:"Dash", category:"Movement", file:"./Movement/dash.html"},
-];
+            let level = groups;
+            let currentNode = null;
+            let path = [];
 
-/* =========================================================================
-   DOM REFERENCES
+            parts.forEach(part => {
+               path.push(part);
 
-   Store references to important HTML elements once.
-   This avoids repeatedly searching the document for the same elements.
-   ========================================================================= */
-const treeContent=document.getElementById("treeContent");
-const search=document.getElementById("search");
-const welcome=document.getElementById("welcome");
-const viewer=document.getElementById("viewer");
-const breadcrumb=document.getElementById("breadcrumb");
+               if (!level[part]) {
+                  level[part] = {
+                     name: part,
+                     path: path.join("/"),
+                     children: {},
+                     components: []
+                  };
+               }
 
-/* =========================================================================
-   APPLICATION STATE
+               currentNode = level[part];
+               level = currentNode.children;
+            });
 
-   These variables remember what the user has selected or expanded.
+            currentNode.components.push(c);
+         });
 
-   selected:
-     The currently selected component object.
+         return groups;
+      }
 
-   frame:
-     The iframe currently displaying the selected documentation.
+      function renderTree() {
+         const term = search.value.trim().toLowerCase();
+         const groups = grouped();
 
-   headingItems:
-     Headings extracted from the currently loaded component document.
+         treeContent.innerHTML = "";
 
-   categoryOpen:
-     A Set containing the names of expanded categories.
+         function hasMatches(node, inheritedMatch = false) {
+            const categoryMatches = inheritedMatch ||
+               (!!term && node.path.toLowerCase().includes(term));
 
-   expandedComponents:
-     A Set containing the names of expanded component entries.
+            if (!term || categoryMatches) return true;
 
-   loadToken:
-     A counter used to distinguish the latest iframe load from older loads.
-     This helps prevent an old iframe event from updating the current view.
-   ========================================================================= */
-let selected=null;
-let frame=null;
-let headingItems=[];
-let categoryOpen=new Set();
-let expandedComponents=new Set();
-let loadToken=0;
+            const componentMatches = node.components.some(c =>
+               (c.name + " " + (c.category || "") + " " + (c.description || ""))
+                  .toLowerCase().includes(term)
+            );
 
-/* -------------------------------------------------------------------------
-   esc(s)
+            if (componentMatches) return true;
 
-   Escapes special HTML characters before a string is inserted into innerHTML.
+            return Object.values(node.children).some(child =>
+               hasMatches(child, categoryMatches)
+            );
+         }
 
-   Example:
-     "<Gravity>" becomes "&lt;Gravity&gt;"
+         function renderComponent(c, parent) {
+            const wrap = document.createElement("div");
+            const isSelected = selected?.name === c.name;
+            const isExpanded = expandedComponents.has(c.name) || isSelected;
 
-   This prevents names and descriptions from being interpreted as HTML.
-   ------------------------------------------------------------------------- */
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
+            const row = document.createElement("button");
+            row.className = "component-row" + (isSelected ? " active" : "");
 
-/* -------------------------------------------------------------------------
-   slug(s)
-
-   Converts text into a simplified lowercase identifier.
-   This helper is available for creating URL-friendly IDs.
-   ------------------------------------------------------------------------- */
-function slug(s){
- return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-}
-
-/* -------------------------------------------------------------------------
-   grouped()
-
-   Builds a nested category tree from category paths.
-
-   For example:
-     "Animations/Sprites"
-
-   Becomes:
-     Animations
-       └── Sprites
-
-   Missing category levels are created automatically.
-   ------------------------------------------------------------------------- */
-function grouped(){
- const groups={};
-
- COMPONENTS.forEach(c=>{
-  // Split the category path into individual levels.
-  const parts=(c.category||"Other")
-   .split("/")
-   .map(part=>part.trim())
-   .filter(Boolean);
-
-  let level=groups;
-  let currentNode=null;
-  let path=[];
-
-  // Create or find each category level.
-  parts.forEach(part=>{
-   path.push(part);
-
-   if(!level[part]){
-    level[part]={
-     name:part,
-     path:path.join("/"),
-     children:{},
-     components:[]
-    };
-   }
-
-   currentNode=level[part];
-   level=currentNode.children;
-  });
-
-  // Add the component to its deepest category.
-  currentNode.components.push(c);
- });
-
- return groups;
-}
-
-/* =========================================================================
-   renderTree()
-
-   Rebuilds the sidebar navigation tree.
-
-   Supports nested category paths such as:
-     Animations/Sprites
-     Physics/Gravity/Advanced
-
-   Categories and components are rendered recursively.
-   ========================================================================= */
-function renderTree(){
-
- const term=search.value.trim().toLowerCase();
- const groups=grouped();
-
- treeContent.innerHTML="";
-
- // Check whether a category or any of its descendants match the search.
- function hasMatches(node,inheritedMatch=false){
-
-  const categoryMatches=inheritedMatch ||
-   (!!term && node.path.toLowerCase().includes(term));
-
-  if(!term || categoryMatches)return true;
-
-  const componentMatches=node.components.some(c=>
-   (c.name+" "+(c.category||"")+" "+(c.description||""))
-    .toLowerCase().includes(term)
-  );
-
-  if(componentMatches)return true;
-
-  return Object.values(node.children).some(child=>
-   hasMatches(child,categoryMatches)
-  );
- }
-
- // Render a component entry and its nested documentation headings.
- function renderComponent(c,parent){
-
-  const wrap=document.createElement("div");
-  const isSelected=selected?.name===c.name;
-  const isExpanded=expandedComponents.has(c.name)||isSelected;
-
-  const row=document.createElement("button");
-  row.className="component-row"+(isSelected?" active":"");
-
-  row.innerHTML=`
-   <span class="chev">${isExpanded?"▾":"▸"}</span>
+            row.innerHTML = `
+   <span class="chev">${isExpanded ? "▾" : "▸"}</span>
    <span class="component-name">${esc(c.name)}</span>
   `;
 
-  row.title=c.description||c.name;
+            row.title = c.description || c.name;
 
-  row.addEventListener("click",()=>{
+            row.addEventListener("click", () => {
+               if (selected?.name === c.name) {
+                  expandedComponents.has(c.name)
+                     ? expandedComponents.delete(c.name)
+                     : expandedComponents.add(c.name);
 
-   if(selected?.name===c.name){
+                  renderTree();
+               } else {
+                  expandedComponents.add(c.name);
+                  loadComponent(c);
+               }
+            });
 
-    expandedComponents.has(c.name)
-     ?expandedComponents.delete(c.name)
-     :expandedComponents.add(c.name);
+            wrap.appendChild(row);
 
-    renderTree();
+            if (isExpanded && isSelected && headingItems.length) {
+               const toc = document.createElement("div");
+               toc.className = "component-toc";
 
-   }else{
+               headingItems.forEach(h => {
+                  const link = document.createElement("button");
 
-    expandedComponents.add(c.name);
-    loadComponent(c);
-   }
-  });
+                  link.className = "toc-link" + (h.level >= 3 ? " sub" : "");
+                  link.style.paddingLeft = `${7 + Math.max(0, h.level - 2) * 10}px`;
+                  link.textContent = h.label;
+                  link.title = `${c.name} — ${h.label}`;
 
-  wrap.appendChild(row);
+                  link.addEventListener("click", () => jumpToHeading(h.id, link));
 
-  // Add the documentation headings beneath the selected component.
-  if(isExpanded&&isSelected&&headingItems.length){
+                  toc.appendChild(link);
+               });
 
-   const toc=document.createElement("div");
-   toc.className="component-toc";
+               wrap.appendChild(toc);
+            }
 
-   headingItems.forEach(h=>{
-    const link=document.createElement("button");
+            parent.appendChild(wrap);
+         }
 
-    link.className="toc-link"+(h.level===3?" sub":"");
-    link.textContent=h.label;
-    link.title=`${c.name} — ${h.label}`;
+         function renderCategories(nodes, parent, inheritedMatch = false) {
+            Object.values(nodes).forEach(node => {
+               const categoryMatches = inheritedMatch ||
+                  (!!term && node.path.toLowerCase().includes(term));
 
-    link.addEventListener("click",()=>jumpToHeading(h.id,link));
+               if (!hasMatches(node, inheritedMatch)) return;
 
-    toc.appendChild(link);
-   });
+               const wrapper = document.createElement("div");
 
-   wrap.appendChild(toc);
-  }
+               const cat = document.createElement("button");
+               cat.className = "category-row";
 
-  parent.appendChild(wrap);
- }
+               const isOpen = categoryOpen.has(node.path) || !!term;
 
- // Render categories recursively.
- function renderCategories(nodes,parent,inheritedMatch=false){
-
-  Object.values(nodes).forEach(node=>{
-
-   const categoryMatches=inheritedMatch ||
-    (!!term && node.path.toLowerCase().includes(term));
-
-   // Skip categories with no matching components or descendants.
-   if(!hasMatches(node,inheritedMatch))return;
-
-   const wrapper=document.createElement("div");
-
-   const cat=document.createElement("button");
-   cat.className="category-row";
-
-   const isOpen=categoryOpen.has(node.path)||!!term;
-
-   cat.innerHTML=`
-    <span class="chev">${isOpen?"▾":"▸"}</span>
+               cat.innerHTML = `
+    <span class="chev">${isOpen ? "▾" : "▸"}</span>
     <span>${esc(node.name)}</span>
    `;
 
-   cat.addEventListener("click",()=>{
-    categoryOpen.has(node.path)
-     ?categoryOpen.delete(node.path)
-     :categoryOpen.add(node.path);
+               cat.addEventListener("click", () => {
+                  categoryOpen.has(node.path)
+                     ? categoryOpen.delete(node.path)
+                     : categoryOpen.add(node.path);
 
-    renderTree();
-   });
+                  renderTree();
+               });
 
-   wrapper.appendChild(cat);
+               wrapper.appendChild(cat);
 
-   if(isOpen){
+               if (isOpen) {
+                  const children = document.createElement("div");
+                  children.className = "category-children";
 
-    const children=document.createElement("div");
-    children.className="category-children";
+                  node.components.forEach(c => {
+                     const matches = !term ||
+                        categoryMatches ||
+                        (c.name + " " + (c.category || "") + " " + (c.description || ""))
+                           .toLowerCase().includes(term);
 
-    // Render components belonging directly to this category.
-    node.components.forEach(c=>{
+                     if (matches) renderComponent(c, children);
+                  });
 
-     const matches=!term ||
-      categoryMatches ||
-      (c.name+" "+(c.category||"")+" "+(c.description||""))
-       .toLowerCase().includes(term);
+                  renderCategories(node.children, children, categoryMatches);
 
-     if(matches)renderComponent(c,children);
-    });
+                  wrapper.appendChild(children);
+               }
 
-    // Render any child categories inside this category.
-    renderCategories(node.children,children,categoryMatches);
+               parent.appendChild(wrapper);
+            });
+         }
 
-    wrapper.appendChild(children);
-   }
+         renderCategories(groups, treeContent);
+      }
 
-   parent.appendChild(wrapper);
-  });
- }
+      function setActiveToc(link) {
+         document.querySelectorAll(".toc-link").forEach(el => el.classList.remove("active"));
+         if (link) link.classList.add("active");
+      }
 
- // Start rendering from the top-level categories.
- renderCategories(groups,treeContent);
-}
+      function jumpToHeading(id, link) {
+         try {
+            const target = frame.contentDocument.getElementById(id);
 
-/* -------------------------------------------------------------------------
-   setActiveToc(link)
+            if (target) {
+               target.scrollIntoView({ behavior: "smooth", block: "start" });
+               setActiveToc(link);
+            }
+         } catch (e) {
+            frame.contentWindow.location.hash = encodeURIComponent(id);
+         }
+      }
 
-   Removes the active style from every heading link, then applies it to
-   the link the user selected.
+      function extractHeadings(doc) {
+         const nodes = [...doc.querySelectorAll("#docs-root h2.component-title")];
 
-   This makes the selected section visually clear in the sidebar.
-   ------------------------------------------------------------------------- */
-function setActiveToc(link){
- document.querySelectorAll(".toc-link").forEach(el=>el.classList.remove("active"));
+         return nodes.map((node, i) => ({
+            id: node.id || `manager-heading-${i}`,
+            label: node.textContent.replace(/\s+/g, " ").trim(),
+            level: 2
+         })).filter(h => h.label);
+      }
 
- if(link)link.classList.add("active");
-}
-
-/* -------------------------------------------------------------------------
-   jumpToHeading(id, link)
-
-   Scrolls the documentation iframe to a heading.
-
-   id:
-     The HTML ID of the heading inside the component document.
-
-   link:
-     The sidebar button that the user clicked.
-
-   contentDocument accesses the iframe's document.
-   This works only when the manager and component document share the same
-   origin (for example, both served from the same local web server).
-   ------------------------------------------------------------------------- */
-function jumpToHeading(id,link){
- try{
-
-  // Find the matching heading inside the iframe.
-  const target=frame.contentDocument.getElementById(id);
-
-  if(target){
-
-   // Scroll the iframe's document to the heading.
-   target.scrollIntoView({behavior:"smooth",block:"start"});
-
-   // Highlight the clicked table-of-contents link.
-   setActiveToc(link);
-  }
-
- }catch(e){
-
-  // Fallback: navigate to the iframe URL with a heading hash.
-  // This is useful if direct iframe document access is unavailable.
-  frame.contentWindow.location.hash=encodeURIComponent(id);
- }
-}
-
-/* -------------------------------------------------------------------------
-   extractHeadings(doc)
-
-   Reads the headings from a loaded component documentation page.
-
-   It looks for:
-     h2.section-heading = main sections
-     h3.item-heading    = property/method detail headings
-
-   It returns a simple array containing:
-     id    = heading HTML ID
-     label = visible heading text
-     level = 2 or 3
-
-   The manager uses this array to build the nested sidebar table of contents.
-   ------------------------------------------------------------------------- */
-function extractHeadings(doc){
-
- // Find all relevant headings inside the component's documentation root.
- const nodes=[
-  ...doc.querySelectorAll("#docs-root h2.section-heading, #docs-root h3.item-heading")
- ];
-
- // Convert each heading element into a plain JavaScript object.
- return nodes.map((node,i)=>({
-  id:node.id||`manager-heading-${i}`,
-  label:node.textContent.trim(),
-  level:node.tagName==="H3"?3:2
- })).filter(h=>h.label); // Ignore headings with no visible text.
-}
-
-/* -------------------------------------------------------------------------
-   adaptEmbeddedDocument(doc)
-
-   Adjusts the loaded documentation page so it fits inside the manager iframe.
-
-   Important:
-     It does not rebuild the component's documentation.
-     It adds a small style element to the embedded document to hide its own
-     sidebar and let the manager provide the navigation instead.
-   ------------------------------------------------------------------------- */
-function adaptEmbeddedDocument(doc){
-
- // Create a new style element inside the iframe's document.
- const style=doc.createElement("style");
-
- // These rules apply only inside the embedded component document.
- style.textContent=`
+      function adaptEmbeddedDocument(doc) {
+         const style = doc.createElement("style");
+         style.textContent = `
   html{scroll-behavior:smooth}
   body{display:block!important;min-height:100vh}
   body>.sidebar{display:none!important}
   #docs-root.content{max-width:100%!important;width:100%!important;margin:0!important;padding:25px clamp(18px,4vw,48px) 70px!important}
  `;
+         doc.head.appendChild(style);
+      }
 
- // Add the styles to the iframe document's head.
- doc.head.appendChild(style);
-}
+      function loadComponent(component) {
+         selected = component;
+         headingItems = [];
+         const token = ++loadToken;
 
-/* =========================================================================
-   loadComponent(component)
+         welcome.hidden = true;
+         viewer.hidden = false;
+         viewer.innerHTML = '<div class="loading">Loading ' + esc(component.name) + ' documentation…</div>';
+         breadcrumb.textContent = component.name;
 
-   Loads the HTML documentation page for the selected component.
+         frame = document.createElement("iframe");
+         frame.className = "doc-frame";
+         frame.title = component.name + " documentation";
 
-   Main sequence:
-     1. Save the selected component.
-     2. Clear the old heading list.
-     3. Increment loadToken.
-     4. Hide the welcome screen.
-     5. Display a loading message.
-     6. Create an iframe.
-     7. Wait for the iframe to load.
-     8. Validate the loaded page.
-     9. Adapt its layout.
-    10. Extract headings.
-    11. Re-render the sidebar.
+         frame.onload = () => {
+            if (token !== loadToken) return;
 
-   The loadToken check prevents an old iframe's onload event from modifying
-   the interface after the user has selected a different component.
-   ========================================================================= */
-function loadComponent(component){
+            try {
+               const doc = frame.contentDocument;
 
- // Remember which component is currently selected.
- selected=component;
+               if (!doc || !doc.querySelector("#docs-root")) {
+                  throw new Error("The selected file does not look like a component documentation page.");
+               }
 
- // Remove headings from the previously selected component.
- headingItems=[];
-
- // Increase the loading counter and save this load's identifier.
- const token=++loadToken;
-
- // Hide the welcome panel and show the documentation viewer.
- welcome.hidden=true;
- viewer.hidden=false;
-
- // Display a loading message while the iframe is being prepared.
- viewer.innerHTML='<div class="loading">Loading '+esc(component.name)+' documentation…</div>';
-
- // Update the breadcrumb at the top of the page.
- breadcrumb.textContent=component.name;
-
- // Create an iframe to load the separate component HTML file.
- frame=document.createElement("iframe");
-
- // Apply the iframe's CSS class.
- frame.className="doc-frame";
-
- // Accessibility label for screen readers.
- frame.title=component.name+" documentation";
-
- // -----------------------------------------------------------------------
- // iframe.onload
- //
- // Runs when the component document has finished loading.
- // -----------------------------------------------------------------------
- frame.onload=()=>{
-
-  // Ignore this event if a newer component load has started.
-  if(token!==loadToken)return;
-
-  try{
-
-   // Get the document loaded inside the iframe.
-   const doc=frame.contentDocument;
-
-   // Check that the loaded page has the expected documentation container.
-   if(!doc||!doc.querySelector("#docs-root")){
-    throw new Error("The selected file does not look like a component documentation page.");
-   }
-
-   // Hide the embedded sidebar and adjust the document to the manager layout.
-   adaptEmbeddedDocument(doc);
-
-   // Extract headings so they can be shown under the component in the sidebar.
-   headingItems=extractHeadings(doc);
-
-   // Remember that the selected component should remain expanded.
-   expandedComponents.add(component.name);
-
-   // Rebuild the sidebar with the newly extracted headings.
-   renderTree();
-
-   // If a heading hash was supplied, allow the browser to navigate after loading.
-
-  }catch(error){
-
-   // Display a readable error instead of leaving a broken viewer.
-   viewer.innerHTML=`
+               adaptEmbeddedDocument(doc);
+               headingItems = extractHeadings(doc);
+               expandedComponents.add(component.name);
+               renderTree();
+            } catch (error) {
+               viewer.innerHTML = `
     <div class="error">
      <strong>Couldn't load ${esc(component.name)}.</strong>
      <p>${esc(error.message)}</p>
      <p>Make sure the component file is in the same project folder and is opened from a local web server. The manager and component pages must share the same origin for the section list to be read.</p>
     </div>
    `;
-  }
- };
+            }
+         };
 
- // -----------------------------------------------------------------------
- // iframe.onerror
- //
- // Runs if the browser cannot load the iframe resource.
- // -----------------------------------------------------------------------
- frame.onerror=()=>{
-  if(token===loadToken){
-   viewer.innerHTML=`
+         frame.onerror = () => {
+            if (token === loadToken) {
+               viewer.innerHTML = `
     <div class="error">
      Unable to load ${esc(component.file)}.
      Check the file path in the COMPONENTS registry.
     </div>
    `;
-  }
- };
+            }
+         };
 
- // Set the iframe URL to the component's registered file path.
- // Assigning src starts the browser's loading process.
- frame.src=component.file;
+         frame.src = component.file;
+         viewer.replaceChildren(frame);
+         renderTree();
+      }
 
- // Replace the viewer's contents with the newly created iframe.
- viewer.replaceChildren(frame);
+      search.addEventListener("input", renderTree);
 
- // Re-render the sidebar so the selected component becomes active immediately.
- renderTree();
-}
+      categoryOpen = new Set();
 
-/* =========================================================================
-   EVENT LISTENERS & INITIALIZATION
-   ========================================================================= */
+      COMPONENTS.forEach(c => {
+         const parts = (c.category || "Other")
+            .split("/")
+            .map(part => part.trim())
+            .filter(Boolean);
 
-// Whenever the user types into the search box, rebuild the filtered tree.
-search.addEventListener("input",renderTree);
+         parts.forEach((part, index) => {
+            categoryOpen.add(parts.slice(0, index + 1).join("/"));
+         });
+      });
 
-// Start with every category level expanded, including nested categories.
-categoryOpen=new Set();
-
-COMPONENTS.forEach(c=>{
- const parts=(c.category||"Other")
-  .split("/")
-  .map(part=>part.trim())
-  .filter(Boolean);
-
- parts.forEach((part,index)=>{
-  categoryOpen.add(parts.slice(0,index+1).join("/"));
- });
-});
-
-// Build the initial sidebar when the page loads.
-renderTree();
-</script>
+      renderTree();
+   </script>
 </body>
+
 </html>

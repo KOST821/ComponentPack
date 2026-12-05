@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="./Assets/godot_theme.css" />
+  <title>Drag and Drop — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Drag and Drop</h1>
+    <br />
+
+    <p class="inherit">
+      <strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a>
+    </p>
+    <br />
+
+    <p class="inherit">
+      Adds drag-and-drop functionality to a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>.
+    </p>
+
+    <!-- Description -->
+    <h2 class="component-title" id="description">Description</h2>
+
+    <p class="description">
+      The <b>Drag and Drop</b> component is designed for
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a>
+      and
+      <a href="https://docs.godotengine.org/en/stable/classes/class_control.html">Control</a>
+      nodes.
+    </p>
+
+    <p class="description">
+      For example, if you have a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html">CharacterBody2D</a>
+      with no
+      <a href="https://docs.godotengine.org/en/stable/classes/class_script.html">Script</a>, and add a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html">CollisionShape2D</a>
+      and a <b>Drag and Drop</b> component as children, clicking on the
+      <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html">CharacterBody2D</a>
+      lets you drag it around the scene.
+    </p>
+
+    <!-- Properties -->
+    <h2 class="component-title" id="properties">Properties</h2>
+
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default Value</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-user">user</a></td>
+          <td><a
+              href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>
+          </td>
+          <td><code>null</code></td>
+          <td>The node that uses this component.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-drop-sensor">drop_sensor</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a></td>
+          <td><code>null</code></td>
+          <td>The Area2D responsible for detecting drop zones.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-behavior">behavior</a></td>
+          <td>
+            <a
+              href="https://docs.godotengine.org/en/stable/tutorials/best_practices/data_preferences.html#enumerations-int-vs-string">enum</a>
+          </td>
+          <td><code>Behavior.DROP_ANYWHERE</code></td>
+          <td>Defines how the user node behaves when the drag has ended.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-drop-zone-group">drop_zone_group</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a></td>
+          <td><code>"drop_zone"</code></td>
+          <td>The group name of the drop zones.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-input-start-action">input_start_action</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a></td>
+          <td><code>"drag"</code></td>
+          <td>The <i>action name</i> used to start dragging.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-input-end-action">input_end_action</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a></td>
+          <td><code>"end_drag"</code></td>
+          <td>The <i>action name</i> used to cancel dragging.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-tween-trans">tween_trans</a></td>
+          <td>
+            <a
+              href="https://docs.godotengine.org/en/stable/classes/class_tween.html#enum-tween-transitiontype">Tween.TransitionType</a>
+          </td>
+          <td><code>Tween.TRANS_SINE</code></td>
+          <td>The transition type of the tween animation played when drag is canceled or invalid.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr />
+
+    <!-- Signals -->
+    <h2 class="component-title" id="signals">Signals</h2>
+
+    <h3 class="detail-description-title" id="signal-drag-started">
+      drag_started<span style="color: var(--text-muted);">()</span>
+    </h3>
+    <p class="values-explanation">
+      Emitted when the drag has started.
+    </p>
+
+    <h3 class="detail-description-title" id="signal-drag-canceled">
+      drag_canceled<span style="color: var(--text-muted);">()</span>
+    </h3>
+    <p class="values-explanation">
+      Emitted when drag is canceled or an invalid drag is completed.
+    </p>
+
+    <h3 class="detail-description-title" id="signal-drag-completed">
+      drag_completed<span style="color: var(--text-muted);">()</span>
+    </h3>
+    <p class="values-explanation">
+      Emitted when drag completes successfully.
+    </p>
+
+    <!-- Property Descriptions -->
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+
+    <h3 class="detail-description-title" id="property-user">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>
+      &nbsp;user&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      The node that uses the component. It must be a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>
+      to receive mouse events.
+    </p>
+
+    <div class="note">
+      If <b>empty</b>, the parent node will be assigned automatically, assuming the parent is a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>.
+      If it remains <b>empty</b>, the game will report an
+      <span style="color: #ff6b6b;"><strong>Error</strong></span>.
+    </div>
+
+    <h3 class="detail-description-title" id="property-drop-sensor">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a>
+      &nbsp;drop_sensor&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      The
+      <i><a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a></i>
+      responsible for detecting drop zones.
+    </p>
+
+    <div class="note">
+      It is <b>required</b> if your <a href="#property-user">user</a> is a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html">CharacterBody2D</a>
+      and you are using snapping behaviors.
+    </div>
+
+    <h3 class="detail-description-title" id="property-behavior">
+      <a
+        href="https://docs.godotengine.org/en/stable/tutorials/best_practices/data_preferences.html#enumerations-int-vs-string">enum</a>
+      &nbsp;behavior&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);"><code>Behavior.DROP_ANYWHERE</code></span>
+    </h3>
+
+    <p class="values-explanation">
+      Defines how the user node behaves when the drag has ended. It can be set to:
+    </p>
+
+    <ul>
+      <li><a href="#property-behavior-drop-anywhere">Drop Anywhere</a></li>
+      <li><a href="#property-behavior-snap-to-zone">Snap To Zone</a></li>
+      <li><a href="#property-behavior-return-if-no-zone">Return If No Zone</a></li>
+    </ul>
+
+    <h4 class="component-subtitle" id="property-behavior-drop-anywhere">
+      Drop Anywhere
+    </h4>
+    <p class="values-explanation">
+      Stays <b>exactly</b> where you let go.
+    </p>
+
+    <h4 class="component-subtitle" id="property-behavior-snap-to-zone">
+      Snap To Zone
+    </h4>
+    <p class="values-explanation">
+      Snaps to a specific <a href="#additional-zone">zone</a> if dropped on it; otherwise stays where you let go.
+    </p>
+
+    <h4 class="component-subtitle" id="property-behavior-return-if-no-zone">
+      Return If No Zone
+    </h4>
+    <p class="values-explanation">
+      Snaps to a specific <a href="#additional-zone">zone</a>, or returns back to its starting position if missed.
+    </p>
+
+    <h3 class="detail-description-title" id="property-drop-zone-group">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      &nbsp;drop_zone_group&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">"drop_zone"</span>
+    </h3>
+
+    <p class="values-explanation">
+      The name of the <b>group</b> that <a href="#additional-zone">zones</a> belong to.
+    </p>
+
+    <div class="note">
+      If <b>empty</b>, the default placeholder value is used.
+    </div>
+
+    <h3 class="detail-description-title" id="property-input-start-action">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      &nbsp;input_start_action&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">"drag"</span>
+    </h3>
+
+    <p class="values-explanation">
+      The <i>action name</i> used to start dragging.
+    </p>
+
+    <div class="note">
+      If <b>empty</b>, the default placeholder value is used.
+    </div>
+
+    <h5 class="component-subtitle" id="example-input-start-action">
+      For example
+    </h5>
+
+    <p class="values-explanation">
+      Open <strong>Project → Project Settings → Input Map</strong>, create a new action named <b>start_drag</b>, and
+      bind the left mouse button to it. Then set <strong>input_start_action</strong> in the Inspector to
+      <b>start_drag</b>.
+    </p>
+
+    <h3 class="detail-description-title" id="property-input-end-action">
+      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      &nbsp;input_end_action&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">"end_drag"</span>
+    </h3>
+
+    <p class="values-explanation">
+      The <i>action name</i> used to cancel dragging.
+    </p>
+
+    <div class="note">
+      If <b>empty</b>, the default placeholder value is used.
+    </div>
+
+    <h5 class="component-subtitle" id="example-input-end-action">
+      For example
+    </h5>
+
+    <p class="values-explanation">
+      Open <strong>Project → Project Settings → Input Map</strong>, create a new action named <b>cancel_drag</b>, and
+      bind the right mouse button to it. Then set <strong>input_end_action</strong> in the Inspector to
+      <b>cancel_drag</b>.
+    </p>
+
+    <h3 class="detail-description-title" id="property-tween-trans">
+      <a
+        href="https://docs.godotengine.org/en/stable/classes/class_tween.html#enum-tween-transitiontype">Tween.TransitionType</a>
+      &nbsp;tween_trans&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);"><code>Tween.TRANS_SINE</code></span>
+    </h3>
+
+    <p class="values-explanation">
+      The transition type of the tween animation played when drag is <b>canceled</b> or <b>invalid</b>. You can choose
+      from the following options:
+    </p>
+
+    <ol>
+      <li>Linear</li>
+      <li>Sine</li>
+      <li>Quad</li>
+      <li>Cubic</li>
+      <li>Quart</li>
+      <li>Quint</li>
+      <li>Expo</li>
+      <li>Circ</li>
+      <li>Elastic</li>
+      <li>Back</li>
+      <li>Bounce</li>
+    </ol>
+
+    <p class="values-explanation">
+      <i><a href="https://docs.godotengine.org/en/stable/classes/class_tween.html#enum-tween-transitiontype">More
+          information</a>.</i>
+    </p>
+
+    <!-- Additional to this component -->
+    <h2 class="component-title" id="additional-zone">Zones</h2>
+
+    <p class="values-explanation">
+      Zones are
+      <b><a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a></b>
+      nodes used to detect whether the
+      <a href="#property-user">user</a>
+      is hovering over a valid drop target. You can create as many zones as you need across different groups; the
+      <a href="#property-drop-zone-group">drop_zone_group</a>
+      property determines which group this component checks.
+    </p>
+
+    <h5 class="component-subtitle" id="how-to-create-a-zone">
+      How to create a Zone
+    </h5>
+
+    <p class="values-explanation">
+      Create an
+      <b><a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a></b>
+      node, add a
+      <b><a href="https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html">CollisionShape2D</a></b>
+      child to define its bounds (using a
+      <b><a href="https://docs.godotengine.org/en/stable/classes/class_rectangleshape2d.html">RectangleShape2D</a></b>
+      or
+      <b><a href="https://docs.godotengine.org/en/stable/classes/class_circleshape2d.html">CircleShape2D</a></b>
+      is recommended for performance), and assign the <b>Area2D</b> to the matching drop zone group.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
+</body>
+
+</html>

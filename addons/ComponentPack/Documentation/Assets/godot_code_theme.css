@@ -1,0 +1,32 @@
+/* Godot-inspired syntax colors for Prism tokens */
+.code-block .token.comment,
+.code-block .token.prolog,
+.code-block .token.doctype,
+.code-block .token.cdata {
+  color: #7c8796;
+  font-style: italic;
+}
+
+.code-block .token.keyword,
+.code-block .token.operator {
+  color: #ff7085; /* Keywords & operators (func, var, const, ->, =) */
+}
+
+.code-block .token.string,
+.code-block .token.char {
+  color: #ffdd65; /* Strings */
+}
+
+.code-block .token.number,
+.code-block .token.boolean {
+  color: #7ee7b7; /* Numbers & booleans */
+}
+
+.code-block .token.function,
+.code-block .token.class-name {
+  color: #79c0ff; /* Functions & types/classes */
+}
+
+.code-block .token.punctuation {
+  color: #b8c2cc; /* Colons, parentheses, commas */
+}
