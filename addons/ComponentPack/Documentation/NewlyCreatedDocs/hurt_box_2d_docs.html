@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>HurtBox2D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">HurtBox2D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Area2D</p>
+    <p class="inherit">A 2D receiver area that accepts damage from HitBox2D, calls a configured health method, and emits a damage notification.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A 2D receiver area that accepts damage from HitBox2D, calls a configured health method, and emits a damage notification.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>HurtBox2D</code> and a CollisionShape2D to the vulnerable actor. Assign the node that handles health to <code>health_counter</code> and the method name (normally <code>take_damage</code>). Its monitoring is disabled on ready; configure collision layers/masks appropriately for the HitBox2D to detect it.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-health_counter">health_counter</a></td><td><code>Node</code></td><td><code>null</code></td><td>Object receiving the deferred damage method call.</td></tr><tr><td><a href="#property-method">method</a></td><td><code>String</code></td><td><code>&quot;take_damage&quot;</code></td><td>Method called on health_counter; empty values are replaced by the placeholder default.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-health_counter"><code>health_counter</code> : <code>Node</code></h3><p class="values-explanation">Object receiving the deferred damage method call. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-method"><code>method</code> : <code>String</code></h3><p class="values-explanation">Method called on health_counter; empty values are replaced by the placeholder default. Default: <code>&quot;take_damage&quot;</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area2D)</h3><p>Calls <code>health_counter.call_deferred(method, damage)</code> when a health target is assigned; otherwise it emits a warning. Then emits <code>damage_taken(damage, area)</code>. The callback does not validate the method name before scheduling the call.</p><p>Signal: <code>damage_taken(damage: float)</code> (the implementation emits both damage and area arguments).</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Assign the Health2D component and keep the default method name.
+@onready var hurt_box: HurtBox2D = $HurtBox2D
+@onready var health: Health2D = $Health2D
+
+func _ready() -&gt; void:
+    hurt_box.health_counter = health
+    hurt_box.method = &quot;take_damage&quot;</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Damage forwarding is deferred, so the health method runs later in the frame. The passed area is forwarded to the signal, but not to the health method. The signal is declared with one parameter while the current implementation emits two; align the declaration and emit call before relying on its area argument. Verify collision masks and ensure the named method accepts a single damage argument.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>ProjectileMovement3D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">ProjectileMovement3D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add this node under a Node3D projectile root, assign <code>user</code> or rely on its Node3D parent, and choose a starting-facing axis that matches the model. Set speed, gravity, optional rotation tracking, and lifetime.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node3D</code></td><td><code>null</code></td><td>Root Node3D moved and optionally freed by the component.</td></tr><tr><td><a href="#property-speed">speed</a></td><td><code>float</code></td><td><code>10.0 m/s</code></td><td>Initial speed along the selected transformed facing axis.</td></tr><tr><td><a href="#property-gravity">gravity</a></td><td><code>float</code></td><td><code>0.0 m/s²</code></td><td>Downward acceleration; subtracts from Y velocity.</td></tr><tr><td><a href="#property-rotate_based_on_velocity">rotate_based_on_velocity</a></td><td><code>bool</code></td><td><code>false</code></td><td>Orient the owner to follow current velocity.</td></tr><tr><td><a href="#property-starting_sprite_position">starting_sprite_position</a></td><td><code>STARTING_POS</code></td><td><code>RIGHT</code></td><td>Local axis that points toward the model’s front.</td></tr><tr><td><a href="#property-lifetime">lifetime</a></td><td><code>float</code></td><td><code>0.0 s</code></td><td>Seconds before freeing the user; zero disables expiry.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node3D</code></h3><p class="values-explanation">Root Node3D moved and optionally freed by the component. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-speed"><code>speed</code> : <code>float</code></h3><p class="values-explanation">Initial speed along the selected transformed facing axis. Default: <code>10.0 m/s</code>.</p><h3 class="detail-description-title" id="property-gravity"><code>gravity</code> : <code>float</code></h3><p class="values-explanation">Downward acceleration; subtracts from Y velocity. Default: <code>0.0 m/s²</code>.</p><h3 class="detail-description-title" id="property-rotate_based_on_velocity"><code>rotate_based_on_velocity</code> : <code>bool</code></h3><p class="values-explanation">Orient the owner to follow current velocity. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-starting_sprite_position"><code>starting_sprite_position</code> : <code>STARTING_POS</code></h3><p class="values-explanation">Local axis that points toward the model’s front. Default: <code>RIGHT</code>.</p><h3 class="detail-description-title" id="property-lifetime"><code>lifetime</code> : <code>float</code></h3><p class="values-explanation">Seconds before freeing the user; zero disables expiry. Default: <code>0.0 s</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>No public custom methods or signals. The first physics tick transforms the selected start axis by the owner basis and initializes velocity. Each tick then applies gravity, advances global position, optionally updates orientation, and checks lifetime.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Put ProjectileMovement3D under a Node3D projectile root.
+# Select FRONT if the model faces Godot forward (-Z).
+# Set speed (m/s), optional gravity, rotation tracking, and lifetime.
+# Rotate the root before spawning to aim the projectile.</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Godot’s Vector3.FORWARD is the -Z direction. For FRONT, rotation uses look_at; other starting axes compensate for the model’s authored facing. There is no separate sprite export or collision behavior. Configure a valid Node3D user before runtime.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

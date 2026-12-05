@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>RateLine — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">RateLine</h1>
+    <p class="inherit"><strong>Inherits:</strong> Resource</p>
+    <p class="inherit">A single loot-pool definition: one overall drop chance plus a dictionary mapping each item to its relative weight and quantity range.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A single loot-pool definition: one overall drop chance plus a dictionary mapping each item to its relative weight and quantity range.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Create a RateLine resource and assign it to one named entry in <code>DropManager.editor_drop_table</code>. Add each item as a dictionary key; set the value to <code>Vector3(weight, minimum_amount, maximum_amount)</code>. Weights in the pool should total 100.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-global_drop_chance">global_drop_chance</a></td><td><code>float</code></td><td><code>100.0</code></td><td>Chance from 0 to 100 that the pool passes its overall drop check.</td></tr><tr><td><a href="#property-drops">drops</a></td><td><code>Dictionary[Variant, Vector3]</code></td><td><code>{}</code></td><td>Maps each item key to (weight, minimum quantity, maximum quantity).</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-global_drop_chance"><code>global_drop_chance</code> : <code>float</code></h3><p class="values-explanation">Chance from 0 to 100 that the pool passes its overall drop check. Default: <code>100.0</code>.</p><h3 class="detail-description-title" id="property-drops"><code>drops</code> : <code>Dictionary[Variant, Vector3]</code></h3><p class="values-explanation">Maps each item key to (weight, minimum quantity, maximum quantity). Default: <code>{}</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>RateLine exposes no custom methods. Changing either exported property emits the inherited Resource <code>changed</code> signal, allowing the DropManager to refresh its editor configuration warnings.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Illustrative editor setup; assign this RateLine to
+# DropManager.editor_drop_table[&quot;forest_chest&quot;].
+var forest_chest := RateLine.new()
+forest_chest.global_drop_chance = 75.0
+forest_chest.drops = {
+    preload(&quot;res://items/coin.tscn&quot;): Vector3(70.0, 2.0, 5.0),
+    preload(&quot;res://items/gem.tscn&quot;): Vector3(30.0, 1.0, 1.0)
+}</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The Vector3 components have distinct meanings: X is the weighted-choice percentage, Y is the minimum quantity, and Z is the maximum quantity. Weight validation is surfaced by DropManager as an editor warning; RateLine itself does not normalize weights.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

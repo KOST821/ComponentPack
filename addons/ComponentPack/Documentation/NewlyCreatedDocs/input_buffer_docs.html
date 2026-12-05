@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>InputBuffer — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">InputBuffer</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add the node under the player, define the action in Project Settings → Input Map, and set <code>action_name</code> plus <code>buffer_time</code>. Poll <code>is_buffered()</code> where the action should take effect, then call <code>consume()</code> once accepted.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-action_name">action_name</a></td><td><code>String</code></td><td><code>&quot;jump&quot;</code></td><td>Input Map action to record; an empty value defaults to jump.</td></tr><tr><td><a href="#property-buffer_time">buffer_time</a></td><td><code>float</code></td><td><code>0.15</code></td><td>Duration in seconds that a press remains buffered.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-action_name"><code>action_name</code> : <code>String</code></h3><p class="values-explanation">Input Map action to record; an empty value defaults to jump. Default: <code>&quot;jump&quot;</code>.</p><h3 class="detail-description-title" id="property-buffer_time"><code>buffer_time</code> : <code>float</code></h3><p class="values-explanation">Duration in seconds that a press remains buffered. Default: <code>0.15</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-is-buffered">bool is_buffered()</h3><p>Returns true while the remaining buffer timer is greater than zero.</p><h3 class="detail-description-title" id="method-consume">void consume()</h3><p>Clears the timer immediately so one press is not reused by later checks.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var jump_buffer: InputBuffer = $JumpBuffer
+
+func _physics_process(_delta: float) -&gt; void:
+    if is_on_floor() and jump_buffer.is_buffered():
+        velocity.y = -400.0
+        jump_buffer.consume()</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The timer is set on an unhandled pressed event and reduced in physics ticks. A new press resets the full timer. The component does not perform the action itself; polling and consuming it is the caller’s responsibility.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

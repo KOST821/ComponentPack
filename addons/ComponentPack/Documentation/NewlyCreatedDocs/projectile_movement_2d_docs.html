@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>ProjectileMovement2D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">ProjectileMovement2D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Moves a 2D projectile in its owner’s facing direction, optionally adds downward acceleration and rotates to follow its velocity, and can remove it after a lifetime.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Moves a 2D projectile in its owner’s facing direction, optionally adds downward acceleration and rotates to follow its velocity, and can remove it after a lifetime.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add as a child of a Node2D/Control projectile owner. Assign <code>user</code> and a visual <code>sprite</code> (Sprite2D or AnimatedSprite2D), set speed/gravity/lifetime, and orient the user so its global rotation points along the intended travel direction. The component initializes velocity once at runtime.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Projectile root; must be Node2D or Control. Defaults to a compatible parent.</td></tr><tr><td><a href="#property-sprite">sprite</a></td><td><code>Node2D</code></td><td><code>null</code></td><td>Sprite2D or AnimatedSprite2D whose art orientation can be calibrated.</td></tr><tr><td><a href="#property-speed">speed</a></td><td><code>float</code></td><td><code>500.0 px/s</code></td><td>Initial movement speed.</td></tr><tr><td><a href="#property-gravity">gravity</a></td><td><code>float</code></td><td><code>0.0 px/s²</code></td><td>Downward acceleration applied to vertical velocity.</td></tr><tr><td><a href="#property-rotate_based_on_velocity">rotate_based_on_velocity</a></td><td><code>bool</code></td><td><code>false</code></td><td>Continuously rotates the owner to match velocity angle.</td></tr><tr><td><a href="#property-starting_sprite_position">starting_sprite_position</a></td><td><code>STARTING_POS</code></td><td><code>RIGHT</code></td><td>Direction the sprite artwork faces before calibration.</td></tr><tr><td><a href="#property-lifetime">lifetime</a></td><td><code>float</code></td><td><code>0.0 s</code></td><td>Seconds before freeing the user; zero disables lifetime expiry.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Projectile root; must be Node2D or Control. Defaults to a compatible parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-sprite"><code>sprite</code> : <code>Node2D</code></h3><p class="values-explanation">Sprite2D or AnimatedSprite2D whose art orientation can be calibrated. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-speed"><code>speed</code> : <code>float</code></h3><p class="values-explanation">Initial movement speed. Default: <code>500.0 px/s</code>.</p><h3 class="detail-description-title" id="property-gravity"><code>gravity</code> : <code>float</code></h3><p class="values-explanation">Downward acceleration applied to vertical velocity. Default: <code>0.0 px/s²</code>.</p><h3 class="detail-description-title" id="property-rotate_based_on_velocity"><code>rotate_based_on_velocity</code> : <code>bool</code></h3><p class="values-explanation">Continuously rotates the owner to match velocity angle. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-starting_sprite_position"><code>starting_sprite_position</code> : <code>STARTING_POS</code></h3><p class="values-explanation">Direction the sprite artwork faces before calibration. Default: <code>RIGHT</code>.</p><h3 class="detail-description-title" id="property-lifetime"><code>lifetime</code> : <code>float</code></h3><p class="values-explanation">Seconds before freeing the user; zero disables lifetime expiry. Default: <code>0.0 s</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>No public custom methods or signals. In physics processing, the component advances position using its stored velocity, optionally applies positive-Y gravity, rotates the owner if enabled, and queues it for deletion when the configured lifetime expires.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Attach the component to a projectile scene and set its exports.
+# Spawn with the root rotation pointing toward the target.
+# For a sprite whose artwork points UP, set starting_sprite_position
+# to UP so the visual is calibrated to the projectile direction.</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Initial velocity follows the owner’s global rotation and the speed; <code>starting_sprite_position</code> calibrates only the visual sprite rotation. The component does not calculate an aiming target or collision response. A missing user may fall back to the parent; a missing/invalid sprite is reported as a configuration warning.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

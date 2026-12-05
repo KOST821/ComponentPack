@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>FlipSprite2D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">FlipSprite2D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Flips a Sprite2D or AnimatedSprite2D horizontally and/or vertically to face a supplied world position.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Flips a Sprite2D or AnimatedSprite2D horizontally and/or vertically to face a supplied world position.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>FlipSprite2D</code> under the character, assign a <code>Sprite2D</code> or <code>AnimatedSprite2D</code> to <code>sprite</code>, then call <code>flip_sprite_towards()</code> whenever the aim/target position changes. A configuration warning is shown if the target is missing or has the wrong type.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-sprite">sprite</a></td><td><code>Node2D</code></td><td><code>null</code></td><td>Must be Sprite2D or AnimatedSprite2D; the target whose flip_h/flip_v flags change.</td></tr><tr><td><a href="#property-flip_h">flip_h</a></td><td><code>bool</code></td><td><code>true</code></td><td>Allow horizontal facing changes.</td></tr><tr><td><a href="#property-flip_v">flip_v</a></td><td><code>bool</code></td><td><code>false</code></td><td>Allow vertical facing changes.</td></tr><tr><td><a href="#property-default_h_direction">default_h_direction</a></td><td><code>H_DIRECTION</code></td><td><code>RIGHT</code></td><td>Which unflipped horizontal direction the artwork faces.</td></tr><tr><td><a href="#property-default_v_direction">default_v_direction</a></td><td><code>V_DIRECTION</code></td><td><code>DOWN</code></td><td>Which unflipped vertical direction the artwork faces.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-sprite"><code>sprite</code> : <code>Node2D</code></h3><p class="values-explanation">Must be Sprite2D or AnimatedSprite2D; the target whose flip_h/flip_v flags change. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-flip_h"><code>flip_h</code> : <code>bool</code></h3><p class="values-explanation">Allow horizontal facing changes. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-flip_v"><code>flip_v</code> : <code>bool</code></h3><p class="values-explanation">Allow vertical facing changes. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-default_h_direction"><code>default_h_direction</code> : <code>H_DIRECTION</code></h3><p class="values-explanation">Which unflipped horizontal direction the artwork faces. Default: <code>RIGHT</code>.</p><h3 class="detail-description-title" id="property-default_v_direction"><code>default_v_direction</code> : <code>V_DIRECTION</code></h3><p class="values-explanation">Which unflipped vertical direction the artwork faces. Default: <code>DOWN</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-flip-sprite-towards">void flip_sprite_towards(other_position: Vector2)</h3><p>Compares the sprite’s global position with <code>other_position</code> and changes the enabled flip flags. A target aligned exactly on an axis leaves that axis’s current flip unchanged.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var flipper: FlipSprite2D = $FlipSprite2D
+
+func _process(_delta: float) -&gt; void:
+    flipper.flip_sprite_towards(get_global_mouse_position())</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">This component only changes texture mirroring; it does not rotate the character or move the sprite. Set each default direction to match the unflipped orientation of your art. The target must be a Sprite2D or AnimatedSprite2D even though the exported type is Node2D.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

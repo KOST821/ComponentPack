@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>ConfigSaveSystem — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">ConfigSaveSystem</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Wraps Godot ConfigFile to keep section/key/value settings in memory and explicitly load or commit them to a .cfg or .ini file.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Wraps Godot ConfigFile to keep section/key/value settings in memory and explicitly load or commit them to a .cfg or .ini file.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add the node to a persistent settings or save scene. Set a path such as <code>user://settings</code> without an extension and choose <code>.cfg</code> or <code>.ini</code>. With auto-load enabled, the node loads that file when ready; after changing values, call <code>commit_save()</code> to write them.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-path">path</a></td><td><code>String</code></td><td><code>empty</code></td><td>File path without extension; user:// is suitable for writable game data.</td></tr><tr><td><a href="#property-file_type">file_type</a></td><td><code>String</code></td><td><code>.cfg</code></td><td>File suffix: .cfg or .ini.</td></tr><tr><td><a href="#property-auto_load_on_ready">auto_load_on_ready</a></td><td><code>bool</code></td><td><code>true</code></td><td>Loads from disk when the node enters the tree.</td></tr><tr><td><a href="#property-full_path">full_path</a></td><td><code>String</code></td><td><code>&quot;&quot;</code></td><td>Computed path plus selected extension after ready.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-path"><code>path</code> : <code>String</code></h3><p class="values-explanation">File path without extension; user:// is suitable for writable game data. Default: <code>empty</code>.</p><h3 class="detail-description-title" id="property-file_type"><code>file_type</code> : <code>String</code></h3><p class="values-explanation">File suffix: .cfg or .ini. Default: <code>.cfg</code>.</p><h3 class="detail-description-title" id="property-auto_load_on_ready"><code>auto_load_on_ready</code> : <code>bool</code></h3><p class="values-explanation">Loads from disk when the node enters the tree. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-full_path"><code>full_path</code> : <code>String</code></h3><p class="values-explanation">Computed path plus selected extension after ready. Default: <code>&quot;&quot;</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p><code>set_data(section, key, value)</code> changes the in-memory ConfigFile only. <code>get_data(section, key, default = null)</code> reads a value with fallback. <code>has_section()</code> and <code>has_section_key()</code> query existing entries; <code>erase_section()</code> / <code>erase_section_key()</code> remove existing entries and report missing targets.</p><p><code>commit_save()</code> writes current memory to disk and returns success as a bool. <code>load_from_disk()</code> replaces in-memory data from disk. <code>get_all_sections()</code> and <code>get_section_keys(section)</code> enumerate entries. <code>clear_all_data()</code> clears memory; call commit_save afterward to persist the cleared file.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var saves: ConfigSaveSystem = $ConfigSaveSystem
+
+func save_volume(value: float) -&gt; void:
+    saves.set_data(&quot;audio&quot;, &quot;master_volume&quot;, value)
+    if not saves.commit_save():
+        push_error(&quot;Could not save settings&quot;)
+
+func load_volume() -&gt; float:
+    return saves.get_data(&quot;audio&quot;, &quot;master_volume&quot;, 1.0)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">A missing file on first launch is treated as normal by load_from_disk. Other load errors and save errors are reported. Ensure path is non-empty before calling methods; a path configuration error prevents full_path initialization.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

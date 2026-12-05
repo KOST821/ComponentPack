@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>DebugPalette — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">DebugPalette</h1>
+    <p class="inherit"><strong>Inherits:</strong> Resource</p>
+    <p class="inherit">A reusable Resource holding the three colors used by Debug for timestamp, signal, and property-change messages.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A reusable Resource holding the three colors used by Debug for timestamp, signal, and property-change messages.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Create a <code>DebugPalette</code> resource in the Inspector (or as a <code>.tres</code> file), set its colors, then assign it to a <code>Debug</code> node. The palette is applied when Debug initializes and takes precedence over the corresponding colors set directly on that node.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-time_debug_color">time_debug_color</a></td><td><code>Color</code></td><td><code>Color(&quot;000000ff&quot;)</code></td><td>Color for timestamp text.</td></tr><tr><td><a href="#property-signal_debug_color">signal_debug_color</a></td><td><code>Color</code></td><td><code>Color(&quot;000000ff&quot;)</code></td><td>Color for signal log messages.</td></tr><tr><td><a href="#property-property_debug_color">property_debug_color</a></td><td><code>Color</code></td><td><code>Color(&quot;000000ff&quot;)</code></td><td>Color for watched-property changes.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-time_debug_color"><code>time_debug_color</code> : <code>Color</code></h3><p class="values-explanation">Color for timestamp text. Default: <code>Color(&quot;000000ff&quot;)</code>.</p><h3 class="detail-description-title" id="property-signal_debug_color"><code>signal_debug_color</code> : <code>Color</code></h3><p class="values-explanation">Color for signal log messages. Default: <code>Color(&quot;000000ff&quot;)</code>.</p><h3 class="detail-description-title" id="property-property_debug_color"><code>property_debug_color</code> : <code>Color</code></h3><p class="values-explanation">Color for watched-property changes. Default: <code>Color(&quot;000000ff&quot;)</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>This Resource has no methods or signals of its own. Its three exported colors are read by <code>Debug</code> during runtime initialization.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">var palette := DebugPalette.new()
+palette.time_debug_color = Color.YELLOW
+palette.signal_debug_color = Color.RED
+palette.property_debug_color = Color.CYAN
+
+var debugger := Debug.new()
+debugger.theme_palette = palette
+add_child(debugger) # Assign the palette before Debug enters the tree.</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The palette contains only colors; it does not change timestamps, message formatting, display mode, or which signals/properties are observed. If a palette is assigned, its three colors replace the Debug node colors at setup.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>State (Node-Based) — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">State (Node-Based)</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">A base class for a node-based FSM state. Extend it to implement state entry/exit, frame and physics updates, and input handling.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A base class for a node-based FSM state. Extend it to implement state entry/exit, frame and physics updates, and input handling.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Create a script extending <code>StateNB</code>, attach it to a state node under <code>FiniteStateMachineNB</code>, and implement the callbacks needed by that state. Add sibling states as FSM children too, then populate <code>states_that_can_change</code> with the states the script may enter.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-states_that_can_change">states_that_can_change</a></td><td><code>Dictionary[StringName, StateNB]</code></td><td><code>{}</code></td><td>Optional name-to-state lookup for transitions implemented by your state script.</td></tr><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Assigned by the parent FSM when the state is initialized.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-states_that_can_change"><code>states_that_can_change</code> : <code>Dictionary[StringName, StateNB]</code></h3><p class="values-explanation">Optional name-to-state lookup for transitions implemented by your state script. Default: <code>{}</code>.</p><h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Assigned by the parent FSM when the state is initialized. Default: <code>null</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p><code>switch_state(state: StateNB)</code> signal asks the parent FSM to transition. Override these hooks in derived scripts:</p><ul><li><code>_enter_state()</code> / <code>_exit_state()</code>: one-time activation and cleanup.</li><li><code>_update(delta)</code>: per-render-frame state logic.</li><li><code>_physics_update(delta)</code>: fixed-step movement or physics logic.</li><li><code>_transition()</code>: an empty hook in the base class; the base FSM does not invoke it automatically.</li><li><code>unhandle_input(event)</code>: unhandled input forwarded by the FSM (note the method spelling).</li></ul></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">extends StateNB
+
+func _enter_state() -&gt; void:
+    user.set_physics_process(true)
+
+func unhandle_input(event: InputEvent) -&gt; void:
+    if event.is_action_pressed(&quot;ui_cancel&quot;):
+        switch_state.emit(states_that_can_change[&amp;&quot;paused&quot;])</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The base implementation is intentionally empty. The parent FSM assigns user and connects switch_state only for child states; a state created elsewhere needs its own initialization and signal wiring.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

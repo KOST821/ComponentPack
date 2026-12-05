@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>Finite State Machine (Node-Based) — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Finite State Machine (Node-Based)</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">A node-tree finite state machine that owns StateNB child nodes and forwards process, physics, and unhandled-input callbacks to its active state.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A node-tree finite state machine that owns StateNB child nodes and forwards process, physics, and unhandled-input callbacks to its active state.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add a <code>FiniteStateMachineNB</code> beneath the actor, add one <code>StateNB</code>-derived node per state, assign <code>initial_state</code>, and optionally assign <code>user</code>. The FSM defaults the user to its parent, assigns that same user to its direct state children, connects each child’s <code>switch_state</code> signal, and enters the initial state at ready time.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Actor or object controlled by the active state; defaults to parent.</td></tr><tr><td><a href="#property-initial_state">initial_state</a></td><td><code>StateNB</code></td><td><code>null</code></td><td>State child activated when the FSM becomes ready.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor or object controlled by the active state; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-initial_state"><code>initial_state</code> : <code>StateNB</code></h3><p class="values-explanation">State child activated when the FSM becomes ready. Default: <code>null</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>The FSM forwards <code>_process(delta)</code> to the active state’s <code>_update(delta)</code>, physics ticks to <code>_physics_update(delta)</code>, and unhandled events to <code>unhandle_input(event)</code>.</p><p>State changes are requested by emitting <code>switch_state(next_state)</code> from a child StateNB. The FSM exits the old state, assigns the new one, then enters it; requesting the already-active state is ignored. There is no separate public change-state method.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Example methods in a script extending StateNB
+func unhandle_input(event: InputEvent) -&gt; void:
+    if event.is_action_pressed(&quot;ui_accept&quot;):
+        switch_state.emit(states_that_can_change[&amp;&quot;playing&quot;])
+
+func _enter_state() -&gt; void:
+    print(&quot;Entered menu state&quot;)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Only direct children of the FSM receive the user assignment and signal connection. The base StateNB’s states_that_can_change dictionary is for your state logic to use; the FSM does not automatically resolve dictionary keys or trigger transitions from it. Implement the virtual hook methods in derived state scripts.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

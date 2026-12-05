@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>DropManager — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">DropManager</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">A weighted loot-table service that rolls configured RateLine resources and returns aggregated item/quantity dictionaries.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A weighted loot-table service that rolls configured RateLine resources and returns aggregated item/quantity dictionaries.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">The plugin registers this node as the <code>DropManager</code> autoload. Add a <code>RateLine</code> resource for each string ID in <code>editor_drop_table</code>, define its drops and weights, then request loot by that ID. The manager builds its runtime cache in <code>_ready()</code>; configure tables before the game starts.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-use_global_drop_chance">use_global_drop_chance</a></td><td><code>bool</code></td><td><code>true</code></td><td>Rolls the RateLine overall chance before individual item rolls.</td></tr><tr><td><a href="#property-use_min_max_quantities">use_min_max_quantities</a></td><td><code>bool</code></td><td><code>true</code></td><td>Uses each item’s minimum/maximum quantity; false always gives quantity 1.</td></tr><tr><td><a href="#property-editor_drop_table">editor_drop_table</a></td><td><code>Dictionary[String, RateLine]</code></td><td><code>{}</code></td><td>Maps a stable target ID to its loot-pool resource.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-use_global_drop_chance"><code>use_global_drop_chance</code> : <code>bool</code></h3><p class="values-explanation">Rolls the RateLine overall chance before individual item rolls. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-use_min_max_quantities"><code>use_min_max_quantities</code> : <code>bool</code></h3><p class="values-explanation">Uses each item’s minimum/maximum quantity; false always gives quantity 1. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-editor_drop_table"><code>editor_drop_table</code> : <code>Dictionary[String, RateLine]</code></h3><p class="values-explanation">Maps a stable target ID to its loot-pool resource. Default: <code>{}</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-get-drop">Array[Dictionary] get_drop(target_id: String, luck: float = 1.0, rolls: int = 1)</h3><p>Rolls the named pool and returns an array of dictionaries shaped like <code>{"item": Variant, "amount": int}</code>. Repeated appearances of the same item are combined into one result. A failed global chance or empty pool returns <code>[]</code>; an unknown ID reports an error and returns an empty array.</p><p><code>luck</code> defaults to 1.0 (neutral). It scales the global chance and modifies item weights, with rarer entries receiving a larger exponent. <code>rolls</code> is clamped to at least one.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># DropManager is the plugin autoload singleton.
+var loot: Array[Dictionary] = DropManager.get_drop(&quot;forest_chest&quot;, 1.0, 2)
+for result in loot:
+    var item: Variant = result[&quot;item&quot;]
+    var amount: int = result[&quot;amount&quot;]
+    print(&quot;Received &quot;, amount, &quot; of &quot;, item)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">For each pool, the editor warns unless the X (weight) values total 100; zero/negative weights are excluded from the runtime roll. Min/max quantities are rounded to integers and swapped if entered in reverse order. Because the cache is built once on ready, changing resources at runtime does not rebuild the cached tables. The global chance check happens once per get_drop call, not once per roll.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

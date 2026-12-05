@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>SceneSpawner — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">SceneSpawner</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Instantiates a configured PackedScene either as a child of a chosen parent or at the current scene root, with optional transform matching.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Instantiates a configured PackedScene either as a child of a chosen parent or at the current scene root, with optional transform matching.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>SceneSpawner</code> to the scene and assign a <code>PackedScene</code>. Call <code>instantiate()</code> when you need an unattached instance to configure before adding it, or <code>spawn(parent)</code> to instantiate and add it. By default spawn uses the component’s parent.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-scene">scene</a></td><td><code>PackedScene</code></td><td><code>null</code></td><td>Scene resource instantiated by the methods.</td></tr><tr><td><a href="#property-spawn_top_level">spawn_top_level</a></td><td><code>bool</code></td><td><code>false</code></td><td>When spawning, adds the instance to the current scene rather than the supplied parent.</td></tr><tr><td><a href="#property-match_transform_top_level">match_transform_top_level</a></td><td><code>bool</code></td><td><code>false</code></td><td>When top-level spawning, copies the source parent’s global transform/position/rotation where supported.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-scene"><code>scene</code> : <code>PackedScene</code></h3><p class="values-explanation">Scene resource instantiated by the methods. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-spawn_top_level"><code>spawn_top_level</code> : <code>bool</code></h3><p class="values-explanation">When spawning, adds the instance to the current scene rather than the supplied parent. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-match_transform_top_level"><code>match_transform_top_level</code> : <code>bool</code></h3><p class="values-explanation">When top-level spawning, copies the source parent’s global transform/position/rotation where supported. Default: <code>false</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-instantiate">Node instantiate()</h3><p>Returns a fresh, unattached instance of <code>scene</code>; returns null if no scene is assigned. Use this to set properties before adding the node.</p><h3 class="detail-description-title" id="method-spawn">Node spawn(parent: Node = get_parent())</h3><p>Instantiates then adds the node. With <code>spawn_top_level</code>, the destination is <code>current_scene</code>; when transform matching is also enabled, a Node3D copies its source’s global transform, while other nodes copy global_position/global_rotation when both expose them.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var spawner: SceneSpawner = $ProjectileSpawner
+
+func fire() -&gt; void:
+    var projectile: Node = spawner.instantiate()
+    if projectile == null:
+        return
+    if projectile is Node2D:
+        projectile.global_position = global_position
+    get_tree().current_scene.add_child(projectile)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Assign a valid PackedScene before calling spawn; unlike instantiate(), spawn has no null guard after instantiation. Non-Node3D instances are added with call_deferred; Node3D instances are added immediately. Top-level transform matching is applied only when spawn_top_level is true.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

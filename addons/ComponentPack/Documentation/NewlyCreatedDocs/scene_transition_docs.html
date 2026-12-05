@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>SceneTransition — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">SceneTransition</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Animates a Control’s ShaderMaterial progress parameter from clear to covered or back, providing transition signals around the tween.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Animates a Control’s ShaderMaterial progress parameter from clear to covered or back, providing transition signals around the tween.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add under a full-screen Control (commonly ColorRect), assign it as <code>target</code>, and give the target a ShaderMaterial whose shader exposes a float uniform named <code>progress</code> with compatible 0-to-1.1 coverage behavior. Call <code>transition_out()</code> before scene replacement and <code>transition_in()</code> after loading the next scene.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-target">target</a></td><td><code>Control</code></td><td><code>null</code></td><td>Control whose material is animated; defaults to parent if it is a Control.</td></tr><tr><td><a href="#property-transition_time">transition_time</a></td><td><code>float</code></td><td><code>1.5 s</code></td><td>Tween duration.</td></tr><tr><td><a href="#property-ease_type">ease_type</a></td><td><code>Tween.EaseType</code></td><td><code>EASE_IN</code></td><td>Tween easing.</td></tr><tr><td><a href="#property-trans_type">trans_type</a></td><td><code>Tween.TransitionType</code></td><td><code>TRANS_LINEAR</code></td><td>Tween interpolation transition.</td></tr><tr><td><a href="#property-material">material</a></td><td><code>ShaderMaterial</code></td><td><code>null</code></td><td>Optional material assigned to target before animation.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-target"><code>target</code> : <code>Control</code></h3><p class="values-explanation">Control whose material is animated; defaults to parent if it is a Control. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-transition_time"><code>transition_time</code> : <code>float</code></h3><p class="values-explanation">Tween duration. Default: <code>1.5 s</code>.</p><h3 class="detail-description-title" id="property-ease_type"><code>ease_type</code> : <code>Tween.EaseType</code></h3><p class="values-explanation">Tween easing. Default: <code>EASE_IN</code>.</p><h3 class="detail-description-title" id="property-trans_type"><code>trans_type</code> : <code>Tween.TransitionType</code></h3><p class="values-explanation">Tween interpolation transition. Default: <code>TRANS_LINEAR</code>.</p><h3 class="detail-description-title" id="property-material"><code>material</code> : <code>ShaderMaterial</code></h3><p class="values-explanation">Optional material assigned to target before animation. Default: <code>null</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p><code>transition_out()</code> animates progress from 0.0 to 1.1 (cover). <code>transition_in()</code> animates from 1.1 to 0.0 (reveal). The component sets the starting shader value immediately to avoid a stale first frame. <code>transition_started</code> emits before the tween; <code>transition_finished</code> emits when it completes.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var transition: SceneTransition = $SceneTransition
+
+func change_level(path: String) -&gt; void:
+    transition.transition_out()
+    await transition.transition_finished
+    get_tree().change_scene_to_file(path)
+    await get_tree().process_frame
+    transition.transition_in()
+    await transition.transition_finished</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The transition methods return void; they cannot be awaited directly as written. To sequence reliably, connect to transition_finished or await a separate signal wrapper. The ShaderMaterial must be available on target (or assigned via material) and expose the expected progress parameter. The same material resource may be shared; duplicate it if per-instance progress must be isolated.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

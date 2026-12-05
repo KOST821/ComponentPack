@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>Finite State Machine (User-Based) — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Finite State Machine (User-Based)</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>FiniteStateMachineUB</code> as a child of the actor and assign the actor to <code>user</code> (or use the parent fallback). Make each state a GDScript class extending <code>StateUB</code>, then call <code>change_state(StateClass)</code> to instantiate and enter it.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Actor or object supplied to each state; defaults to parent.</td></tr><tr><td><a href="#property-current_state">current_state</a></td><td><code>StateUB</code></td><td><code>null</code></td><td>Current RefCounted state instance; managed by the FSM.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor or object supplied to each state; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-current_state"><code>current_state</code> : <code>StateUB</code></h3><p class="values-explanation">Current RefCounted state instance; managed by the FSM. Default: <code>null</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-change-state">StateUB change_state(new_state_class: GDScript)</h3><p>Returns the active state instance. If the requested script is already active, it returns the existing instance without exiting/re-entering. Otherwise it exits the current state, instantiates the supplied script, verifies it extends StateUB, assigns <code>user</code>, enters it, emits <code>state_changed</code>, and returns it. Invalid state scripts report an error and return null.</p><p>The active state receives <code>_update(delta)</code>, <code>_physics_update(delta)</code>, and <code>unhandled_input(event)</code> from the matching node callbacks.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">extends CharacterBody2D
+
+@onready var state_machine: FiniteStateMachineUB = $FiniteStateMachineUB
+
+func _ready() -&gt; void:
+    state_machine.change_state(IdleState)
+
+func _physics_process(_delta: float) -&gt; void:
+    move_and_slide()</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The state argument is a GDScript class resource, not a state instance. Each transition constructs a fresh instance; switching to the same script preserves the current instance. State classes inherit RefCounted, so they are not scene-tree nodes and must not rely on Node lifecycle callbacks.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

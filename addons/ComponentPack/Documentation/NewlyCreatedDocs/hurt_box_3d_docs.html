@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>HurtBox3D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">HurtBox3D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Area3D</p>
+    <p class="inherit">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>HurtBox3D</code> with a CollisionShape3D to the vulnerable actor. Assign the health-handling node to <code>health_counter</code>, and set <code>method</code> to its single-argument damage function (typically <code>take_damage</code>). Its monitoring is disabled on ready; configure collision layers/masks for overlap detection.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-health_counter">health_counter</a></td><td><code>Node</code></td><td><code>null</code></td><td>Object receiving the deferred damage method call.</td></tr><tr><td><a href="#property-method">method</a></td><td><code>String</code></td><td><code>&quot;take_damage&quot;</code></td><td>Method called on health_counter; empty values fall back to take_damage.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-health_counter"><code>health_counter</code> : <code>Node</code></h3><p class="values-explanation">Object receiving the deferred damage method call. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-method"><code>method</code> : <code>String</code></h3><p class="values-explanation">Method called on health_counter; empty values fall back to take_damage. Default: <code>&quot;take_damage&quot;</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area3D)</h3><p>Schedules <code>health_counter.call_deferred(method, damage)</code> if a receiver exists, warns if it does not, and emits <code>damage_taken(damage, area)</code>.</p><p>Signal: <code>damage_taken(damage: float, area: Area3D)</code>.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var hurt_box: HurtBox3D = $HurtBox3D
+@onready var health: Health3D = $Health3D
+
+func _ready() -&gt; void:
+    hurt_box.health_counter = health
+    hurt_box.method = &quot;take_damage&quot;</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The forwarded health call receives only the damage amount and is deferred; the Area3D argument is available in the signal only. Check that the configured method exists and accepts one float argument.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

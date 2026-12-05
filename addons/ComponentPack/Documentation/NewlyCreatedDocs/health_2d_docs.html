@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>Health2D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Health2D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Tracks a 2D actor’s health, emits damage/healing/death notifications, optionally spawns a scene on death, and then destroys the actor or reloads the scene.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Tracks a 2D actor’s health, emits damage/healing/death notifications, optionally spawns a scene on death, and then destroys the actor or reloads the scene.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add the component under the actor, set <code>user</code> explicitly, choose max and starting health, then call <code>take_damage()</code> and <code>heal()</code> from gameplay code. Connect <code>health_changed</code> to a HUD and <code>died</code> to other death behavior.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>2D owner whose position is used for death drops and which is removed on death.</td></tr><tr><td><a href="#property-max_health">max_health</a></td><td><code>float</code></td><td><code>100.0</code></td><td>Upper bound for healing and initial-health calculation.</td></tr><tr><td><a href="#property-starting_health_per">starting_health_per</a></td><td><code>float</code></td><td><code>100.0</code></td><td>Percent of max_health assigned during _ready().</td></tr><tr><td><a href="#property-post_death_action">post_death_action</a></td><td><code>PostDeath</code></td><td><code>DESTROY_NODE</code></td><td>Destroy the user node or reload the current scene.</td></tr><tr><td><a href="#property-drop_on_death">drop_on_death</a></td><td><code>PackedScene</code></td><td><code>null</code></td><td>Optional scene instantiated at the owner’s global position when death occurs.</td></tr><tr><td><a href="#property-health">health</a></td><td><code>float</code></td><td><code>max_health</code></td><td>Current health value; updated at ready and by damage/healing.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">2D owner whose position is used for death drops and which is removed on death. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-max_health"><code>max_health</code> : <code>float</code></h3><p class="values-explanation">Upper bound for healing and initial-health calculation. Default: <code>100.0</code>.</p><h3 class="detail-description-title" id="property-starting_health_per"><code>starting_health_per</code> : <code>float</code></h3><p class="values-explanation">Percent of max_health assigned during _ready(). Default: <code>100.0</code>.</p><h3 class="detail-description-title" id="property-post_death_action"><code>post_death_action</code> : <code>PostDeath</code></h3><p class="values-explanation">Destroy the user node or reload the current scene. Default: <code>DESTROY_NODE</code>.</p><h3 class="detail-description-title" id="property-drop_on_death"><code>drop_on_death</code> : <code>PackedScene</code></h3><p class="values-explanation">Optional scene instantiated at the owner’s global position when death occurs. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-health"><code>health</code> : <code>float</code></h3><p class="values-explanation">Current health value; updated at ready and by damage/healing. Default: <code>max_health</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-take-damage">void take_damage(amount: float)</h3><p>Subtracts the amount, emits <code>health_changed(current, max)</code> and <code>damage_taken</code>, then runs death behavior when health is zero or lower. Damage is not clamped, and repeated calls at or below zero can invoke death behavior again.</p><h3 class="detail-description-title" id="method-heal">void heal(amount: float)</h3><p>Adds health up to <code>max_health</code>, then emits <code>health_gained</code> and <code>health_changed</code>. The component does not clamp health to zero or reject negative amounts.</p><p>Signals: <code>damage_taken()</code>, <code>health_gained()</code>, <code>died()</code>, and <code>health_changed(current: float, max: float)</code>.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var health: Health2D
+
+func hit_by_enemy(damage: float) -&gt; void:
+    health.take_damage(damage)
+
+func collect_healing(amount: float) -&gt; void:
+    health.heal(amount)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Set user explicitly and choose DESTROY_NODE or RESTART_SCENE deliberately. If user is left empty, the current parent-fallback check rejects a Node2D or Control parent because it tests for both types at once; a non-null user is not type-checked by that condition. A death drop is added deferred to the current scene. Health3D does not share this exact check.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>InteractiveUI — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">InteractiveUI</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Adds a hover response to a Control by tweening it to a larger scale and a small random tilt, then restoring its original transform when the pointer leaves.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Adds a hover response to a Control by tweening it to a larger scale and a small random tilt, then restoring its original transform when the pointer leaves.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add this node as a child of a Control or assign <code>user</code>. Ensure the Control can receive mouse-entered/exited events. Tune the target scale, rotation range, tween duration, ease, and transition in the Inspector.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Control</code></td><td><code>null</code></td><td>Control whose hover events and transform are used; defaults to parent.</td></tr><tr><td><a href="#property-ease_type">ease_type</a></td><td><code>Tween.EaseType</code></td><td><code>0 / Godot default</code></td><td>Tween easing applied to enter and exit animations.</td></tr><tr><td><a href="#property-trans_type">trans_type</a></td><td><code>Tween.TransitionType</code></td><td><code>0 / Godot default</code></td><td>Tween transition curve.</td></tr><tr><td><a href="#property-max_scale">max_scale</a></td><td><code>Vector2</code></td><td><code>(1.3, 1.3)</code></td><td>Scale used while hovered.</td></tr><tr><td><a href="#property-min_rotation">min_rotation</a></td><td><code>float</code></td><td><code>17.0°</code></td><td>Lower bound for the random hover tilt magnitude.</td></tr><tr><td><a href="#property-max_rotation">max_rotation</a></td><td><code>float</code></td><td><code>21.0°</code></td><td>Upper bound for the random hover tilt magnitude.</td></tr><tr><td><a href="#property-time">time</a></td><td><code>float</code></td><td><code>0.29</code></td><td>Duration in seconds for each hover tween.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Control</code></h3><p class="values-explanation">Control whose hover events and transform are used; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-ease_type"><code>ease_type</code> : <code>Tween.EaseType</code></h3><p class="values-explanation">Tween easing applied to enter and exit animations. Default: <code>0 / Godot default</code>.</p><h3 class="detail-description-title" id="property-trans_type"><code>trans_type</code> : <code>Tween.TransitionType</code></h3><p class="values-explanation">Tween transition curve. Default: <code>0 / Godot default</code>.</p><h3 class="detail-description-title" id="property-max_scale"><code>max_scale</code> : <code>Vector2</code></h3><p class="values-explanation">Scale used while hovered. Default: <code>(1.3, 1.3)</code>.</p><h3 class="detail-description-title" id="property-min_rotation"><code>min_rotation</code> : <code>float</code></h3><p class="values-explanation">Lower bound for the random hover tilt magnitude. Default: <code>17.0°</code>.</p><h3 class="detail-description-title" id="property-max_rotation"><code>max_rotation</code> : <code>float</code></h3><p class="values-explanation">Upper bound for the random hover tilt magnitude. Default: <code>21.0°</code>.</p><h3 class="detail-description-title" id="property-time"><code>time</code> : <code>float</code></h3><p class="values-explanation">Duration in seconds for each hover tween. Default: <code>0.29</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>No public custom methods or signals are exposed. On ready, the component stores the Control’s starting rotation and scale, centers its pivot ratio, and connects mouse signals. Entering starts parallel scale/rotation tweens; exiting tweens back to the captured transform. An in-progress tween is killed before a replacement begins.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Add InteractiveUI under a Button or other Control.
+# Assign user in the Inspector, or let it use its parent.
+# Set max_scale, min_rotation, max_rotation, and time to taste.
+# The component responds automatically to pointer enter/exit.</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The component stores the initial transform once; if another system changes the Control’s scale/rotation later, the exit tween still restores the original values captured at ready. The configured rotation values are magnitudes, and the sign is chosen randomly on each hover.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

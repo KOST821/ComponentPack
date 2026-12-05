@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>State (User-Based) — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">State (User-Based)</h1>
+    <p class="inherit"><strong>Inherits:</strong> RefCounted</p>
+    <p class="inherit">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Create a GDScript class extending <code>StateUB</code>. Implement the hooks required by that state, then pass the class (not an instance) into <code>FiniteStateMachineUB.change_state()</code>. The FSM assigns its actor to the state’s <code>user</code> before calling <code>_enter_state()</code>.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Actor controlled by the state; assigned by the FSM before entry.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry. Default: <code>null</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>Override <code>_enter_state()</code>, <code>_exit_state()</code>, <code>_update(delta)</code>, <code>_physics_update(delta)</code>, and <code>unhandled_input(event)</code>. All are no-op hooks in the base class. StateUB has no signals or transition method; request transitions through the FSM from code that has access to it.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">extends StateUB
+
+func _enter_state() -&gt; void:
+    user.velocity = Vector2.ZERO
+
+func _physics_update(_delta: float) -&gt; void:
+    if user.is_on_floor() and Input.is_action_just_pressed(&quot;jump&quot;):
+        user.velocity.y = -400.0</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">StateUB derives from RefCounted, not Node. It has no _ready() callback and cannot be added as a child. Keep a reference to the FSM in the actor or inject one into your state if it needs to request a transition.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>SquashAnimation — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">SquashAnimation</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Animates a Node2D or Control’s scale and rotation with configurable wave or Curve-based deformation, for squash-and-stretch and wobble effects.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Animates a Node2D or Control’s scale and rotation with configurable wave or Curve-based deformation, for squash-and-stretch and wobble effects.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add it under a Node2D or Control, assign <code>user</code> or use the parent fallback, set per-axis minimum/maximum scale multipliers and wave types, then enable it or call <code>play()</code>. Configure <code>looping</code>/<code>duration</code> for a one-shot, and use <code>stop()</code> to restore the captured transform.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Node2D or Control whose scale/rotation is animated; defaults to parent.</td></tr><tr><td><a href="#property-speed">speed</a></td><td><code>float</code></td><td><code>3.0</code></td><td>Rate at which the animation time advances.</td></tr><tr><td><a href="#property-looping">looping</a></td><td><code>bool</code></td><td><code>true</code></td><td>Whether the effect repeats.</td></tr><tr><td><a href="#property-duration">duration</a></td><td><code>float</code></td><td><code>1.0 s</code></td><td>One-shot duration when looping is false; -1 is treated as unbounded.</td></tr><tr><td><a href="#property-enable">enable</a></td><td><code>bool</code></td><td><code>false</code></td><td>Starts/stops the effect; disabling resets the transform.</td></tr><tr><td><a href="#property-editor_disable">editor_disable</a></td><td><code>bool</code></td><td><code>true</code></td><td>Suppresses editor preview and resets while disabled in editor.</td></tr><tr><td><a href="#property-x_lowest_point---x_max_point">x_lowest_point / x_max_point</a></td><td><code>float</code></td><td><code>0.9 / 1.1</code></td><td>Scale multipliers used for horizontal deformation.</td></tr><tr><td><a href="#property-x_type---x_curve">x_type / x_curve</a></td><td><code>TYPE / Curve</code></td><td><code>SINE / null</code></td><td>Wave or curve used for X scaling.</td></tr><tr><td><a href="#property-y_lowest_point---y_max_point">y_lowest_point / y_max_point</a></td><td><code>float</code></td><td><code>0.9 / 1.1</code></td><td>Scale multipliers used for vertical deformation.</td></tr><tr><td><a href="#property-y_type---y_curve">y_type / y_curve</a></td><td><code>TYPE / Curve</code></td><td><code>COSINE / null</code></td><td>Wave or curve used for Y scaling.</td></tr><tr><td><a href="#property-target_tilt_degrees">target_tilt_degrees</a></td><td><code>float</code></td><td><code>15.0°</code></td><td>Maximum rotation wobble magnitude.</td></tr><tr><td><a href="#property-tilt_speed">tilt_speed</a></td><td><code>float</code></td><td><code>10.0</code></td><td>How quickly the rotation approaches the wobble angle.</td></tr><tr><td><a href="#property-wobble_frequency">wobble_frequency</a></td><td><code>float</code></td><td><code>0.5 Hz</code></td><td>Frequency multiplier for the rotation wave.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Node2D or Control whose scale/rotation is animated; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-speed"><code>speed</code> : <code>float</code></h3><p class="values-explanation">Rate at which the animation time advances. Default: <code>3.0</code>.</p><h3 class="detail-description-title" id="property-looping"><code>looping</code> : <code>bool</code></h3><p class="values-explanation">Whether the effect repeats. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-duration"><code>duration</code> : <code>float</code></h3><p class="values-explanation">One-shot duration when looping is false; -1 is treated as unbounded. Default: <code>1.0 s</code>.</p><h3 class="detail-description-title" id="property-enable"><code>enable</code> : <code>bool</code></h3><p class="values-explanation">Starts/stops the effect; disabling resets the transform. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-editor_disable"><code>editor_disable</code> : <code>bool</code></h3><p class="values-explanation">Suppresses editor preview and resets while disabled in editor. Default: <code>true</code>.</p><h3 class="detail-description-title" id="property-x_lowest_point---x_max_point"><code>x_lowest_point / x_max_point</code> : <code>float</code></h3><p class="values-explanation">Scale multipliers used for horizontal deformation. Default: <code>0.9 / 1.1</code>.</p><h3 class="detail-description-title" id="property-x_type---x_curve"><code>x_type / x_curve</code> : <code>TYPE / Curve</code></h3><p class="values-explanation">Wave or curve used for X scaling. Default: <code>SINE / null</code>.</p><h3 class="detail-description-title" id="property-y_lowest_point---y_max_point"><code>y_lowest_point / y_max_point</code> : <code>float</code></h3><p class="values-explanation">Scale multipliers used for vertical deformation. Default: <code>0.9 / 1.1</code>.</p><h3 class="detail-description-title" id="property-y_type---y_curve"><code>y_type / y_curve</code> : <code>TYPE / Curve</code></h3><p class="values-explanation">Wave or curve used for Y scaling. Default: <code>COSINE / null</code>.</p><h3 class="detail-description-title" id="property-target_tilt_degrees"><code>target_tilt_degrees</code> : <code>float</code></h3><p class="values-explanation">Maximum rotation wobble magnitude. Default: <code>15.0°</code>.</p><h3 class="detail-description-title" id="property-tilt_speed"><code>tilt_speed</code> : <code>float</code></h3><p class="values-explanation">How quickly the rotation approaches the wobble angle. Default: <code>10.0</code>.</p><h3 class="detail-description-title" id="property-wobble_frequency"><code>wobble_frequency</code> : <code>float</code></h3><p class="values-explanation">Frequency multiplier for the rotation wave. Default: <code>0.5 Hz</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-play">void play()</h3><p>Enables the effect and resets its elapsed time at runtime.</p><h3 class="detail-description-title" id="method-stop">void stop()</h3><p>Disables the effect and restores the scale/rotation captured at ready time.</p><h3 class="detail-description-title" id="method-get-type">float get_type(type, max_point, lowest_point, time_pass, curve = null, anim_duration = 1.0)</h3><p>Returns a scale multiplier from the selected SINE, COSINE, TANGENT (clamped), SINE_AND_COSINE, BOUNCE, or CURVE mode. Curve mode maps normalized time into the curve’s 0–1 output and then into the supplied low/high range.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var squash: SquashAnimation = $SquashAnimation
+
+func land() -&gt; void:
+    squash.play()
+
+func cancel_effect() -&gt; void:
+    squash.stop()</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Scale is computed relative to the base scale captured in _ready(); the component directly writes user.scale and user.rotation while enabled. Curve mode requires a Curve resource and a nonzero anim_duration for meaningful modulo mapping. One-shot duration is checked against animation time, which advances by delta * speed.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

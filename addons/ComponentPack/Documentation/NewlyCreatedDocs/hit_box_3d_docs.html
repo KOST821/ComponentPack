@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>HitBox3D — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">HitBox3D</h1>
+    <p class="inherit"><strong>Inherits:</strong> Area3D</p>
+    <p class="inherit">A 3D attack area that detects overlapping HurtBox3D areas and forwards its configured damage value.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">A 3D attack area that detects overlapping HurtBox3D areas and forwards its configured damage value.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>HitBox3D</code> and a CollisionShape3D to an attack/hazard scene. Configure collision layers and masks so it detects the target’s HurtBox3D. Set <code>damage</code>; the component marks itself non-monitorable and connects to area-entered events at ready time.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-damage">damage</a></td><td><code>float</code></td><td><code>10.0</code></td><td>Damage value passed to a detected HurtBox3D.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-damage"><code>damage</code> : <code>float</code></h3><p class="values-explanation">Damage value passed to a detected HurtBox3D. Default: <code>10.0</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><p>There are no public custom methods or signals. The internal overlap handler ignores areas that are not HurtBox3D or do not expose <code>take_damage</code>; valid hurtboxes receive the configured damage.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Put the HitBox3D and CollisionShape3D on the attack area.
+@onready var hit_box: HitBox3D = $HitBox3D
+
+func enable_attack() -&gt; void:
+    hit_box.damage = 20.0</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">Area3D overlap detection requires suitable collision layers/masks. The current handler passes the contacted HurtBox3D as the second take_damage argument, so the hurtbox signal’s area parameter refers to the receiver area rather than the attacking hitbox.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>

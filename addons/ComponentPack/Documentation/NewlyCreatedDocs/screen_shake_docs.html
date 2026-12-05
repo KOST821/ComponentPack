@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
+  <title>ScreenShake — Component Docs</title>
+</head>
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">ScreenShake</h1>
+    <p class="inherit"><strong>Inherits:</strong> Node</p>
+    <p class="inherit">Applies decaying trauma-based random or noise-driven camera offsets, with optional 2D camera roll.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+    <p class="description">Applies decaying trauma-based random or noise-driven camera offsets, with optional 2D camera roll.</p>
+
+    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
+    <p class="values-explanation">Add <code>ScreenShake</code> as a child of a Camera2D or Camera3D. Call <code>add_trauma(amount)</code> at impact events. Tune maximum offsets and decay; optionally assign FastNoiseLite and enable noise for smoother coherent motion.</p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody><tr><td><a href="#property-max_offset">max_offset</a></td><td><code>Vector2</code></td><td><code>(50, 50)</code></td><td>Maximum horizontal/vertical camera displacement in pixels (2D) or meters (3D).</td></tr><tr><td><a href="#property-max_roll">max_roll</a></td><td><code>float</code></td><td><code>10.0°</code></td><td>Maximum rotational roll; used only by Camera2D.</td></tr><tr><td><a href="#property-trauma_reduction_rate">trauma_reduction_rate</a></td><td><code>float</code></td><td><code>0.8</code></td><td>Trauma removed per second.</td></tr><tr><td><a href="#property-noise">noise</a></td><td><code>FastNoiseLite</code></td><td><code>null</code></td><td>Noise resource used when use_noise is enabled.</td></tr><tr><td><a href="#property-use_noise">use_noise</a></td><td><code>bool</code></td><td><code>false</code></td><td>Select coherent noise rather than independent random samples.</td></tr><tr><td><a href="#property-noise_speed">noise_speed</a></td><td><code>float</code></td><td><code>50.0</code></td><td>Noise sampling speed.</td></tr><tr><td><a href="#property-camera">camera</a></td><td><code>Node</code></td><td><code>parent</code></td><td>Runtime camera discovered from parent.</td></tr></tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h3 class="detail-description-title" id="property-max_offset"><code>max_offset</code> : <code>Vector2</code></h3><p class="values-explanation">Maximum horizontal/vertical camera displacement in pixels (2D) or meters (3D). Default: <code>(50, 50)</code>.</p><h3 class="detail-description-title" id="property-max_roll"><code>max_roll</code> : <code>float</code></h3><p class="values-explanation">Maximum rotational roll; used only by Camera2D. Default: <code>10.0°</code>.</p><h3 class="detail-description-title" id="property-trauma_reduction_rate"><code>trauma_reduction_rate</code> : <code>float</code></h3><p class="values-explanation">Trauma removed per second. Default: <code>0.8</code>.</p><h3 class="detail-description-title" id="property-noise"><code>noise</code> : <code>FastNoiseLite</code></h3><p class="values-explanation">Noise resource used when use_noise is enabled. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-use_noise"><code>use_noise</code> : <code>bool</code></h3><p class="values-explanation">Select coherent noise rather than independent random samples. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-noise_speed"><code>noise_speed</code> : <code>float</code></h3><p class="values-explanation">Noise sampling speed. Default: <code>50.0</code>.</p><h3 class="detail-description-title" id="property-camera"><code>camera</code> : <code>Node</code></h3><p class="values-explanation">Runtime camera discovered from parent. Default: <code>parent</code>.</p>
+
+    <h2 class="component-title" id="api">Methods and Signals</h2>
+    <div class="values-explanation"><h3 class="detail-description-title" id="method-add-trauma">void add_trauma(amount: float)</h3><p>Adds trauma, capped at 1.0. Shake intensity is trauma squared, so low values have a gentler effect than a linear scale. Trauma decays by <code>trauma_reduction_rate * delta</code>.</p></div>
+
+    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@onready var shake: ScreenShake = $Camera2D/ScreenShake
+
+func explode() -&gt; void:
+    shake.add_trauma(0.35)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="important-notes">Important Notes</h2>
+    <div class="note">The component must be a child of a Camera2D/Camera3D or it reports an error. Use non-negative trauma amounts (normally 0.0–1.0); values above 1.0 are capped, but negative values are not clamped. When noise mode is selected, assign a FastNoiseLite resource. 3D uses camera h_offset/v_offset and does not rotate; after trauma reaches zero, offsets are reset to zero.</div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+</body>
+</html>
