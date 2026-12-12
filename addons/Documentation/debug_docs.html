@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
+  <title>Debug — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+
+    <h1 class="component-title" id="component-title">
+      Debug <img src="../ComponentPack/Debug/bug.svg" alt="Bug Icon" width="32" height="32" />
+    </h1>
+
+    <p class="inherit">
+      <strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &lt;<a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+
+    <p class="fast-desc">
+      Observes a <a href="property-target">target</a> Node and reports its signal emissions and selected property
+      changes to the
+      Godot output, an optional RichTextLabel, or an optional in-game display.
+    </p>
+
+    <h2 class="component-title" id="description">
+      Description
+    </h2>
+
+    <p class="description">
+      Observes a <a href="property-target">target</a> Node and reports its signal emissions and selected property
+      changes.
+      It does not require any code to be added to the target (<i>so it saves you the printing</i>), and it can be used
+      in production builds.
+      The Debug node can be added to any scene and will function as expected.
+      It can be used to observe any<a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>, including<a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a> and<a href="https://docs.godotengine.org/en/stable/classes/class_node3d.html">
+        Node3D</a>, <strong>without</strong> modifying the target node.
+    </p>
+    <p class="description">
+      It can display messages in the Godot output, an optional RichTextLabel, or an optional in-game display (floating
+      text or draggable panel).
+    </p>
+
+    <h2 class="component-title" id="properties">
+      Properties
+    </h2>
+
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="#property-is_enabled">
+              Is Enabled</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a>
+          </td>
+          <td>
+            <strong><i>true</i></strong>
+          </td>
+          <td>
+            Enables/disables logging and display creation.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-target">
+              Target</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+              Node</a>
+          </td>
+          <td>
+            <code>null</code>
+          </td>
+          <td>
+            Node to observe; defaults to the parent.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-debug_indicator">
+              Debug Indicator</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+              String</a>
+          </td>
+          <td>
+            "[DEBUG]"
+          </td>
+          <td>
+            Prefix shown at the start of each message.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-timestamped">
+              Timestamped</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a>
+          </td>
+          <td>
+            <strong><i>true</i></strong>
+          </td>
+          <td>
+            Adds the local <i>system time</i> to each message.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-theme_palette">
+              Theme Palette</a>
+          </td>
+          <td>
+            <a href="debug_palette_docs.html">DebugPalette</a>
+          </td>
+          <td>
+            <code>null</code>
+          </td>
+          <td>
+            Palette resource that overrides the three log colors during setup.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-display_mode">
+              Display Mode</a>
+          </td>
+          <td>
+            <a href="#display-mode">DisplayMode</a>
+          </td>
+          <td>
+            Console Only
+          </td>
+          <td>
+            Choose console, floating text, or draggable panel output.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-label">
+              Label</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html">RichTextLabel</a></td>
+          <td>
+            <code>null</code>
+          </td>
+          <td>
+            <i>Optional</i> BBCode label that receives every message in addition to the selected display mode.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="#property-floating_history_lines">
+              Floating History Lines</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_int.html">
+              int</a>
+          </td>
+          <td>
+            3
+          </td>
+          <td>
+            Maximum recent lines shown above the target.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-floating_offset">
+              Floating Offset</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+              Vector2</a>
+          </td>
+          <td>
+            (0, -50)
+          </td>
+          <td>
+            Offset from target; 3D uses X and a scaled Y offset.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-divided_number">
+              Divided Number</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a>
+          </td>
+          <td>
+            50.0
+          </td>
+          <td>
+            Divisor used for the floating label Y offset on Node3D targets.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-draggable_history_lines">
+              Draggable History Lines</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_int.html">
+              int</a>
+          </td>
+          <td>
+            5
+          </td>
+          <td>
+            Maximum recent lines retained in the draggable panel.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-draggable_offset">
+              Draggable Offset</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+              Vector2</a>
+          </td>
+          <td>
+            (50, 50)
+          </td>
+          <td>
+            Panel starting position.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-draggable_minimum_size">
+              Draggable Minimum Size</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+              Vector2</a>
+          </td>
+          <td>
+            (400, 200)
+          </td>
+          <td>
+            Minimum draggable panel dimensions.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-ignored_signals">
+              Ignored Signals</a>
+          </td>
+          <td>
+            <a href="https://docs.godotengine.org/en/stable/classes/class_array.html">
+              Array</a>[<a href="https://docs.godotengine.org/en/stable/classes/class_stringname.html">
+              StringName</a>]
+          </td>
+          <td>
+            <div class="code-block">
+              <pre><code class="language-gdscript">[&"ready", &"draw"]</code></pre>
+            </div>
+          </td>
+          <td>
+            Signal names excluded from observation.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-only_script_signals">
+              Only Script Signals</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a>
+          </td>
+          <td>
+            <strong><i>false</i></strong>
+          </td>
+          <td>
+            When <i>enabled</i>, only signals declared by the target script are connected.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-only_name">
+              Only Name</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a>
+          </td>
+          <td>
+            <strong><i>true</i></strong>
+          </td>
+          <td>
+            When <i>enabled</i>, log signal names only; when <i>disabled</i>, include up to five signal arguments.
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <a href="#property-properties_to_watch">
+              Properties To Watch</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_array.html">
+              Array</a>[<a href="https://docs.godotengine.org/en/stable/classes/class_stringname.html">
+              StringName</a>]
+          </td>
+          <td>
+            <code>[]</code>
+          </td>
+          <td>
+            Exact target property names whose value changes should be logged.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="methods">
+      Methods
+    </h2>
+
+    <table class="methods-table">
+      <thead>
+        <tr>
+          <th>Return Type</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="void-type">
+              void</span></td>
+          <td>
+            <a href="#method-connect_signals">
+              connect_signals()</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+    <h3 class="detail-description-title" id="property-is_enabled">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;is_enabled&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">true</span>
+    </h3>
+
+    <p class="values-explanation">
+      An <i>on/off</i> switch for the debug feature.
+    </p>
+    <p class="values-explanation">
+      When <strong>disabled</strong>, the Debug node does not log messages or create
+      any display output. If <strong>enabled</strong>, it logs messages and creates the selected display output.
+    </p>
+
+    <h3 class="detail-description-title" id="property-target">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &nbsp;target&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      Node to observe; this is the node whose properties will be monitored for changes.
+    </p>
+    <div class="note">
+      If <strong>target</strong> is not assigned, the Debug node will default to observing its parent node.
+    </div>
+
+    <h3 class="detail-description-title" id="property-debug_indicator">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+        String</a>
+      &nbsp;debug_indicator&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">"[DEBUG]"</span>
+    </h3>
+
+    <p class="values-explanation">
+      Prefix shown at the start of each message. That prefix is used to identify messages from this Debug node in the
+      Godot output and in any assigned <a
+        href="https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html">RichTextLabel</a>.
+    </p>
+
+    <h3 class="detail-description-title" id="property-timestamped">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;timestamped&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">true</span>
+    </h3>
+
+    <p class="values-explanation">
+      Adds the local system time to each message. It is useful for tracking when changes happen.
+    </p>
+
+    <h3 class="detail-description-title" id="property-theme_palette">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_resource.html">
+        Resource</a>
+      &nbsp;theme_palette&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+    <p class="values-explanation">
+      A <a href="debug_palette.html">DebugPalette</a> resource that overrides the three log colors during setup.
+      Default colors are:
+    <table>
+      <tbody>
+        <tr>
+          <td>Time Debug Color</td>
+          <td><span class="color-token" style="--c: #FF69B4;"><code>Color.HOT_PINK</code></span></td>
+        </tr>
+        <tr>
+          <td>Signal Debug Color</td>
+          <td><span class="color-token" style="--c: #FF0000;"><code>Color.RED</code></span></td>
+        </tr>
+        <tr>
+          <td>Property Debug Color</td>
+          <td><span class="color-token" style="--c: #00FFFF;"><code>Color.CYAN</code></span></td>
+        </tr>
+      </tbody>
+    </table>
+    </p>
+    <p class="values-explanation">
+      The pack includes some palettes. <i><a href="debug_palette_docs.html#premade-palettes">Check them out.</a></i>
+    </p>
+
+    <h3 class="detail-description-title" id="property-display_mode">
+      <a class="in-method-link">
+        <a class="in-method-link" href="#display-mode">DisplayMode</a>
+      </a>
+      &nbsp;display_mode&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">DisplayMode.CONSOLE_ONLY</span>
+    </h3>
+
+    <p class="values-explanation">
+      It determines how the debug output is displayed. It gets a value of DisplayMode.
+    </p>
+
+    <h3 class="detail-description-title" id="property-label">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html">
+        RichTextLabel</a>
+      &nbsp;label&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      <i>Optional</i> <a
+        href="https://docs.godotengine.org/en/stable/tutorials/ui/bbcode_in_richtextlabel.html#using-bbcode">BBCode</a>
+      label that receives every message in addition to the selected
+      displaymode.
+    </p>
+
+    <h3 class="detail-description-title" id="property-floating_history_lines">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_int.html">
+        int</a>
+      &nbsp;floating_history_lines&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">3</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Maximum</strong> recent lines shown above the target.
+      So, if the target is a <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a>, the most recent 3 lines will be shown above it.
+      When the recent lines exceed the maximum, the oldest line is removed from the display.
+    </p>
+
+    <h3 class="detail-description-title" id="property-floating_offset">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+        Vector2</a>
+      &nbsp;floating_offset&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Vector2(0, -50)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Offset from target; 3D uses X and a scaled Y offset.
+    </p>
+
+    <h3 class="detail-description-title" id="property-divided_number">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;divided_number&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">50.0</span>
+    </h3>
+    <p class="values-explanation">
+      Divisor used for the floating label Y offset on <a
+        href="https://docs.godotengine.org/en/stable/classes/class_node3d.html">
+        Node3D</a> targets.
+    </p>
+
+    <h3 class="detail-description-title" id="property-draggable_history_lines">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_int.html">
+        int</a>
+      &nbsp;draggable_history_lines&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">5</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Maximum</strong> recent lines retained in the draggable panel.
+      When the recent lines exceed the maximum, the oldest line is removed from the display.
+    </p>
+
+    <h3 class="detail-description-title" id="property-draggable_offset">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+        Vector2</a>
+      &nbsp;draggable_offset&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Vector2(50, 50)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Panel starting position.
+    </p>
+
+    <h3 class="detail-description-title" id="property-draggable_minimum_size">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+        Vector2</a>
+      &nbsp;draggable_minimum_size&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Vector2(400, 200)</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Minimum</strong> draggable panel dimensions.
+    </p>
+
+    <h3 class="detail-description-title" id="property-ignored_signals">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_array.html">
+        Array</a>[<a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_stringname.html">
+        StringName</a>]
+      &nbsp;ignored_signals&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">[&"ready", &"draw"]</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Ignored</strong> signal names excluded from observation.
+      It is useful to ignore signals that are emitted frequently, such as "ready" and "draw", to reduce log clutter.
+    </p>
+    <div class="note">
+      The ignored signal names must be exact matches to the signal names emitted by the target
+      node.
+    </div>
+
+    <h3 class="detail-description-title" id="property-only_script_signals">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;only_script_signals&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">false</span>
+    </h3>
+
+    <p class="values-explanation">
+      When <strong>enabled</strong>, only signals declared by the target script are connected.
+      When <strong>disabled</strong>, all signals are connected.
+    </p>
+    <div class="note">
+      This property is useful when you want to observe only the signals that are specific to the target script,
+      rather than all signals emitted by the target node.
+    </div>
+
+    <h3 class="detail-description-title" id="property-only_name">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;only_name&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">true</span>
+    </h3>
+
+    <p class="values-explanation">
+      When <strong>enabled</strong>, log signal names only; when <strong>disabled</strong>, include up to five signal
+      arguments.
+    </p>
+    <div class="note">
+      If you want more than five signal arguments to be logged, you can modify the Debug node's code to increase the
+      limit. Check out the <a href="">
+        <a href="#increasing-signal-arguments">increasing signal arguments</a>
+      </a>
+    </div>
+
+    <h3 class="detail-description-title" id="property-properties_to_watch">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_array.html">
+        Array</a>[<a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_stringname.html">
+        StringName</a>]
+      &nbsp;properties_to_watch&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">[]</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong><i>Property names</i></strong> whose value changes should be logged.
+    </p>
+
+    <h2 class="component-title" id="api">
+      Method Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="method-connect_signals">
+      <span class="void-type">
+        void</span>
+      &nbsp;connect_signals<span style="color: var(--text-muted);">()</span>
+    </h3>
+
+    <p class="values-explanation">
+      A public method that can be called to connect the selected target signals,
+      but the normal lifecycle calls it during setup. Although it is not necessary to call this method, it can be useful
+      if you want to reconnect the signals after they have been disconnected.
+    </p>
+
+    <h2 class="component-title" id="usage-example">
+      Basic Use
+    </h2>
+
+    <p class="values-explanation">
+      The Debug node can be added to any scene and will function as expected. It can be used to observe any
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a>, including
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> and
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node3d.html">Node3D</a>, without modifying the
+      target
+      node.
+    </p>
+    <p class="values-explanation">
+      The following example shows how to reconnect signals to <strong>Debug</strong> node to a scene and connect it to
+      an <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> node.
+    </p>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var debug: Debug # The Debug node is assigned in the editor.
+
+func _ready() -> void:
+   # Create an Area2D node.
+   var area: Area2D = Area2D.new()
+   # Add the Area2D node to the scene tree.
+   add_child(area)
+   # Connect the mouse_entered signal of the Area2D node to a function that plays a sound.
+   area.mouse_entered.connect(play_sound)
+
+   # Because this Area2D was added after the Debug node, we need to call connect_signals() to connect this signal.
+   debug.connect_signals()
+
+func play_sound() -> void:
+   # Play a sound when the mouse enters the Area2D node.
+   print("Music playing!")</code></pre>
+    </div>
+
+    <h2 class="component-title" id="display-mode">
+      Display Mode
+    </h2>
+
+    <p class="values-explanation">
+      The <strong>Debug</strong> node can display messages in the Godot output, an optional RichTextLabel, or an
+      optional in-game
+      display (floating text or draggable panel).
+    </p>
+    <p class="values-explanation">
+      This is defined by the <strong>DisplayMode</strong> property, which can be set to one of the following values:
+    </p>
+    <ul>
+      <li><strong>CONSOLE ONLY</strong>: <strong><i>Debug messages</i></strong> only in the Godot output or the added <a
+          href="#property-label">Label</a>.</li>
+      <li><strong>FLOATING TEXT</strong>: <strong><i>Debug messages</i></strong> in a floating text above the target
+        node.</li>
+      <li><strong>DRAGGABLE UI</strong>: <strong><i>Debug messages</i></strong> in a draggable panel that can be moved
+        around the screen.</li>
+    </ul>
+
+    <h2 class="component-title" id="increasing-signal-arguments">
+      Increasing Signal Arguments
+    </h2>
+
+    <p class="values-explanation">
+      By default, the <strong>Debug</strong> node logs up to five signal arguments. If you want to log more than five
+      signal arguments, you can modify the Debug node's code to increase the limit.
+    </p>
+    <p class="values-explanation">
+      To do this, open the Debug node's script and look for the following method in the code:
+    </p>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">func connect_signals() -> void:
+	var signals_info: Array[Dictionary] = target.get_signal_list()
+	
+	if only_script_signals and target.get_script() != null:
+		signals_info = target.get_script().get_script_signal_list()
+	
+	for sig_info in signals_info:
+		var sig_name: StringName = sig_info["name"]
+		
+		if sig_name in ignored_signals:
+			continue
+		
+		var arg_count: int = sig_info["args"].size()
+		var callable: Callable
+		
+		if only_name:
+			
+			callable = _on_any_signal_emitted.bind(sig_name)
+			if arg_count > 0:
+				callable = callable.unbind(arg_count)
+		
+		else:
+			# Capture payloads into an array dynamically using lambdas
+			match arg_count:
+				0: callable = func(): _on_any_signal_emitted_with_name(sig_name, [])
+				1: callable = func(a): _on_any_signal_emitted_with_name(sig_name, [a])
+				2: callable = func(a, b): _on_any_signal_emitted_with_name(sig_name, [a, b])
+				3: callable = func(a, b, c): _on_any_signal_emitted_with_name(sig_name, [a, b, c])
+				4: callable = func(a, b, c, d): _on_any_signal_emitted_with_name(sig_name, [a, b, c, d])
+				5: callable = func(a, b, c, d, e): _on_any_signal_emitted_with_name(sig_name, [a, b, c, d, e])
+				_:
+					# Fallback for signals with 6+ arguments (rare)
+					push_warning("Debug: Signal '%s' has too many arguments. Dropping payload." % sig_name)
+					callable = (func(): _on_any_signal_emitted_with_name(sig_name, [])).unbind(arg_count)
+			
+		if not target.is_connected(sig_name, callable):
+			target.connect(sig_name, callable)</code></pre>
+    </div>
+    <p class="values-explanation">
+      We will only modify the <code>_</code> case in the <code>match</code> statement to increase the
+      number of signal arguments that can be logged.
+      The only think you need to do is just add the number you want to
+      track let's say 8 arguments. The script will be:
+    </p>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript"># Same Code...
+match arg_count:
+  0: callable = func(): _on_any_signal_emitted_with_name(sig_name, [])
+  1: callable = func(a): _on_any_signal_emitted_with_name(sig_name, [a])
+  2: callable = func(a, b): _on_any_signal_emitted_with_name(sig_name, [a, b])
+  3: callable = func(a, b, c): _on_any_signal_emitted_with_name(sig_name, [a, b, c])
+  4: callable = func(a, b, c, d): _on_any_signal_emitted_with_name(sig_name, [a, b, c, d])
+  5: callable = func(a, b, c, d, e): _on_any_signal_emitted_with_name(sig_name, [a, b, c, d, e])
+  8: callable = func(a, b, c, d, e, f, g, h): _on_any_signal_emitted_with_name(sig_name, [a, b, c, d, e, f, g, h]) # h is the 8th letter of the alphabet
+  _:
+    # Fallback for signals with 6+ arguments (rare)
+    push_warning("Debug: Signal '%s' has too many arguments. Dropping payload." % sig_name)
+    callable = (func(): _on_any_signal_emitted_with_name(sig_name, [])).unbind(arg_count)
+  # Same Code...</code></pre>
+    </div>
+
+    <p class="values-explanation">
+      Save the script and run your project. The <strong>Debug</strong> node will now log up to the specified number of
+      signal arguments.
+    </p>
+
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
+
+</body>
+
+</html>

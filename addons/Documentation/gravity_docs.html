@@ -4,15 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gravity - Component Docs</title>
-  <link rel="stylesheet" href="./Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
   <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <title>Gravity - Component Docs</title>
 </head>
 
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">Gravity</h1>
-    <br />
+    <h1 class="component-title" id="component-title">Gravity <img width="32" height="32"
+        src="../ComponentPack/Gravity/gravity.svg" alt="Gravity Icon" /></h1>
 
     <p class="inherit">
       <strong>Inherits:</strong>
@@ -20,9 +21,8 @@
       <strong>&lt;</strong>
       <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a>
     </p>
-    <br />
 
-    <p class="inherit">
+    <p class="fast-desc">
       Applies vertical gravitational acceleration to a falling entity, with optional terminal velocity clamping and
       downward fall multipliers.
     </p>
@@ -98,10 +98,13 @@
     </table>
 
     <!-- Property Descriptions -->
-    <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
 
     <h3 class="detail-description-title" id="property-gravity">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_float.html" class="in-property-link">float</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html"
+        class="in-property-link">float</a>
       &nbsp;gravity&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">100.0</span>
     </h3>
@@ -126,7 +129,9 @@
     <h2 class="component-title" id="method-descriptions">Method Descriptions</h2>
 
     <h3 class="detail-description-title" id="method-get_gravity">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_float.html" class="in-property-link">float</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html"
+        class="in-property-link">
+        float</a>
       &nbsp;get_gravity<span style="color: var(--text-muted);">(delta:
         <a href="https://docs.godotengine.org/en/stable/classes/class_float.html" class="in-method-link">float</a>,
         current_falling_speed:
@@ -191,21 +196,23 @@
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
       <pre><code class="language-gdscript">extends CharacterBody2D
 
-@export var gravity: Gravity
+@export var gravity: Gravity # The Gravity component assigned in the Inspector.
 
+# The speed at which the entity moves horizontally.
 const SPEED: float = 500.0
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+  var direction := Input.get_axis("ui_left", "ui_right")
+  if direction:
+    velocity.x = direction * SPEED
+  else:
+    velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	if not is_on_floor():
-		velocity.y = gravity.get_gravity(delta, velocity.y)
+  # If the entity is not on the floor, apply gravity to its vertical velocity.
+  if not is_on_floor():
+    velocity.y = gravity.get_gravity(delta, velocity.y)
 
-	move_and_slide()</code></pre>
+  move_and_slide()</code></pre>
     </div>
 
     <h2 class="component-title" id="usage-examples-advanced-use">Advanced Use</h2>
@@ -219,12 +226,14 @@ func _physics_process(delta: float) -> void:
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
       <pre><code class="language-gdscript"># Cap downward speed at 450.0 and apply 1.5x gravity while falling
 if not is_on_floor():
-	velocity.y = gravity.get_gravity(delta, velocity.y, 450.0, 1.5)
+  velocity.y = gravity.get_gravity(delta, velocity.y, 450.0, 1.5)
 
 # Apply 1.5x fall multiplier with NO terminal velocity cap (pass 0.0 as 3rd arg)
 if not is_on_floor():
-	velocity.y = gravity.get_gravity(delta, velocity.y, 0.0, 1.5)</code></pre>
+  velocity.y = gravity.get_gravity(delta, velocity.y, 0.0, 1.5)</code></pre>
     </div>
+    <br />
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>

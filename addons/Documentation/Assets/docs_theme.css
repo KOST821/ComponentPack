@@ -4,36 +4,37 @@
 =========================================================================
 */
 
+@import url("./godot_token_theme.css");
+
 :root {
-  --bg-main: #232629;
-  --bg-sidebar: #1b1d20;
-  --bg-card: #2c2e2f;
-  --bg-code: #1a1d20;
-  --bg-pill: #32373d;
-  --border: #383e45;
-  --accent: #68b0ff;
-  --accent-hover: #8cc4ff;
-  --accent-soft: rgba(104, 176, 255, 0.12);
+  --bg-main: var(--ui-bg);
+  --bg-sidebar: var(--ui-surface);
+  --bg-card: var(--ui-card);
+  --bg-code: var(--gd-code-bg);
+  --bg-pill: var(--ui-card-alt);
+  --border: var(--ui-border);
+  --accent: var(--ui-accent);
+  --accent-hover: var(--ui-accent-hover);
+  --accent-soft: var(--ui-active-bg);
   --sidebar-w: 260px;
 
-  /* Main text color */
-  --text-main: #e6e9ef;
-  --text-muted: #9aa3ad;
+  --text-main: var(--ui-text);
+  --text-muted: var(--ui-text-muted);
 
-  /* Color for default values in the documentation */
-  --default-value-color: #d4554c;
+  /*default value color for properties and methods*/
+  --default-value-color: var(--ui-default);
 
-  /* Color for types in the documentation */
-  --type-color: #8ce0b8;
-  --type-color-soft: #8ce0b81f;
-  --type-color-hover: #6fd9a0;
+  /* Type link colors */
+  --type-color: var(--ui-type);
+  --type-color-soft: #dce2acdb;
+  --type-color-hover: var(--ui-type-hover);
 
   /* Table of contents */
   --toc-w: 240px;
   --toc-padding: 20px;
   --toc-margin: 20px;
   --toc-border: 1px solid var(--border);
-  --toc-bg: #1b1d20;
+  --toc-bg: var(--ui-surface);
 
   /* Font families */
   --font-sans:
@@ -41,7 +42,9 @@
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -61,17 +64,25 @@ body {
 }
 
 a {
-  color: #3493f8;
+  color: var(--accent);
   text-decoration: none;
 }
 
 a:hover {
-  color: #50a2fa;
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
+code,
+pre {
+  font-family: var(--font-mono);
+  font-variant-ligatures: contextual;
+  font-feature-settings:
+    "liga" 1,
+    "calt" 1;
+}
+
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9rem;
   background: var(--bg-code);
   padding: 0.2rem 0.4rem;
@@ -94,22 +105,37 @@ ul {
 ol {
   margin: 1rem 2rem;
   padding-left: 1.5rem;
+}
+
+ol > li::marker {
   font-weight: bold;
 }
 
 hr {
   width: 95%;
-  text-align: center;
-  border-top-style: none;
-  border-right-style: none;
-  border-left-style: none;
-  border-bottom: 0.275rem solid;
-  border-color: #3e4d4c;
+  border: 0;
+  border-bottom: 0.275rem solid var(--border);
+}
+
+.color-token {
+  display: inline-flex;
+  align-items: center;
+}
+
+.color-token::before {
+  content: "";
+  display: inline-block;
+  width: 0.8rem; /* 12px - VS Code style size */
+  height: 0.8rem; /* 12px */
+  margin-right: 0.3333rem; /* 5px */
+  background-color: var(--c);
+  border: 0.0667rem solid rgba(128, 128, 128, 0.5); /* 1px */
+  vertical-align: middle;
 }
 
 /*
 =========================================================================
-  2. LEFT SIDEBAR
+2. LEFT SIDEBAR
 =========================================================================
 */
 
@@ -162,24 +188,30 @@ hr {
   padding: 5px 8px;
   border-radius: 5px;
   color: var(--text-main);
-  text-decoration: none;
   font-size: 13.5px;
 }
 
 .nav-list a:hover {
   background: var(--accent-soft);
   color: var(--accent);
+  text-decoration: none;
 }
 
 /*
 =========================================================================
-  3. MAIN CONTENT
+3. MAIN CONTENT
 =========================================================================
 */
 
 p.inherit {
   font-size: 1.002rem;
-  margin: 0 0 0 2.05rem;
+  margin: 1rem 0 2rem 2.05rem;
+  line-height: 1.3rem;
+}
+
+p.fast-desc {
+  font-size: 1.002rem;
+  margin: 1rem 0 0.2rem 2.05rem;
   line-height: 1.3rem;
 }
 
@@ -191,24 +223,23 @@ p.values-explanation {
   margin: 0.8rem 0 0 2.05rem;
 }
 
-/* Heading styles */
 h1.component-title {
   font-size: 2.3rem;
-  font-weight: bold; /* bold = 700 */
-  margin: 0 0 0 1.15rem;
+  font-weight: 700;
+  margin: 1rem 0 0 1.15rem;
   line-height: 1;
 }
 
 h2.component-title {
   font-size: 1.8rem;
-  font-weight: bold; /* bold = 700 */
+  font-weight: 700;
   margin: 0 0 0 1.45rem;
   line-height: 1.6;
 }
 
 h3.detail-description-title {
   font-size: 1.2rem;
-  font-weight: bold; /* bold = 700 */
+  font-weight: 700;
   margin: 0 0 0 1.85rem;
   line-height: 1.6;
   color: var(--text-main);
@@ -216,19 +247,26 @@ h3.detail-description-title {
 
 h4.component-subtitle {
   font-size: 1.1rem;
-  font-weight: bold; /* bold = 700 */
+  font-weight: 700;
   margin: 0 0 0 1.85rem;
   line-height: 1.6;
 }
 
 h5.component-subtitle {
   font-size: 0.98rem;
-  font-weight: bold; /* bold = 700 */
+  font-weight: 700;
   margin: 0 0 0 2.05rem;
   line-height: 1.6;
 }
 
-/* Table styles */
+h4.glossary-subtitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.7rem 0 0 1.85rem;
+  line-height: 1.6;
+}
+
+/* Tables */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -246,50 +284,46 @@ td {
 
 th {
   background-color: var(--toc-bg);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 td {
   background-color: var(--bg-card);
 }
 
-tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
 tbody tr:nth-child(even) td {
-  background-color: #25282c;
+  background-color: var(--bg-pill);
 }
 
 a.in-method-link {
   color: var(--type-color);
-  text-decoration: none;
 }
 
-.in-method-link:hover {
-  text-decoration: underline;
+a.in-method-link:hover {
   color: var(--type-color-hover);
 }
 
 a.in-property-link {
   color: var(--accent);
-  text-decoration: none;
 }
 
-.in-property-link:hover {
-  text-decoration: underline;
+a.in-property-link:hover {
   color: var(--accent-hover);
+}
+
+.void-type {
+  color: var(--type-color-soft);
+  border-bottom: 0.1rem dotted var(--type-color-soft);
 }
 
 code.number {
   padding: 0.2rem 0.4rem;
   background-color: var(--bg-code);
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
 
-/* gdscript-theme.css */
+/* Code blocks */
 .code-block {
   position: relative;
   width: 100%;
@@ -305,11 +339,17 @@ code.number {
   margin: 0;
   padding: 1rem 1.25rem;
   overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92rem;
   line-height: 1.55;
-  color: #cdd3dc;
   tab-size: 4;
+  color: var(--gd-text-code);
+}
+
+.code-block code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
 }
 
 .copy-btn {
@@ -317,14 +357,14 @@ code.number {
   top: 0.6rem;
   right: 0.6rem;
   padding: 0.3rem 0.65rem;
-  border: 1px solid #45505e;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #2b323b;
-  color: #e6ecf2;
+  background: var(--bg-card);
+  color: var(--text-main);
   font-size: 0.8rem;
   cursor: pointer;
 }
 
 .copy-btn:hover {
-  background: #38414d;
+  background: var(--bg-pill);
 }

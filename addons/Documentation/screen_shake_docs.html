@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <title>ScreenShake — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">ScreenShake</h1>
+
+    <p class=" inherit"><strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node">
+        Node</a>
+
+      &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+
+    <p class="fast-desc">Applies decaying trauma-based random or noise-driven camera offsets, with optional 2D camera
+      roll.</p>
+
+    <h2 class="component-title" id="description">Description</h2>
+
+    <p class="description">The <b>ScreenShake</b> component is used to apply decaying trauma-based random or
+      noise-driven camera offsets, with optional 2D camera roll. It is typically added as a child of a<a
+        href="https://docs.godotengine.org/en/stable/classes/class_camera2d.html">
+        Camera2D</a> or<a href="https://docs.godotengine.org/en/stable/classes/class_camera3d.html">
+        Camera3D</a> node, and trauma is added at impact events to create a <strong>shake effect</strong>.
+    </p>
+
+    <div class="note">The component must be a child of a <i>Camera2D/Camera3D</i> or it reports an <span
+        style="color: red;">Error</span>. Use <b>non-negative trauma</b>
+      amounts (normally 0.0–1.0); values above 1.0 are <i>capped</i>, but negative values are not clamped. When noise
+      mode is
+      selected, assign a <a
+        href="https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html">FastNoiseLite</a> resource. 3D
+      uses camera <code>h_offset/v_offset</code> and does not rotate; after trauma
+      reaches zero, offsets are reset to zero.</div>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><a href="#property-max_offset">Max Offset</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">Vector2</a></td>
+          <td>(50, 50)</td>
+          <td>Maximum horizontal/vertical camera displacement.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-max_roll">Max Roll</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a></td>
+          <td>10.0°</td>
+          <td>Maximum rotational roll; used only by <i>Camera2D</i>.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-trauma_reduction_rate">Trauma Reduction Rate</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a></td>
+          <td>0.8</td>
+          <td>Trauma removed per second.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-noise">Noise</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html">
+              FastNoiseLite</a></td>
+          <td><code>null</code></td>
+          <td>Noise resource used when <i>use_noise</i> is <b>enabled</b>.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-use_noise">Use Noise</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a></td>
+          <td><i><strong>false</strong></i></td>
+          <td>Select coherent noise rather than independent random samples.</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-noise_speed">Noise Speed</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a></td>
+          <td>50.0</td>
+          <td>Noise sampling speed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="methods">Methods</h2>
+    <table class="methods-table">
+      <thead>
+        <tr>
+          <th>Return Type</th>
+          <th>Method</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td>
+            <a href="#method-add-trauma">
+              add_trauma</a>
+            <span style="color: var(--text-muted);">
+              (amount:
+              <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+                float</a>)
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="property-max_offset">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+        Vector2</a>
+      &nbsp;max_offset&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        Vector2(50, 50)</span>
+    </h3>
+
+    <p class="values-explanation">Maximum horizontal/vertical camera displacement <b>in pixels (2D) or meters (3D)</b>.
+      The actual offset applied is scaled by trauma squared, so low trauma values have a gentler effect than a linear
+      scale.
+    </p>
+    <p class="values-explanation">
+      <strong>For example</strong>, a trauma of 0.5 results in an offset of 0.5² = 0.25 of the maximum
+      offset.
+      The offset is applied to the camera's <i>h_offset</i> and <i>v_offset</i> properties, which are reset to zero when
+      trauma reaches zero.
+    </p>
+
+    <h3 class="detail-description-title" id="property-max_roll">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;max_roll&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">10.0°</span>
+    </h3>
+
+    <p class="values-explanation">
+      Maximum rotational roll; used only by <b><i>Camera2D</i></b>.
+      The roll is applied to the camera's <i>rotation</i> property, which is reset to zero when trauma reaches zero.
+    </p>
+    <div class="note">
+      The roll is applied only to <i>Camera2D</i> and is ignored by <i>Camera3D</i>.
+    </div>
+
+    <h3 class="detail-description-title" id="property-trauma_reduction_rate">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;trauma_reduction_rate&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">0.8</span>
+    </h3>
+
+    <p class="values-explanation">
+      Trauma removed per second.
+      The more trauma is removed, the faster the shake effect decays.
+    </p>
+    <p class="values-explanation">
+      <strong>For example</strong>, a value of 1.0 removes all trauma in
+      one second, while a value of 0.5 removes half the trauma in one second.
+      Trauma is clamped to a minimum of zero, so it never becomes negative.
+    </p>
+
+    <h3 class="detail-description-title" id="property-noise">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html">
+        FastNoiseLite</a>
+      &nbsp;noise&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Noise resource</strong> used when <a href="#property-use_noise">use_noise</a> is <b>enabled</b>.
+      Assign a <a href="https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html">FastNoiseLite</a>
+      resource to generate coherent noise for smoother camera motion.
+    </p>
+
+    <h3 class="detail-description-title" id="property-use_noise">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;use_noise&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">false</span>
+    </h3>
+
+    <p class="values-explanation">
+      <strong>Use noise</strong> flag. When <b>enabled</b>, the component will use the <a
+        href="#property-noise">noise</a> resource
+      to generate coherent noise for smoother camera motion. If <b>disabled</b>, the component will use independent
+      random samples.
+    </p>
+    <div class="note">
+      It is strongly recommended to use a <a
+        href="https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html">FastNoiseLite</a> resource for
+      smoother camera motion, especially at lower trauma values.
+      <b>Although</b> if you are not familiar with noise resources, it is strongly advised to leave <b>use_noise</b>
+      disabled and the component will still function correctly.
+      Finding the right <a href="https://docs.godotengine.org/en/stable/classes/class_noise.html">noise</a> parameters
+      can take some experimentation especially when fine-tuning the visual effects,
+      and that time will be exponentially increased if you are new to <i>noises</i>.
+    </div>
+
+    <h3 class="detail-description-title" id="property-noise_speed">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;noise_speed&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">50.0</span>
+    </h3>
+
+    <p class="values-explanation">
+      Noise sampling speed.
+      Meaning that the higher the value, the faster the noise will change.
+      So for example, if you want a very fast shake effect, you can increase the noise speed to make the camera shake
+      faster.
+    </p>
+
+    <h2 class="component-title" id="api">Method Descriptions</h2>
+    <h3 class="detail-description-title" id="method-add-trauma">
+      <span class="void-type">
+        void</span>
+      &nbsp;add_trauma
+      <span style="color: var(--text-muted);">(amount:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+          float</a>)
+      </span>
+    </h3>
+
+    <p>
+      Adds trauma, capped at 1.0. Shake intensity is trauma squared, so low values have a gentler effect than a
+      linear scale. Trauma decays by <code>trauma_reduction_rate * delta</code>.
+      The <code>delta</code> parameter is the time elapsed since the last frame.
+    </p>
+    <ul>
+      <li>
+        <strong><i>amount</i></strong>:
+        Trauma amount to add, <b>max value is 1.0</b>.
+      </li>
+    </ul>
+
+    <h2 class="component-title" id="usage-example">
+      Usage Example
+    </h2>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var shake: ScreenShake # The ScreenShake component assigned in the Inspector.
+
+func explode() -> void:
+  shake.add_trauma(0.35)</code></pre>
+    </div>
+
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
+
+</body>
+
+</html>

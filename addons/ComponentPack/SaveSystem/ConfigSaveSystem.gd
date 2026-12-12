@@ -1,5 +1,6 @@
 @icon("file_terminal.svg")
 extends Node
+## Wraps [i][b]Godot[/b][/i] [b]ConfigFile[/b] to keep [i][b]section/key/value[/b][/i] settings in memory and explicitly load or commit them to a ConfigFile [i].cfg[/i] or [i].ini file.
 class_name ConfigSaveSystem
 
 ## The path that we will save the file, usually is user://name_of_file. [b]DO NOT[/b] use the include the file extension.

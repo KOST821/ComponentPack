@@ -1,0 +1,68 @@
+@import url("./godot_token_theme.css");
+
+.code-block {
+  background: var(--gd-code-bg);
+  border-color: var(--gd-code-border);
+}
+
+.code-block pre,
+.code-block code {
+  color: var(--gd-text-code);
+  font-family: var(--font-mono);
+}
+
+.code-block ::selection {
+  background: var(--gd-selection);
+}
+
+.code-block .token.comment,
+.code-block .token.prolog,
+.code-block .token.doctype,
+.code-block .token.cdata {
+  color: var(--gd-comment);
+  font-style: italic;
+}
+
+.code-block .token.doc-comment {
+  color: var(--gd-doc-comment);
+}
+
+.code-block .token.keyword {
+  color: var(--gd-keyword);
+}
+
+.code-block .token.operator,
+.code-block .token.punctuation {
+  color: var(--gd-symbol);
+}
+
+.code-block .token.string,
+.code-block .token.char {
+  color: var(--gd-string);
+}
+
+.code-block .token.number,
+.code-block .token.boolean {
+  color: var(--gd-number);
+}
+
+.code-block .token.function {
+  color: var(--gd-function);
+}
+
+.code-block .token.builtin {
+  color: var(--gd-global-func);
+}
+
+.code-block .token.class-name {
+  color: var(--gd-engine-type);
+}
+
+.code-block .token.annotation,
+.code-block .token.decorator {
+  color: var(--gd-annotation);
+}
+
+.code-block .token.property {
+  color: var(--gd-member-var);
+}

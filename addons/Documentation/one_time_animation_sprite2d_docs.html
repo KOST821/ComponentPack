@@ -4,23 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./Assets/docs_theme_revise.css">
+  <link rel="stylesheet" href="./Assets/docs_theme.css">
   <link rel="stylesheet" href="./Assets/godot_code_theme.css">
-  <title>One Time Animation Player - Component Docs</title>
+  <title>One Time Animation Sprite 2D - Component Docs</title>
 </head>
 
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">One Time Animation Player</h1>
-    <br />
+    <h1 class="component-title" id="component-title">
+      One Time Animation Sprite 2D <img src="../ComponentPack/OneTimeAnimatedSprite/2D/OneTimeAnimationIcon.svg"
+        width="32" height="32" alt="One Time Animation Sprite 2D Icon" />
+    </h1>
 
     <p class="inherit">
       <strong>Inherits:</strong>
-      <a href="https://docs.godotengine.org/en/stable/classes/class_animationplayer.html">
-        AnimationPlayer</a>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a>
       <strong>&lt;</strong>
-      <a href="https://docs.godotengine.org/en/stable/classes/class_animationmixer.html">
-        AnimationMixer</a>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a>
+      <strong>&lt;</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html">
+        CanvasItem</a>
       <strong>&lt;</strong>
       <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
         Node</a>
@@ -28,16 +33,15 @@
       <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
         Object</a>
     </p>
-    <br />
 
-    <p class="inherit">
-      Plays an animation once and then removes itself (or an other node).
+    <p class="fast-desc">
+      Plays an animation once and then removes itself (or another node).
     </p>
 
     <!-- Description -->
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">
-      The <b>One Time Animation Player</b> component is used to play an animation once and then remove itself (or
+      The <b>One Time Animation Sprite 2D</b> component is used to play an animation once and then remove itself (or
       another node) from the scene.
       This is useful for temporary effects or animations that should not persist in the scene after they have completed.
     </p>
@@ -86,12 +90,41 @@
     </h3>
     <p class="values-explanation">
       The node that will be deleted after the animation finishes. By default, it is set to delete itself <i>(the One
-        Time Animation Player node)</i>.
+        Time Animation Sprite 2D node)</i>.
     </p>
 
     <div class="note">
       Looping animations will not trigger the deletion of the node, as they do not finish.
     </div>
+
+    <h2 class="component-title" id="basic-use">
+      Basic Use
+    </h2>
+
+    <p class="values-explanation">
+      To use the <b>One Time Animation Sprite 2D</b>, simply add it to a node and set the <a
+        href="https://docs.godotengine.org/en/stable/classes/class_animationplayer.html#class-animationplayer-property-current-animation">current_animation</a>
+      property to
+      the name of the animation you want to play.
+    </p>
+    <p class="values-explanation">
+      Let's say you have a node called <code>Explosion</code> with an animation called <code>explode</code>. You can add
+      the <b>One Time Animation Sprite 2D</b> to the <code>Explosion</code> node and set the <a
+        href="https://docs.godotengine.org/en/stable/classes/class_animationplayer.html#class-animationplayer-property-current-animation">current_animation</a>
+      property
+      to <code>explode</code>. Then by this script, you can trigger the explosion and it will automatically delete
+      itself after the animation finishes:
+    </p>
+    <div class="code-block">
+      <pre><code class="language-gdscript">@export var one_time_animation_sprite2d: OneTimeAnimationSprite2D # Reference to the One Time Animation Sprite 2D node.
+
+func trigger_explosion():
+  # Play the explosion animation once and delete the node after it finishes.
+    one_time_animation_sprite2d.play("explode")</code></pre>
+    </div>
+
+    <br />
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>

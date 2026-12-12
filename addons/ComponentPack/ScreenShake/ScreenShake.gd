@@ -1,6 +1,7 @@
 @tool
 @icon("photo_camera.svg")
 extends Node
+# Applies decaying trauma-based random or noise-driven camera offsets, with optional 2D camera roll.
 class_name ScreenShake
 
 ## Maximum displacement of the camera in pixels (2D) or meters (3D).

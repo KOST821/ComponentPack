@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="Assets/docs_theme.css" />
+  <link rel="stylesheet" href="Assets/godot_code_theme.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <title>Config Save System — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Config Save System <img
+        src="../ComponentPack/SaveSystem/file_terminal.svg" alt="Config Save System Icon" width="32" height="32" /></h1>
+
+    <p class=" inherit"><strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html#class-node">
+        Node</a>
+
+      &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html#class-configfile">
+        Object</a>
+    </p>
+
+    <p class="fast-desc">Wraps <i><b>Godot</b></i> <b>ConfigFile</b> to keep <i>section/key/value</i> settings in memory
+      and explicitly load or commit
+      them to a <a href="https://en.wikipedia.org/wiki/Configuration_file">ConfigFile <i>.cfg</i></a> or <a
+        href="https://en.wikipedia.org/wiki/INI_file"><i>.ini</i></a> file.</p>
+
+    <!-- Description -->
+
+    <!-- Title -->
+    <h2 class="component-title" id="description">Description</h2>
+
+    <!-- Description details-->
+    <p class="description">
+      An instance of this class can be used to manage configuration settings for a Godot project. It provides a simple
+      way to read and write configuration values to a file.
+      It is also possible to use it as a singleton to manage global settings for the entire project. The class
+      provides
+      methods to set and get values, as well as to load and save the configuration file.
+      Because it wraps the ConfigFile class, it supports the same file formats and conventions, including sections and
+      key-value pairs. This makes it easy to organize settings or a <strong>save file</strong> in general in a
+      structured way.
+    </p>
+    <p class="description">
+      A <i>missing file</i> on first launch is treated as normal by <a href="#method-load_from_disk">load_from_disk</a>.
+      Other load <span style="color: red;">errors</span> and
+      <span style="color: red;">save errors</span> are reported. Ensure path is non-empty before calling methods; a path
+      configuration error prevents
+      <code>full_path</code> initialization.
+    </p>
+
+    <!-- Properties -->
+
+    <!-- Title -->
+    <h2 class="component-title" id="properties">Properties</h2>
+
+    <!-- Properties table -->
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-path">Path</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+              String</a>
+          </td>
+          <td><code>""</code></td>
+          <td>File path <b>without</b> extension</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-file_type">File Type</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+              String</a>
+          </td>
+          <td><code>".cfg"</code></td>
+          <td>The file suffix</td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-auto_load_on_ready">
+              Auto Load on Ready</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a>
+          </td>
+          <td><b><i>true</i></b></td>
+          <td>Loads from disk when the node enters the tree.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Methods -->
+
+    <h2 class="component-title" id="methods">Methods</h2>
+
+    <!-- Methods table -->
+    <table class="methods-table">
+      <thead>
+        <tr>
+          <th>Return Type</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td>
+            <a href="#method-set_data">set_data</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, key:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, value:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+                  Variant</a>
+              </span>
+              )
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+                Variant</a>
+            </span>
+          </td>
+          <td>
+            <a href="#method-get_data">get_data</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, key:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, default:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+                  Variant</a>
+              </span>
+              )
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+                bool</a>
+            </span>
+          </td>
+          <td><a href="#method-commit_save">commit_save</a>
+            <span style="color: var(--text-muted);">
+              ()
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td><a href="#method-load_from_disk">load_from_disk</a>
+            <span style="color: var(--text-muted);">
+              ()
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td><a href="#method-clear_all_data">clear_all_data</a>
+            <span style="color: var(--text-muted);">
+              ()
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+                bool</a>
+            </span>
+          </td>
+          <td><a href="#method-has_section">has_section</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>
+              )
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+                bool</a>
+            </span>
+          </td>
+          <td><a href="#method-has_section_key">has_section_key</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, key:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>
+              )
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td><a href="#method-erase_section">erase_section</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>
+              )
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="void-type">
+              void
+            </span>
+          </td>
+          <td><a href="#method-erase_section_key">erase_section_key</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>, key:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>
+              )
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link"
+                href="https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html">
+                PackedStringArray</a>
+            </span>
+          </td>
+          <td><a href="#method-get_all_sections">get_all_sections</a>
+            <span style="color: var(--text-muted);">
+              ()
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <span class="in-method-link">
+              <a class="in-method-link"
+                href="https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html">
+                PackedStringArray</a>
+            </span>
+          </td>
+          <td><a href="#method-get_section_keys">get_section_keys</a>
+            <span style="color: var(--text-muted);">
+              (section:
+              <span class="in-method-link">
+                <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+                  String</a>
+              </span>
+              )
+            </span>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+    <br />
+
+    <!-- Property Descriptions -->
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="property-path">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+        String</a>
+      &nbsp;path&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        ""
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      File path without extension; <strong><i>user://</i></strong> is suitable for writable game data. Using
+      <strong><i>res://</i></strong> is possible but not recommended for save files,
+      that is because <strong><i>res://</i></strong> is read-only in exported games making it impossible to save
+      changes.
+    </p>
+
+    <h3 class="detail-description-title" id="property-file_type">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+        String</a>
+      &nbsp;file_type&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        ".cfg"
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      File suffix: .cfg or .ini. This determines the file format used by ConfigFile.
+      This property is important because it affects how the configuration data is stored and read.
+      The .cfg format is suitable for most use cases, while the .ini format may be preferred for compatibility with
+      other applications or systems that use INI files.
+    </p>
+
+    <h3 class="detail-description-title" id="property-auto_load_on_ready">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;auto_load_on_ready&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        true
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      If <strong>enabled</strong>, the ConfigFile will be <i>automatically</i> loaded from disk when the node enters
+      the
+      tree.
+      If <strong>disabled</strong>, the ConfigFile will not be loaded automatically and must be loaded manually using
+      the <a href="#method-load_from_disk">load_from_disk()</a> method.
+    </p>
+
+    <h2 class="component-title" id="methods">Method Descriptions</h2>
+
+    <h3 class="detail-description-title" id="method-set_data">
+      <span class="void-type">
+        void</span>
+      &nbsp;set_data
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        key:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        value:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+          Variant</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Sets</i></b> a value in the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      The value is not written to disk until <a href="#method-commit_save">
+        commit_save<span style="color: var(--text-muted);">()</span></a> is called.
+
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the
+        Config.
+      </li>
+      <li>
+        <b><i>key</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>key</i> in the Config.
+      </li>
+      <li>
+        <b><i>value</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">value</span> to set for
+        the given key in the specified section.
+      </li>
+    </ul>
+    </p>
+
+    <h3 class="detail-description-title" id="method-get_data">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+        Variant</a>
+      &nbsp;get_data
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        key:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        default:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">
+          Variant</a> = <span style="color: var(--default-value-color);">null</span>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Gets</i></b> a value from the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      If the section or key does not exist, the method returns the specified default value.
+      This method is useful for retrieving configuration settings or saved data from the ConfigFile without having to
+      check for the existence of the section or key beforehand.
+
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+      <li>
+        <b><i>key</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>key</i> in the Config.
+      </li>
+      <li>
+        <b><i>default</i></b>: is the value to return if the section or key does not exist in the ConfigFile.
+      </li>
+    </ul>
+
+    <div class="note">The default value is optional and defaults to <code>null</code> if not specified.</div>
+    <div class="note">This function <b>does not</b> read from disk; it only operates on the <a
+        href="#in-memory">in-memory</a> ConfigFile.</div>
+    </p>
+
+    <h3 class="detail-description-title" id="method-commit_save">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;commit_save
+      <span style="color: var(--text-muted);">
+        ()
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Commits</i></b> the <a href="#in-memory">in-memory</a> <b>ConfigFile</b> to disk.
+      This method writes the current state of the ConfigFile to the specified file path on disk.
+      It returns a boolean value indicating whether the save operation was successful or not.
+      Before calling this method, the <a href="#in-memory">in-memory</a> ConfigFile is not saved to disk, so any
+      changes
+      made using <a href="#method-set_data">set_data()</a> <b>will not be</b> <i>persisted</i> until this method is
+      called.
+    </p>
+    <br />
+
+    <h3 class="detail-description-title" id="method-load_from_disk">
+      <span class="void-type">
+        void</span>
+      &nbsp;load_from_disk
+      <span style="color: var(--text-muted);">
+        ()
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Loads</i></b> the <b>ConfigFile</b> from disk into memory.
+      This method reads the configuration data from the specified file path on disk and replaces the current <a
+        href="#in-memory">in-memory</a>
+      ConfigFile with the loaded data.
+      If the file does not exist or cannot be read, an error will be reported, and the <a
+        href="#in-memory">in-memory</a>
+      ConfigFile will remain
+      unchanged.
+    </p>
+    <br />
+
+    <h3 class="detail-description-title" id="method-clear_all_data">
+      <span class="void-type">
+        void</span>
+      &nbsp;clear_all_data
+      <span style="color: var(--text-muted);">
+        ()
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Clears</i></b> all data from the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method removes all sections and keys from the <a href="#in-memory">in-memory</a> ConfigFile, effectively
+      resetting it to an empty
+      state.
+      After calling this method, the <a href="#in-memory">in-memory</a> ConfigFile will not contain any configuration
+      data, and any subsequent
+      calls to <a href="#method-get_data">get_data()</a> will return the specified default value for any section or
+      key.
+      To persist the cleared state to disk, you must call <a href="#method-commit_save">commit_save()</a> after
+      calling
+      this method.
+    </p>
+    <br />
+
+    <h3 class="detail-description-title" id="method-has_section">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;has_section
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Checks</i></b> if a section exists in the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method returns a boolean value indicating whether the specified section exists in the <a
+        href="#in-memory">in-memory</a> ConfigFile.
+      It is useful for determining if a particular section has been defined before attempting to read or write data to
+      it.
+
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+    </ul>
+    </p>
+    <br />
+
+    <h3 class="detail-description-title" id="method-has_section_key">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;has_section_key
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        key:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Checks</i></b> if a key exists in a section of the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method returns a boolean value indicating whether the specified key exists within the given section of the
+      <a href="#in-memory">in-memory</a> ConfigFile.
+      It is useful for determining if a particular key has been defined before attempting to read or write data to it.
+
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+      <li>
+        <b><i>key</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>key</i> in the Config.
+      </li>
+    </ul>
+    </p>
+
+    <h3 class="detail-description-title" id="method-erase_section">
+      <span class="void-type">
+        void</span>
+      &nbsp;erase_section
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Erases</i></b> a section from the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method removes the specified section and all its associated keys from the <a href="#in-memory">in-memory</a>
+      ConfigFile.
+      After calling this method, the section will no longer exist, and any subsequent calls to <a
+        href="#method-get_data">get_data()</a> for keys within that section will return the specified default value.
+      To persist the changes to disk, you must call <a href="#method-commit_save">commit_save()</a> after calling this
+      method.
+
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+    </ul>
+    </p>
+
+    <h3 class="detail-description-title" id="method-erase_section_key">
+      <span class="void-type">
+        void</span>
+      &nbsp;erase_section_key
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>,
+        key:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Erases</i></b> a key from a section in the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method removes the specified key from the specified section in the <a href="#in-memory">in-memory</a>
+      ConfigFile.
+      After calling this method, the key will no longer exist in the section, and any subsequent calls to <a
+        href="#method-get_data">get_data()</a> for that key will return the specified default value.
+      To persist the changes to disk, you must call <a href="#method-commit_save">commit_save()</a> after calling this
+      method.
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+      <li>
+        <b><i>key</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>key</i> in the Config.
+      </li>
+    </ul>
+    </p>
+
+    <h3 class="detail-description-title" id="method-get_all_sections">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html">
+        PackedStringArray</a>
+      &nbsp;get_all_sections
+      <span style="color: var(--text-muted);">
+        ()
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Gets</i></b> all section names from the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method returns a PackedStringArray containing the names of all sections currently defined in the <a
+        href="#in-memory">in-memory</a>
+      ConfigFile.
+      It is useful for enumerating the available sections and iterating over them to access their keys and values.
+    </p>
+    <br />
+
+    <h3 class="detail-description-title" id="method-get_section_keys">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html">
+        PackedStringArray</a>
+      &nbsp;get_section_keys
+      <span style="color: var(--text-muted);">
+        (section:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">
+          String</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      <b><i>Gets</i></b> all key names from a section in the <a href="#in-memory">in-memory</a> <b>ConfigFile</b>.
+      This method returns a PackedStringArray containing the names of all keys currently defined within the specified
+      section of the <a href="#in-memory">in-memory</a> ConfigFile.
+      It is useful for enumerating the available keys in a section and iterating over them to access their values.
+    <ul>
+      <li>
+        <b><i>section</i></b>: is the <span style="font-family: sans-serif; font-size: 1.1rem;">name</span> of the
+        <i>section</i> in the Config.
+      </li>
+    </ul>
+    </p>
+
+    <h2 class="component-title" id="basic-use">
+      Basic Use
+    </h2>
+
+    <p class="values-explanation">
+      Add the node to a persistent settings or save scene. Set a path such as
+      <code>user://settings</code> without an extension and choose <code>.cfg</code> or <code>.ini</code>. With
+      <code>auto_load_on_ready</code> <b>enabled</b>, the node loads that file when ready; after changing values, call
+      <code>commit_save()</code>
+      to write them.
+    </p>
+
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var save_system: ConfigSaveSystem # The instance of the component.
+
+func save_player_data() -> void:
+  # Write values to the system's memory
+  save_system.set_data("Player", "name", "Hero")
+  save_system.set_data("Player", "level", 15)
+
+  # Commit the changes to the hard drive
+  save_system.commit_save()
+
+func load_player_data() -> void:
+	# Reads from memory (already loaded if auto_load_on_ready is true)
+  if not save_system.auto_load_on_ready:
+    # We load from disk manually if auto_load_on_ready is false.
+    save_system.load_from_disk()
+
+  # The 3rd parameter is a failsafe default if the key doesn't exist yet.
+  var player_name = save_system.get_data("Player", "name", "Unknown")
+  var player_level = save_system.get_data("Player", "level", 1)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="in-memory">In-Memory Configuration</h2>
+
+    <p class="values-explanation">
+      The <b>in-memory</b> configuration is a temporary storage that holds the
+      configuration data in the application's memory, think of it as a working area; the system's memory.
+      It allows for quick access and manipulation of configuration values without the need to read from or write to
+      disk every time a change is made. This is particularly useful for performance-sensitive applications where
+      frequent
+      configuration changes are expected.
+    </p>
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="Assets/docs_shell.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
+  <title>Flip Sprite 2D — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">
+      Flip Sprite 2D <img src="../ComponentPack/FlipSprite/mirror_xy.svg" alt="Flip Sprite 2D Icon" width="32"
+        height="32" />
+    </h1>
+
+    <p class="inherit">
+      <strong>Inherits:</strong><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &lt;<a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+    <p class="inherit">Flips a <a href="https://docs.godotengine.org/en/stable/classes/class_sprite2d.html">
+        Sprite2D</a> or <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a> horizontally and/or vertically to face a supplied world
+      position.</p>
+
+    <h2 class="component-title" id="description">
+      Description
+    </h2>
+
+    <p class="description">Flips a <a href="https://docs.godotengine.org/en/stable/classes/class_sprite2d.html">
+        Sprite2D</a> or <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a> horizontally and/or vertically to face a supplied world
+      position.
+    </p>
+    <p class="description">
+      This component only changes texture mirroring; it <b>does not</b> rotate the character or move the sprite. Set
+      each default direction to match the <i>unflipped orientation</i> of your art. The target <b>must be</b> a <a
+        href="https://docs.godotengine.org/en/stable/classes/class_sprite2d.html">
+        Sprite2D</a> or <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a> even though the exported type is <a
+        href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a>.
+    </p>
+
+    <h2 class="component-title" id="properties">
+      Properties
+    </h2>
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-sprite">Sprite</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+              Node2D</a></td>
+          <td><code>null</code></td>
+          <td>The target whose flip_h/flip_v flags change.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-flip_h">Flip H</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a></td>
+          <td><i><strong>true</strong></i></td>
+          <td>Allow horizontal facing changes.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-flip_v">Flip V</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+              bool</a></td>
+          <td><i><strong>false</strong></i></td>
+          <td>Allow vertical facing changes.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-default_h_direction">
+              Default H Direction</a></td>
+          <td><a href="#direction-h_direction">
+              H_DIRECTION</a></td>
+          <td>RIGHT</td>
+          <td>Which unflipped horizontal direction the artwork faces.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-default_v_direction">Default V Direction</a></td>
+          <td><a href="#direction-v_direction">
+              V_DIRECTION</a></td>
+          <td>DOWN</td>
+          <td>Which unflipped vertical direction the artwork faces.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="methods">
+      Methods
+    </h2>
+    <table class="methods-table">
+      <thead>
+        <tr>
+          <th>Return Type</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="void-type">void</span></td>
+          <td><a href="#method-flip-sprite-towards">
+              flip_sprite_towards</a><span style="color: var(--text-muted)" ;>
+              (other_position: <a class="in-method-link"
+                href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+                Vector2</a>)</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="property-sprite">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">
+        Node2D</a>
+      &nbsp;sprite&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color)" ;>null</span>
+    </h3>
+
+    <p class="values-explanation">
+      <b>Must be</b> a <a href="https://docs.godotengine.org/en/stable/classes/class_sprite2d.html">
+        Sprite2D</a> or <a href="https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html">
+        AnimatedSprite2D</a>; the target whose <i>flip_h/flip_v</i> flags change.
+    </p>
+
+    <h3 class="detail-description-title" id="property-flip_h">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;flip_h&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color)" ;>true</span>
+    </h3>
+
+    <p class="values-explanation">
+      If <strong>enabled</strong>, you allow the <a href="#property-sprite">
+        sprite</a> to flip horizontally. If <strong>disabled</strong>, the <a href="#property-sprite">
+        sprite</a> will always face the same horizontal direction.
+    </p>
+
+    <h3 class="detail-description-title" id="property-flip_v">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_bool.html">
+        bool</a>
+      &nbsp;flip_v&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color)" ;>false</span>
+    </h3>
+
+    <p class="values-explanation">
+      If <strong>enabled</strong>, you allow the <a href="#property-sprite">
+        sprite</a> to flip vertically. If <strong>disabled</strong>, the <a href="#property-sprite">
+        sprite</a> will always face the same vertical direction.
+    </p>
+
+    <h3 class="detail-description-title" id="property-default_h_direction">
+      <a class="in-method-link" href="#direction-h_direction">H_DIRECTION</a>
+      &nbsp;default_h_direction&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color)" ;>RIGHT</span>
+    </h3>
+
+    <p class="values-explanation">
+      Which unflipped horizontal direction the artwork faces.
+    </p>
+
+    <h3 class="detail-description-title" id="property-default_v_direction">
+      <a class="in-method-link" href="#direction-v_direction">V_DIRECTION</a>
+      &nbsp;default_v_direction&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color)" ;>DOWN</span>
+    </h3>
+
+    <p class="values-explanation">
+      Which unflipped vertical direction the artwork faces.
+    </p>
+
+    <h2 class="component-title" id="api">
+      Method Descriptions
+    </h2>
+    <h3 class="detail-description-title" id="method-flip-sprite-towards">
+      <span class="void-type">void</span>
+      &nbsp;flip_sprite_towards<span style="color: var(--text-muted)" ;>
+        (other_position:<a href="https://docs.godotengine.org/en/stable/classes/class_vector2.html">
+          Vector2)</a>
+    </h3>
+    <p class="values-explanation">
+      Compares the sprite’s global position with <code>other_position</code> and changes the
+      <strong><i>enabled</i></strong> flip flags. A
+      target aligned exactly on an axis leaves that axis’s current flip unchanged.
+    </p>
+
+    <h2 class="component-title" id="basic-use">
+      Basic Use
+    </h2>
+    <p class="values-explanation">
+      Add <code>FlipSprite2D</code> under the character, assign a <a
+        href="https://docs.godotengine.org/en/stable/classes/sprite2d.html">
+        Sprite2D</a> or
+      <a href="https://docs.godotengine.org/en/stable/classes/animatedsprite2d.html">
+        AnimatedSprite2D</a> to <a href="#property-sprite">sprite</a>, then call <a
+        href="#method-flip-sprite-towards">flip_sprite_towards()</a> whenever the
+      <i>aim/target position changes</i>.
+    </p>
+    <div class="note">
+      A configuration warning is shown if the target is missing or has the wrong type.
+    </div>
+
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var flipper: FlipSprite2D # The FlipSprite2D node under the character.
+
+func _process(_delta: float) -> void:
+  # Flip the sprite to face the mouse position.
+  flipper.flip_sprite_towards(get_global_mouse_position())</code></pre>
+    </div>
+
+    <h2 class="component-title" id="directions">Directions</h2>
+    <p class="values-explanation">
+      Directions are used to specify the unflipped orientation of the sprite. There are 2 main directions: horizontal
+      and vertical.
+    </p>
+    <h3 class="detail-description-title" id="direction-h_direction">
+      H_DIRECTION
+    </h3>
+    <p class="values-explanation">
+      The <strong>horizontal</strong> direction the sprite faces when <strong>unflipped</strong>.
+    </p>
+    <h4 class="component-subtitle" style="margin-left: 2.5rem;">
+      LEFT
+    </h4>
+    <p class="values-explanation" style="margin-left: 2.7rem;">
+      The sprite faces left when <i>unflipped</i>.
+    </p>
+    <h4 class="component-subtitle" style="margin-left: 2.5rem;">
+      RIGHT
+    </h4>
+    <p class="values-explanation" style="margin-left: 2.7rem;">
+      The sprite faces right when <i>unflipped</i>.
+    </p>
+
+    <h3 class="detail-description-title" id="direction-v_direction">
+      V_DIRECTION
+    </h3>
+    <p class="values-explanation">
+      The <strong>vertical</strong> direction the sprite faces when <strong>unflipped</strong>.
+    </p>
+    <h3 class="detail-description-title" id="direction-v_direction">
+      <h4 class="component-subtitle" style="margin-left: 2.5rem;">
+        UP
+      </h4>
+    </h3>
+    <p class="values-explanation" style="margin-left: 2.7rem;">
+      The sprite faces up when <i>unflipped</i>.
+    </p>
+    <h3 class="detail-description-title" id="direction-v_direction">
+      <h4 class="component-subtitle" style="margin-left: 2.5rem;">
+        DOWN
+      </h4>
+    </h3>
+    <p class="values-explanation" style="margin-left: 2.7rem;">
+      The sprite faces down when <i>unflipped</i>.
+    </p>
+
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
+
+</body>
+
+</html>

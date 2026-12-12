@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="Assets/docs_theme.css" />
+  <link rel="stylesheet" href="Assets/godot_code_theme.css" />
+  <title>DebugPalette — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">
+      Debug Palette <img src="../ComponentPack/Debug/palette.svg" alt="Debug Palette Icon" width="32" height="32" />
+    </h1>
+
+    <p class="inherit">
+      <strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_resource.html">
+        Resource</a>
+      &lt;<a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+
+    <p class="fast-desc">
+      A reusable <a href="https://docs.godotengine.org/en/stable/classes/class_resource.html">
+        Resource</a> holding the three colors used by <a href="./debug_docs.html">Debug</a> for timestamp, signal, and
+      property-change messages.
+    </p>
+
+    <h2 class="component-title" id="description">
+      Description
+    </h2>
+    <p class="description">
+      A reusable Resource holding the three colors used by <a href="./debug_docs.html">Debug</a> for timestamp, signal,
+      and
+      property-change messages. The palette is applied when <i><strong>Debug</strong></i> initializes and takes
+      precedence over the corresponding colors set directly on that node.
+    </p>
+
+    <h2 class="component-title" id="properties">Properties</h2>
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-time_debug_color">
+              Time Debug Color</a>
+          </td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+              Color</a>
+          </td>
+          <td>
+            <span class="color-token" style="--c: #000000ff;">#000000ff</span>
+          </td>
+          <td>
+            Color for timestamp text.
+          </td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-signal_debug_color">
+              Signal Debug Color</a>
+          </td>
+          <td>
+            <a href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+              Color</a>
+          </td>
+          <td>
+            <span class="color-token" style="--c: #000000ff;">#000000ff</span>
+          </td>
+          <td>
+            Color for signal log messages.
+          </td>
+        </tr>
+
+        <tr>
+          <td><a href="#property-property_debug_color">
+              Property Debug Color</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+              Color</a>
+          </td>
+          <td>
+            <span class="color-token" style="--c: #000000ff;">#000000ff</span>
+          </td>
+          <td>
+            Color for watched-property changes.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="property-time_debug_color">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+        Color</a>
+      &nbsp;time_debug_color&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Color(&quot;000000ff&quot;)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Color for <b>timestamp text</b>. The color that will be used to display the timestamp in the debug output.
+    </p>
+
+    <h3 class="detail-description-title" id="property-signal_debug_color">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+        Color</a>
+      &nbsp;signal_debug_color&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Color(&quot;000000ff&quot;)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Color for <b>signal log messages</b>. The color that will be used to display signal log messages in the debug
+      output.
+    </p>
+
+    <h3 class="detail-description-title" id="property-property_debug_color">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_color.html">
+        Color</a>
+      &nbsp;property_debug_color&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">Color(&quot;000000ff&quot;)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Color for <b>watched-property changes</b>. The color that will be used to display watched-property changes in the
+      debug
+      output.
+    </p>
+
+    <h2 class="component-title" id="usage-example">Basic Use</h2>
+    <p class="values-explanation">
+      Create a <code>DebugPalette</code> resource in the Inspector (or as a <code>.tres</code> file), set its colors,
+      then assign it to a <code>Debug</code> node. The palette is applied when <a href="debug_docs.html">Debug</a>
+      initializes and takes precedence
+      over the corresponding colors set directly on that node.
+    </p>
+
+    <div class="note">The palette contains only colors; it does not change timestamps, message formatting, display mode,
+      or which signals/properties are observed. If a palette is assigned, its three colors replace the Debug node colors
+      at setup.
+    </div>
+
+    <h2 class="component-title" id="premade-palettes">
+      Premade Palettes
+    </h2>
+
+    <p class="values-explanation" id="premade-palettes"><!-- The id is used by Debug docs -->
+      The <strong>Component Pack</strong> includes several pre-made debug palettes that you can use out of the box.
+      These palettes are designed to provide a consistent look and feel across different parts of your application.
+    </p>
+    <ul>
+      <li>
+        <strong><i>Godot Default</i></strong> a palette that matches the default colors used by Godot's built-in
+        debugger. This palette is ideal for developers who want to maintain a familiar look and feel in their debug
+        output.
+        <table>
+          <tbody>
+            <tr>
+              <td>Time Debug Color</td>
+              <td><span class="color-token" style="--c: #ffffff;"><a
+                    href="https://www.color-hex.com/color/ffffff">#ffffff</a></span></td>
+            </tr>
+            <tr>
+              <td>Signal Debug Color</td>
+              <td><span class="color-token" style="--c: #ff0000;"><a
+                    href="https://www.color-hex.com/color/ff0000">#ff0000</a></span></td>
+            </tr>
+            <tr>
+              <td>Property Debug Color</td>
+              <td><span class="color-token" style="--c: #50b3ff;"><a
+                    href="https://www.color-hex.com/color/50b3ff">#50b3ff</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+
+      <li>
+        <strong><i>RGB</i></strong> a palette that uses the primary colors red, green, and blue for the different debug
+        message types. This palette is ideal for developers who want to quickly distinguish between different types of
+        debug messages.
+        <table>
+          <tbody>
+            <tr>
+              <td>Time Debug Color</td>
+              <td><span class="color-token" style="--c: #ff0000;"><a
+                    href="https://www.color-hex.com/color/ff0000">#ff0000</a></span></td>
+            </tr>
+            <tr>
+              <td>Signal Debug Color</td>
+              <td><span class="color-token" style="--c: #00ff00;"><a
+                    href="https://www.color-hex.com/color/00ff00">#00ff00</a></span></td>
+            </tr>
+            <tr>
+              <td>Property Debug Color</td>
+              <td><span class="color-token" style="--c: #0000ff;"><a
+                    href="https://www.color-hex.com/color/0000ff">#0000ff</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+
+      <li>
+        <strong><i>Fiery Midnight Chill</i></strong> a palette that combines deep blues and fiery oranges to create a
+        visually striking contrast. This palette is ideal for developers who want to add a touch of drama to their debug
+        output.
+        <table>
+          <tbody>
+            <tr>
+              <td>Time Debug Color</td>
+              <td><span class="color-token" style="--c: #f46036;"><a
+                    href="https://www.color-hex.com/color/f46036">#f46036</a></span></td>
+            </tr>
+            <tr>
+              <td>Signal Debug Color</td>
+              <td><span class="color-token" style="--c: #2e294e;"><a
+                    href="https://www.color-hex.com/color/2e294e">#2e294e</a></span></td>
+            </tr>
+            <tr>
+              <td>Property Debug Color</td>
+              <td><span class="color-token" style="--c: #1b998b;"><a
+                    href="https://www.color-hex.com/color/1b998b">#1b998b</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      <li>
+        <strong><i>Mystical Fairytail</i></strong> a palette that combines soft pastels and muted tones to create a
+        whimsical and enchanting atmosphere. This palette is ideal for developers who want to add a touch of magic to
+        their debug output.
+        <table>
+          <tbody>
+            <tr>
+              <td>Time Debug Color</td>
+              <td><span class="color-token" style="--c: #1e1e24;"><a
+                    href="https://www.color-hex.com/color/1e1e24">#1e1e24</a></span></td>
+            </tr>
+            <tr>
+              <td>Signal Debug Color</td>
+              <td><span class="color-token" style="--c: #92140c;"><a
+                    href="https://www.color-hex.com/color/92140c">#92140c</a></span></td>
+            </tr>
+            <tr>
+              <td>Property Debug Color</td>
+              <td><span class="color-token" style="--c: #fff8f0;"><a
+                    href="https://www.color-hex.com/color/fff8f0">#fff8f0</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+
+      </li>
+      <strong><i>Vibrant Summer Sky</i></strong> a palette that combines bright blues and warm yellows to create a
+      cheerful and uplifting atmosphere. This palette is ideal for developers who want to add a touch of sunshine to
+      their debug output.
+      <table>
+        <tbody>
+          <tr>
+            <td>Time Debug Color</td>
+            <td><span class="color-token" style="--c: #f6511d;"><a
+                  href="https://www.color-hex.com/color/f6511d">#f6511d</a></span></td>
+          </tr>
+          <tr>
+            <td>Signal Debug Color</td>
+            <td><span class="color-token" style="--c: #ffb400;"><a
+                  href="https://www.color-hex.com/color/ffb400">#ffb400</a></span></td>
+          </tr>
+          <tr>
+            <td>Property Debug Color</td>
+            <td><span class="color-token" style="--c: #00a6ed;"><a
+                  href="https://www.color-hex.com/color/00a6ed">#00a6ed</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </ul>
+
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="../Assets/docs_shell.js"></script>
+
+</body>
+
+</html>

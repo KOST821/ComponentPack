@@ -4,15 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./Assets/docs_theme_revise.css" />
-  <link rel="stylesheet" href="./Assets/godot_theme.css" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
   <title>Drag and Drop — Component Docs</title>
 </head>
 
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">Drag and Drop</h1>
-    <br />
+    <h1 class="component-title" id="component-title">Drag and Drop <img
+        src="../ComponentPack/DragAndDrop/chess_pawn.svg" alt="Drag and Drop Icon" width="32" height="32" />
+    </h1>
 
     <p class="inherit">
       <strong>Inherits:</strong>
@@ -20,9 +21,8 @@
       <strong>&lt;</strong>
       <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a>
     </p>
-    <br />
 
-    <p class="inherit">
+    <p class="fast-desc">
       Adds drag-and-drop functionality to a
       <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>.
     </p>
@@ -81,8 +81,7 @@
         <tr>
           <td><a href="#property-behavior">behavior</a></td>
           <td>
-            <a
-              href="https://docs.godotengine.org/en/stable/tutorials/best_practices/data_preferences.html#enumerations-int-vs-string">enum</a>
+            <a href="#drop-behavior">DropBehavior</a>
           </td>
           <td><code>Behavior.DROP_ANYWHERE</code></td>
           <td>Defines how the user node behaves when the drag has ended.</td>
@@ -151,7 +150,8 @@
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
 
     <h3 class="detail-description-title" id="property-user">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">
+        CollisionObject2D</a>
       &nbsp;user&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">null</span>
     </h3>
@@ -170,7 +170,7 @@
     </div>
 
     <h3 class="detail-description-title" id="property-drop-sensor">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a>
       &nbsp;drop_sensor&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">null</span>
     </h3>
@@ -188,45 +188,18 @@
     </div>
 
     <h3 class="detail-description-title" id="property-behavior">
-      <a
-        href="https://docs.godotengine.org/en/stable/tutorials/best_practices/data_preferences.html#enumerations-int-vs-string">enum</a>
+      <a class="in-method-link" href="#drop-behavior">DropBehavior</a>
       &nbsp;behavior&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);"><code>Behavior.DROP_ANYWHERE</code></span>
     </h3>
 
     <p class="values-explanation">
-      Defines how the user node behaves when the drag has ended. It can be set to:
-    </p>
-
-    <ul>
-      <li><a href="#property-behavior-drop-anywhere">Drop Anywhere</a></li>
-      <li><a href="#property-behavior-snap-to-zone">Snap To Zone</a></li>
-      <li><a href="#property-behavior-return-if-no-zone">Return If No Zone</a></li>
-    </ul>
-
-    <h4 class="component-subtitle" id="property-behavior-drop-anywhere">
-      Drop Anywhere
-    </h4>
-    <p class="values-explanation">
-      Stays <b>exactly</b> where you let go.
-    </p>
-
-    <h4 class="component-subtitle" id="property-behavior-snap-to-zone">
-      Snap To Zone
-    </h4>
-    <p class="values-explanation">
-      Snaps to a specific <a href="#additional-zone">zone</a> if dropped on it; otherwise stays where you let go.
-    </p>
-
-    <h4 class="component-subtitle" id="property-behavior-return-if-no-zone">
-      Return If No Zone
-    </h4>
-    <p class="values-explanation">
-      Snaps to a specific <a href="#additional-zone">zone</a>, or returns back to its starting position if missed.
+      Defines how the user node behaves when the drag has ended. It gets a <a href="#drop-behavior">DropBehavior</a>
+      value.
     </p>
 
     <h3 class="detail-description-title" id="property-drop-zone-group">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
       &nbsp;drop_zone_group&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">"drop_zone"</span>
     </h3>
@@ -240,7 +213,7 @@
     </div>
 
     <h3 class="detail-description-title" id="property-input-start-action">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
       &nbsp;input_start_action&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">"drag"</span>
     </h3>
@@ -264,7 +237,7 @@
     </p>
 
     <h3 class="detail-description-title" id="property-input-end-action">
-      <a href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_string.html">String</a>
       &nbsp;input_end_action&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);">"end_drag"</span>
     </h3>
@@ -288,7 +261,7 @@
     </p>
 
     <h3 class="detail-description-title" id="property-tween-trans">
-      <a
+      <a class="in-method-link"
         href="https://docs.godotengine.org/en/stable/classes/class_tween.html#enum-tween-transitiontype">Tween.TransitionType</a>
       &nbsp;tween_trans&nbsp;&nbsp;=&nbsp;
       <span style="color: var(--default-value-color);"><code>Tween.TRANS_SINE</code></span>
@@ -318,6 +291,44 @@
           information</a>.</i>
     </p>
 
+    <h2 class="component-title" id="basic-use">
+      Basic Use
+    </h2>
+
+    <p class="values-explanation">
+      Drag and Drop is designed to be used with a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a> node.
+      You can add it as a child of a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> or
+      <a href="https://docs.godotengine.org/en/stable/classes/class_control.html">Control</a>
+      node, and it will allow you to drag and drop the parent node around the scene.
+    </p>
+    <p class="values-explanation">
+      You can connect to the <b>drag_started</b>, <b>drag_canceled</b>, and <b>drag_completed</b> signals to perform
+      custom actions when the drag starts, is canceled, or completes successfully by writing code in the script e.g.
+    </p>
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var drag_drop: DragAndDrop # Reference to the Drag and Drop component.
+
+func _ready() -> void:
+  # Connect start signal to a function.
+  drag_drop.drag_started.connect(_on_drag_started)
+  # Connect completed signal to a function.
+  drag_drop.drag_completed.connect(_on_drag_completed)
+  # Connect canceled signal to a function.
+  drag_drop.drag_canceled.connect(_on_drag_canceled)
+
+func _on_drag_completed() -> void:
+  print("Dropped into a valid zone!")
+
+func _on_drag_canceled() -> void:
+  print("Drag canceled or invalid.")
+
+func _on_drag_started() -> void:
+  print("Drag started.")</code></pre>
+    </div>
+
     <!-- Additional to this component -->
     <h2 class="component-title" id="additional-zone">Zones</h2>
 
@@ -346,11 +357,44 @@
       <b><a href="https://docs.godotengine.org/en/stable/classes/class_circleshape2d.html">CircleShape2D</a></b>
       is recommended for performance), and assign the <b>Area2D</b> to the matching drop zone group.
     </p>
+
+    <h2 class="component-title" id="drop-behavior">
+      Drop Behavior
+    </h2>
+
+    <p class="values-explanation">
+      The <b>Drop Behavior</b> determines how the user node behaves when the drag has ended. It can be set to:
+    </p>
+
+    <h4 class="component-subtitle" id="property-behavior-drop-anywhere">
+      Drop Anywhere
+    </h4>
+    <p class="values-explanation">
+      Stays <b>exactly</b> where you let go.
+    </p>
+
+    <h4 class="component-subtitle" id="property-behavior-snap-to-zone">
+      Snap To Zone
+    </h4>
+    <p class="values-explanation">
+      Snaps to a specific <a href="#additional-zone">zone</a> if dropped on it; otherwise stays where you let go.
+    </p>
+
+    <h4 class="component-subtitle" id="property-behavior-return-if-no-zone">
+      Return If No Zone
+    </h4>
+    <p class="values-explanation">
+      Snaps to a specific <a href="#additional-zone">zone</a>, or returns back to its starting position if missed.
+    </p>
+
+    <br />
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
   <script src="./Assets/docs_shell.js"></script>
+
 </body>
 
 </html>

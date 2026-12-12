@@ -1,0 +1,58 @@
+/*
+=========================================================================
+   THEME TOKENS: UI Shell vs. GDScript Code Blocks
+   UI colors (--ui-*) and Code colors (--gd-*) are decoupled so code blocks
+   never blend into the page background.
+=========================================================================
+*/
+
+:root {
+  /* --- 1. UI & Documentation Shell Tokens --- */
+  --ui-bg: #232629;
+  --ui-surface: #1b1d20;
+  --ui-card: #2c2e2f;
+  --ui-card-alt: #25282c;
+  --ui-border: #383e45;
+  --ui-hover: rgba(255, 255, 255, 0.07);
+  --ui-active-bg: rgba(104, 176, 255, 0.16);
+
+  --ui-text: #e6e9ef;
+  --ui-text-muted: #9aa3ad;
+  --ui-accent: #68b0ff;
+  --ui-accent-hover: #8cc4ff;
+  --ui-type: #8ce0b8;
+  --ui-type-hover: #6fd9a0;
+  --ui-default: #d4554c;
+  --ui-danger-bg: rgba(212, 85, 76, 0.18);
+
+  /* --- 2. GDScript Code Block Tokens (Sourced from Godot .tres) --- */
+  --gd-code-bg: #141618;
+  --gd-code-border: #30343a;
+  --gd-selection: rgba(86, 158, 255, 0.4);
+  --gd-text-code: rgba(255, 255, 255, 0.82);
+
+  --gd-symbol: #abc9ff;
+  --gd-keyword: #ff7700;
+  --gd-control-flow: #ff8ccc;
+  --gd-base-type: #42ffc2;
+  --gd-engine-type: #8fffdb;
+  --gd-user-type: #c7ffed;
+  --gd-comment: rgba(255, 255, 255, 0.5);
+  --gd-doc-comment: rgba(153, 179, 204, 0.8);
+  --gd-string: #ffeda1;
+  --gd-string-placeholder: #ffbf66;
+  --gd-string-name: #ffc2a6;
+  --gd-number: #a1ffe0;
+  --gd-function: #ffac1c;
+  --gd-global-func: #a3a3f5;
+  --gd-member-var: #bce0ff;
+  --gd-annotation: #ffb373;
+  --gd-node-path: #b8c47d;
+  --gd-node-ref: #63c259;
+
+  /* --- 3. Typography & Layout --- */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+  --sidebar-width: 290px;
+}

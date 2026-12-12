@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./Assets/docs_theme.css" />
+  <link rel="stylesheet" href="./Assets/godot_code_theme.css" />
+  <title>Health2D — Component Docs</title>
+</head>
+
+<body>
+  <main id="docs-root" class="content">
+    <h1 class="component-title" id="component-title">Health2D <img src="../ComponentPack/Health/2D/heart.svg"
+        alt="Heart2D Icon" width="32" height="32"></h1>
+    <p class="inherit"><strong>Inherits:</strong>
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &lt;
+      <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">
+        Object</a>
+    </p>
+
+    <p class="fast-desc">Tracks a 2D actor’s health, emits <i>damage/healing/death</i>.</p>
+
+    <h2 class="component-title" id="description">
+      Description
+    </h2>
+
+    <p class="description">
+      Tracks a 2D actor’s health, emits <i>damage/healing/death</i> notifications, optionally spawns a
+      scene on death, and then destroys the actor or reloads the scene.</p>
+
+    <h2 class="component-title" id="properties">
+      Properties
+    </h2>
+
+    <table class="properties-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#property-user">
+              User</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+              Node</a></td>
+          <td><code>null</code></td>
+          <td>2D owner of the component.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-max_health">
+              Max Health</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a></td>
+          <td>100.0</td>
+          <td>Upper bound for healing and initial-health calculation.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-starting_health_per">
+              Starting Health Percent</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+              float</a></td>
+          <td>100.0</td>
+          <td>Percent of <i>max health</i> assigned.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-post_death_action">
+              Post Death Action</a></td>
+          <td><a href="#post-death-action">
+              PostDeath</a></td>
+          <td>DESTROY NODE</td>
+          <td>What to do after the component dies.</td>
+        </tr>
+        <tr>
+          <td><a href="#property-drop_on_death">
+              Drop on Death</a></td>
+          <td><a href="https://docs.godotengine.org/en/stable/classes/class_packedscene.html">
+              PackedScene</a></td>
+          <td><code>null</code></td>
+          <td><i>Optional</i> scene instantiated at the owner’s global position when death occurs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr />
+
+    <h2 class="component-title" id="signals">
+      Signals
+    </h2>
+
+    <h3 class="detail-description-title">
+      damage_taken
+      <span style="color: var(--text-muted)" ;>()</span>
+    </h3>
+
+    <p class="values-explanation">
+      Emitted when the <a href="#property-user">user</a> <i><strong>takes damage</strong></i>.
+    </p>
+
+    <h3 class="detail-description-title">
+      health_gained
+      <span style="color: var(--text-muted)" ;>()</span>
+    </h3>
+
+    <p class="values-explanation">
+      Emitted when the <a href="#property-user">user</a> <i><strong>gains health</strong></i>.
+    </p>
+
+    <h3 class="detail-description-title">
+      died
+      <span style="color: var(--text-muted)" ;>()</span>
+    </h3>
+
+    <p class="values-explanation">
+      Emitted when the <a href="#property-user">user</a> <i><strong>dies</strong></i>.
+    </p>
+
+    <h3 class="detail-description-title">
+      health_changed
+      <span style="color: var(--text-muted)" ;>(current: <a class="in-method-link"
+          href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>,
+        max: <a class="in-method-link"
+          href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>)</span>
+    </h3>
+
+    <p class="values-explanation">
+      Emitted when the <a href="#property-user">user</a>'s health <i><strong>changes</strong></i>.
+    </p>
+
+    <h2 class="component-title" id="property-descriptions">
+      Property Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="property-user">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_node.html">
+        Node</a>
+      &nbsp;user&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      2D owner of the component. Whose position is used for death drops and which is removed on death.
+    </p>
+    <div class="note">
+      If empty the parent will be added. If parent is not a valid type there will be an <span
+        style="color: red;">Error</span>
+    </div>
+
+    <h3 class="detail-description-title" id="property-max_health">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;max_health&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">100.0</span>
+    </h3>
+
+    <p class="values-explanation">
+      Upper bound for healing and initial-health calculation. Being <i>float</i>, means that the health value can be a
+      decimal number, to avoid integer overflow.
+    </p>
+    <p class="values-explanation">
+      <b>Health cannot exceed this value</b>.
+    </p>
+
+    <h3 class="detail-description-title" id="property-starting_health_per">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+        float</a>
+      &nbsp;starting_health_per&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">100.0</span>
+    </h3>
+
+    <p class="values-explanation">
+      The <i>percentage</i> of <a href="#property-max_health">max_health</a> assigned at the start of the game. <i>
+        (e.g., if max health is 100.0 and this is 40.0, the entity starts with 40.0 health).</i>
+    </p>
+
+    <h3 class="detail-description-title" id="property-post_death_action">
+      <a class="in-method-link" href="#post-death-action">
+        PostDeath</a>
+      &nbsp;post_death_action&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">
+        DESTROY_NODE</span>
+    </h3>
+
+    <p class="values-explanation">
+      The action to take after the component dies.
+    </p>
+
+    <h3 class="detail-description-title" id="property-drop_on_death">
+      <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_packedscene.html">
+        PackedScene</a>
+      &nbsp;drop_on_death&nbsp;&nbsp;=&nbsp;
+      <span style="color: var(--default-value-color);">null</span>
+    </h3>
+
+    <p class="values-explanation">
+      <i>Optional</i> scene instantiated at the owner’s global position when <a
+        href="glossary_docs.html#glossary-death">death</a> occurs. <i><b>If empty, no scene is
+          instantiated.</b></i>.
+    </p>
+
+    <h2 class="component-title" id="api">
+      Method Descriptions
+    </h2>
+
+    <h3 class="detail-description-title" id="method-take-damage">
+      <span class="void-type">void</span>
+      &nbsp;
+      take_damage
+      <span style="color: var(--text-muted);">
+        (amount:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+          float</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      Subtracts the amount from health.
+    </p>
+    <ul>
+      <li><code>amount</code>(<a class="in-method-link"
+          href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>):
+        The
+        amount of <strong>damage</strong> to
+        take.
+      </li>
+    </ul>
+
+    <h3 class="detail-description-title" id="method-heal">
+      <span class="void-type">void</span>
+      &nbsp;
+      heal
+      <span style="color: var(--text-muted);">
+        (amount:
+        <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">
+          float</a>)
+      </span>
+    </h3>
+
+    <p class="values-explanation">
+      Adds health up to <a href="#property-max_health">max_health</a>.
+      The component does not clamp health to zero or reject negative amounts.
+    </p>
+    <ul>
+      <li><code>amount</code>(<a class="in-method-link"
+          href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>):
+        The
+        amount of <strong>healing</strong> to
+        apply.
+      </li>
+    </ul>
+
+    <h2 class="component-title" id="basic-use">
+      Basic Use
+    </h2>
+
+    <p class="values-explanation">
+      The <a href="#property-user">user</a> is the 2D node that owns the component. The component can be attached to a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> or a
+      <a href="https://docs.godotengine.org/en/stable/classes/class_control.html">Control</a>. The component will
+      automatically destroy the user node when health reaches zero, or restart the scene if configured to do so.
+    </p>
+
+    <div class="code-block">
+      <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
+      <pre><code class="language-gdscript">@export var health: Health2D # The Health2D component is attached to the same node as this script.
+var damage_amount: float = 10.0
+var healing_amount: float = 5.0
+
+func hit_by_enemy(damage: float) -> void:
+    health.take_damage(damage_amount)
+
+func collect_healing(amount: float) -> void:
+    health.heal(healing_amount)</code></pre>
+    </div>
+
+    <h2 class="component-title" id="post-death-action">
+      Post-Death Action
+    </h2>
+
+    <p class="values-explanation">
+      The <a href="#property-post_death_action">post_death_action</a> determines what happens when the health of the
+      user reaches zero. Set user explicitly and choose <i>Destroy Node</i> or <i>Restart Scene</i> deliberately. If
+      user is left empty,
+      the current parent-fallback check rejects a <a
+        href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> or <a
+        href="https://docs.godotengine.org/en/stable/classes/class_control.html">Control</a>
+      parent because it tests for both types at once; a
+      non-null user is not type-checked by that condition. The <a
+        href="#property-post_death_action">post_death_action</a>
+      can be set to:
+    </p>
+
+    <h4 class="component-subtitle" id="post-death-action-destroy-node">
+      Destroy Node
+    </h4>
+    <p class="values-explanation">
+      The user node is <strong>destroyed and removed</strong> from the scene tree and freed.
+    </p>
+
+    <h4 class="component-subtitle" id="post-death-action-restart-scene">
+      Restart Scene
+    </h4>
+    <p class="values-explanation">
+      The current scene is <strong>reloaded</strong>. This is useful for player characters that should restart the level
+      when they die.
+    </p>
+
+    <br />
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
+  <script src="./Assets/docs_shell.js"></script>
+
+</body>
+
+</html>
