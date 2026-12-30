@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/docs_theme.css" />
   <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
   <title>ProjectileMovement3D — Component Docs</title>
 </head>
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">ProjectileMovement3D</h1>
+    <h1 class="component-title" id="component-title">ProjectileMovement3D <img src="../../ComponentPack/ProjectileMovement/3D/arrow_projectile.svg" alt="3D Projectile Movement Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> Node</p>
     <p class="inherit">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
 
@@ -31,12 +31,15 @@
     <h2 class="component-title" id="api">Methods and Signals</h2>
     <div class="values-explanation"><p>No public custom methods or signals. The first physics tick transforms the selected start axis by the owner basis and initializes velocity. Each tick then applies gravity, advances global position, optionally updates orientation, and checks lifetime.</p></div>
 
+    <h2 class="component-title" id="starting-direction">Starting Direction</h2>
+    <p class="values-explanation"><code>starting_sprite_position</code> accepts <code>RIGHT</code>, <code>LEFT</code>, <code>UP</code>, <code>DOWN</code>, <code>FRONT</code> (-Z), or <code>BACK</code> (+Z). The chosen local axis is transformed by the owner’s basis to calculate initial world-space velocity.</p>
+
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
-      <pre><code class="language-gdscript"># Put ProjectileMovement3D under a Node3D projectile root.
+      <pre><code class="language-gdscript"># Assign the Node3D projectile root to user in the Inspector.
 # Select FRONT if the model faces Godot forward (-Z).
-# Set speed (m/s), optional gravity, rotation tracking, and lifetime.
+# Set speed, optional gravity, rotation tracking, and lifetime.
 # Rotate the root before spawning to aim the projectile.</code></pre>
     </div>
 

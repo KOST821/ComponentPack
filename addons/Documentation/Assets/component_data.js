@@ -2,7 +2,7 @@ export const COMPONENTS = [
   {
     name: "Debug",
     category: "Debugging",
-    file: "./addons/Documentation/NewlyCreatedDocs/debug_docs.html",
+    file: "./addons/Documentation/debug_docs.html",
     description:
       "Observe signals and selected properties with configurable output.",
   },
@@ -10,7 +10,7 @@ export const COMPONENTS = [
   {
     name: "DebugPalette",
     category: "Debugging",
-    file: "./addons/Documentation/NewlyCreatedDocs/debug_palette_docs.html",
+    file: "./addons/Documentation/debug_palette_docs.html",
     description: "Reusable colors for Debug output.",
   },
 
@@ -60,21 +60,21 @@ export const COMPONENTS = [
   {
     name: "FlipSprite2D",
     category: "Sprites",
-    file: "./addons/Documentation/NewlyCreatedDocs/flip_sprite_2d_docs.html",
+    file: "./addons/Documentation/flip_sprite_2d_docs.html",
     description: "Flip 2D sprite art toward a target position.",
   },
 
   {
     name: "Health2D",
     category: "Health/2D",
-    file: "./addons/Documentation/NewlyCreatedDocs/health_2d_docs.html",
+    file: "./addons/Documentation/health_2d_docs.html",
     description: "Track 2D actor health, damage, healing, and death.",
   },
 
   {
     name: "Health3D",
     category: "Health/3D",
-    file: "./addons/Documentation/NewlyCreatedDocs/health_3d_docs.html",
+    file: "./addons/Documentation/health_3d_docs.html",
     description: "Track 3D actor health, damage, healing, and death.",
   },
 

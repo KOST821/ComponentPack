@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/docs_theme.css" />
   <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
   <title>InputBuffer — Component Docs</title>
 </head>
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">InputBuffer</h1>
+    <h1 class="component-title" id="component-title">InputBuffer <img src="../../ComponentPack/InputBuffer/alarm_clock.svg" alt="Input Buffer Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> Node</p>
     <p class="inherit">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
 
@@ -17,7 +17,7 @@
     <p class="description">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
 
     <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
-    <p class="values-explanation">Add the node under the player, define the action in Project Settings → Input Map, and set <code>action_name</code> plus <code>buffer_time</code>. Poll <code>is_buffered()</code> where the action should take effect, then call <code>consume()</code> once accepted.</p>
+    <p class="values-explanation">Add the node under the player, define the action in Project Settings → Input Map, and set <code>action_name</code> plus <code>buffer_time</code>. Poll <code>is_buffered()</code> from your movement logic where the action should take effect, then call <code>consume()</code> once accepted.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
@@ -34,9 +34,11 @@
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
-      <pre><code class="language-gdscript">@onready var jump_buffer: InputBuffer = $JumpBuffer
+      <pre><code class="language-gdscript">extends CharacterBody2D
 
-func _physics_process(_delta: float) -&gt; void:
+@onready var jump_buffer: InputBuffer = $JumpBuffer
+
+func try_buffered_jump() -&gt; void:
     if is_on_floor() and jump_buffer.is_buffered():
         velocity.y = -400.0
         jump_buffer.consume()</code></pre>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/docs_theme.css" />
   <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
   <title>DropManager — Component Docs</title>
 </head>
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">DropManager</h1>
+    <h1 class="component-title" id="component-title">DropManager <img src="../../ComponentPack/DropRate/chest.svg" alt="Drop Manager Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> Node</p>
     <p class="inherit">A weighted loot-table service that rolls configured RateLine resources and returns aggregated item/quantity dictionaries.</p>
 
@@ -17,7 +17,7 @@
     <p class="description">A weighted loot-table service that rolls configured RateLine resources and returns aggregated item/quantity dictionaries.</p>
 
     <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
-    <p class="values-explanation">The plugin registers this node as the <code>DropManager</code> autoload. Add a <code>RateLine</code> resource for each string ID in <code>editor_drop_table</code>, define its drops and weights, then request loot by that ID. The manager builds its runtime cache in <code>_ready()</code>; configure tables before the game starts.</p>
+    <p class="values-explanation">The ComponentPack plugin registers this node as the <code>DropManager</code> autoload. Add a <code>RateLine</code> resource for each string ID in <code>editor_drop_table</code>, define its drops and weights, then request loot by that ID. The runtime cache is built when the autoload initializes, so configure tables before starting the game.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">

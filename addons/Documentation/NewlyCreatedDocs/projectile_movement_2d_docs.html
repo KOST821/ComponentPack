@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/docs_theme.css" />
   <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
   <title>ProjectileMovement2D — Component Docs</title>
 </head>
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">ProjectileMovement2D</h1>
+    <h1 class="component-title" id="component-title">ProjectileMovement2D <img src="../../ComponentPack/ProjectileMovement/2D/arrow_projectile.svg" alt="2D Projectile Movement Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> Node</p>
     <p class="inherit">Moves a 2D projectile in its owner’s facing direction, optionally adds downward acceleration and rotates to follow its velocity, and can remove it after a lifetime.</p>
 
@@ -31,13 +31,16 @@
     <h2 class="component-title" id="api">Methods and Signals</h2>
     <div class="values-explanation"><p>No public custom methods or signals. In physics processing, the component advances position using its stored velocity, optionally applies positive-Y gravity, rotates the owner if enabled, and queues it for deletion when the configured lifetime expires.</p></div>
 
+    <h2 class="component-title" id="starting-direction">Starting Direction</h2>
+    <p class="values-explanation"><code>starting_sprite_position</code> accepts <code>RIGHT</code>, <code>LEFT</code>, <code>UP</code>, or <code>DOWN</code>. It rotates the visual sprite to align its authored front with the projectile’s direction; the projectile’s initial velocity always follows the owner’s global rotation.</p>
+
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
-      <pre><code class="language-gdscript"># Attach the component to a projectile scene and set its exports.
-# Spawn with the root rotation pointing toward the target.
-# For a sprite whose artwork points UP, set starting_sprite_position
-# to UP so the visual is calibrated to the projectile direction.</code></pre>
+      <pre><code class="language-gdscript"># Configure user = the projectile root and sprite = its visual node.
+# Rotate the root toward the target before adding the projectile to the scene.
+# Set starting_sprite_position to match the sprite artwork; for example,
+# choose UP when the unrotated art points upward.</code></pre>
     </div>
 
     <h2 class="component-title" id="important-notes">Important Notes</h2>

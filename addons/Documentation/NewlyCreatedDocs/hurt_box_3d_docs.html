@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="../Assets/docs_theme_revise.css" />
+  <link rel="stylesheet" href="../Assets/docs_theme.css" />
   <link rel="stylesheet" href="../Assets/godot_code_theme.css" />
   <title>HurtBox3D — Component Docs</title>
 </head>
 <body>
   <main id="docs-root" class="content">
-    <h1 class="component-title" id="component-title">HurtBox3D</h1>
+    <h1 class="component-title" id="component-title">HurtBox3D <img src="../../ComponentPack/HitAndHurtBox/3D/HurtBox/shield.svg" alt="HurtBox3D Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> Area3D</p>
     <p class="inherit">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
 
@@ -34,10 +34,12 @@
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
-      <pre><code class="language-gdscript">@onready var hurt_box: HurtBox3D = $HurtBox3D
+      <pre><code class="language-gdscript">extends CharacterBody3D
+
+@onready var hurt_box: HurtBox3D = $HurtBox3D
 @onready var health: Health3D = $Health3D
 
-func _ready() -&gt; void:
+func configure_hurt_box() -&gt; void:
     hurt_box.health_counter = health
     hurt_box.method = &quot;take_damage&quot;</code></pre>
     </div>
