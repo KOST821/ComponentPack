@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">HitBox3D <img src="../../ComponentPack/HitAndHurtBox/3D/HitBox/swords.svg" alt="HitBox3D Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Area3D</p>
-    <p class="inherit">A 3D attack area that detects overlapping HurtBox3D areas and forwards its configured damage value.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_area3d.html">Area3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html">CollisionObject3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node3d.html">Node3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A 3D attack area that detects overlapping HurtBox3D areas and forwards its configured damage value.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A 3D attack area that detects overlapping HurtBox3D areas and forwards its configured damage value.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-damage"><code>damage</code> : <code>float</code></h3><p class="values-explanation">Damage value passed to a detected HurtBox3D. Default: <code>10.0</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>There are no public custom methods or signals. The internal overlap handler ignores areas that are not HurtBox3D or do not expose <code>take_damage</code>; valid hurtboxes receive the configured damage.</p></div>
+    <p class="values-explanation">There are no public custom methods or signals. On overlap, the internal handler ignores areas that are not HurtBox3D or do not expose <code>take_damage</code>; valid hurtboxes receive the configured damage.</p>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

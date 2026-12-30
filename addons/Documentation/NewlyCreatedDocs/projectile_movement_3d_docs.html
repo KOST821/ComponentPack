@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">ProjectileMovement3D <img src="../../ComponentPack/ProjectileMovement/3D/arrow_projectile.svg" alt="3D Projectile Movement Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">Moves a 3D projectile along an initial local-facing axis transformed into world space, optionally applies gravity and velocity-facing orientation, and supports timed cleanup.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node3D</code></h3><p class="values-explanation">Root Node3D moved and optionally freed by the component. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-speed"><code>speed</code> : <code>float</code></h3><p class="values-explanation">Initial speed along the selected transformed facing axis. Default: <code>10.0 m/s</code>.</p><h3 class="detail-description-title" id="property-gravity"><code>gravity</code> : <code>float</code></h3><p class="values-explanation">Downward acceleration; subtracts from Y velocity. Default: <code>0.0 m/s²</code>.</p><h3 class="detail-description-title" id="property-rotate_based_on_velocity"><code>rotate_based_on_velocity</code> : <code>bool</code></h3><p class="values-explanation">Orient the owner to follow current velocity. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-starting_sprite_position"><code>starting_sprite_position</code> : <code>STARTING_POS</code></h3><p class="values-explanation">Local axis that points toward the model’s front. Default: <code>RIGHT</code>.</p><h3 class="detail-description-title" id="property-lifetime"><code>lifetime</code> : <code>float</code></h3><p class="values-explanation">Seconds before freeing the user; zero disables expiry. Default: <code>0.0 s</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>No public custom methods or signals. The first physics tick transforms the selected start axis by the owner basis and initializes velocity. Each tick then applies gravity, advances global position, optionally updates orientation, and checks lifetime.</p></div>
+    <p class="values-explanation">No public custom methods or signals are exposed. The first physics tick transforms the selected start axis by the owner basis and initializes velocity. Each tick then applies gravity, advances global position, optionally updates orientation, and checks lifetime.</p>
 
     <h2 class="component-title" id="starting-direction">Starting Direction</h2>
     <p class="values-explanation"><code>starting_sprite_position</code> accepts <code>RIGHT</code>, <code>LEFT</code>, <code>UP</code>, <code>DOWN</code>, <code>FRONT</code> (-Z), or <code>BACK</code> (+Z). The chosen local axis is transformed by the owner’s basis to calculate initial world-space velocity.</p>

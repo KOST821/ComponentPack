@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">HurtBox2D <img src="../../ComponentPack/HitAndHurtBox/2D/HurtBox/shield.svg" alt="HurtBox2D Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Area2D</p>
-    <p class="inherit">A 2D receiver area that accepts damage from HitBox2D, calls a configured health method, and emits a damage notification.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html">CanvasItem</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A 2D receiver area that accepts damage from HitBox2D, calls a configured health method, and emits a damage notification.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A 2D receiver area that accepts damage from HitBox2D, calls a configured health method, and emits a damage notification.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-health_counter"><code>health_counter</code> : <code>Node</code></h3><p class="values-explanation">Object receiving the deferred damage method call. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-method"><code>method</code> : <code>String</code></h3><p class="values-explanation">Method called on health_counter; empty values are replaced by the placeholder default. Default: <code>&quot;take_damage&quot;</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area2D)</h3><p>Calls <code>health_counter.call_deferred(method, damage)</code> when a health target is assigned; otherwise it emits a warning. Then emits <code>damage_taken(damage, area)</code>. The callback does not validate the method name before scheduling the call.</p><p>Signal: <code>damage_taken(damage: float)</code> (the implementation emits both damage and area arguments).</p></div>
+    <div><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area2D)</h3><p class="values-explanation">Calls <code>health_counter.call_deferred(method, damage)</code> when a health target is assigned; otherwise it emits a warning. Then emits <code>damage_taken(damage, area)</code>. The callback does not validate the method name before scheduling the call.</p><p class="values-explanation">Signal: <code>damage_taken(damage: float)</code> (the implementation emits both damage and area arguments).</p></div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

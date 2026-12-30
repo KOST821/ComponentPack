@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">Finite State Machine (User-Based) <img src="../../ComponentPack/FiniteStateMachine/UserBased/bot.svg" alt="User-Based State Machine Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor or object supplied to each state; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-current_state"><code>current_state</code> : <code>StateUB</code></h3><p class="values-explanation">Current RefCounted state instance; managed by the FSM. Default: <code>null</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><h3 class="detail-description-title" id="method-change-state">StateUB change_state(new_state_class: GDScript)</h3><p>Returns the active state instance. If the requested script is already active, it returns the existing instance without exiting or re-entering it. Otherwise it exits the current state, instantiates the supplied script, verifies it extends <code>StateUB</code>, assigns <code>user</code>, enters it, emits <code>state_changed</code>, and returns it. An invalid state script reports an error and returns <code>null</code>.</p><p>The active state receives frame-update, physics-update, and <code>unhandled_input(event)</code> callbacks from the FSM.</p><h3 class="detail-description-title" id="signal-state-changed">Signal: state_changed()</h3><p>Emitted after a new state instance is assigned and entered. It is not emitted when <code>change_state()</code> is called with the already-active state class.</p></div>
+    <div><h3 class="detail-description-title" id="method-change-state">StateUB change_state(new_state_class: GDScript)</h3><p class="values-explanation">Returns the active state instance. If the requested script is already active, it returns the existing instance without exiting or re-entering it. Otherwise it exits the current state, instantiates the supplied script, verifies it extends <code>StateUB</code>, assigns <code>user</code>, enters it, emits <code>state_changed</code>, and returns it. An invalid state script reports an error and returns <code>null</code>.</p><p class="values-explanation">The active state receives frame-update, physics-update, and <code>unhandled_input(event)</code> callbacks from the FSM.</p><h3 class="detail-description-title" id="signal-state-changed">Signal: state_changed()</h3><p class="values-explanation">Emitted after a new state instance is assigned and entered. It is not emitted when <code>change_state()</code> is called with the already-active state class.</p></div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">Finite State Machine (Node-Based) <img src="../../ComponentPack/FiniteStateMachine/Classic/cog.svg" alt="Node-Based State Machine Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">A node-tree finite state machine that owns StateNB child nodes and forwards frame, physics, and unhandled-input processing to its active state.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A node-tree finite state machine that owns StateNB child nodes and forwards frame, physics, and unhandled-input processing to its active state.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A node-tree finite state machine that owns StateNB child nodes and forwards frame, physics, and unhandled-input processing to its active state.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor or object controlled by the active state; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-initial_state"><code>initial_state</code> : <code>StateNB</code></h3><p class="values-explanation">State child activated when the FSM becomes ready. Default: <code>null</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>The FSM has no custom user-callable methods or signals of its own. It forwards frame, physics, and unhandled-input processing to its active state. A child requests a transition by emitting its <code>switch_state(next_state)</code> signal; the FSM exits the old state, activates the new one, and ignores requests to activate the already-active state.</p></div>
+    <div><p class="values-explanation">The FSM has no custom user-callable methods or signals of its own. It forwards frame, physics, and unhandled-input processing to its active state. A child requests a transition by emitting its <code>switch_state(next_state)</code> signal; the FSM exits the old state, activates the new one, and ignores requests to activate the already-active state.</p></div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

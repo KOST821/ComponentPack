@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">RateLine <img src="../../ComponentPack/DropRate/resource/gem.svg" alt="Rate Line Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Resource</p>
-    <p class="inherit">A single loot-pool definition: one overall drop chance plus a dictionary mapping each item to its relative weight and quantity range.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_resource.html">Resource</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_refcounted.html">RefCounted</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A single loot-pool definition: one overall drop chance plus a dictionary mapping each item to its relative weight and quantity range.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A single loot-pool definition: one overall drop chance plus a dictionary mapping each item to its relative weight and quantity range.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-global_drop_chance"><code>global_drop_chance</code> : <code>float</code></h3><p class="values-explanation">Chance from 0 to 100 that the pool passes its overall drop check. Default: <code>100.0</code>.</p><h3 class="detail-description-title" id="property-drops"><code>drops</code> : <code>Dictionary[Variant, Vector3]</code></h3><p class="values-explanation">Maps each item key to (weight, minimum quantity, maximum quantity). Default: <code>{}</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>RateLine exposes no custom methods. Changing either exported property emits the inherited Resource <code>changed</code> signal, allowing the DropManager to refresh its editor configuration warnings.</p></div>
+    <p class="values-explanation">RateLine exposes no custom methods. Changing either exported property emits the inherited Resource <code>changed</code> signal, allowing the DropManager to refresh its editor configuration warnings.</p>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

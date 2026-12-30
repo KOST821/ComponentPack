@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">InputBuffer <img src="../../ComponentPack/InputBuffer/alarm_clock.svg" alt="Input Buffer Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">Remembers a configured input action briefly so gameplay can accept a press even if it arrives just before the relevant movement/state check.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-action_name"><code>action_name</code> : <code>String</code></h3><p class="values-explanation">Input Map action to record; an empty value defaults to jump. Default: <code>&quot;jump&quot;</code>.</p><h3 class="detail-description-title" id="property-buffer_time"><code>buffer_time</code> : <code>float</code></h3><p class="values-explanation">Duration in seconds that a press remains buffered. Default: <code>0.15</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><h3 class="detail-description-title" id="method-is-buffered">bool is_buffered()</h3><p>Returns true while the remaining buffer timer is greater than zero.</p><h3 class="detail-description-title" id="method-consume">void consume()</h3><p>Clears the timer immediately so one press is not reused by later checks.</p></div>
+    <div><h3 class="detail-description-title" id="method-is-buffered">bool is_buffered()</h3><p class="values-explanation">Returns true while the remaining buffer timer is greater than zero.</p><h3 class="detail-description-title" id="method-consume">void consume()</h3><p class="values-explanation">Clears the timer immediately so one press is not reused by later checks.</p></div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

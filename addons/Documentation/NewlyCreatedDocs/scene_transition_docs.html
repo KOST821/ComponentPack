@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">SceneTransition <img src="../../ComponentPack/SceneTransition/sign_post.svg" alt="Scene Transition Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">Animates a Control’s ShaderMaterial progress parameter from clear to covered or back, providing transition signals around the tween.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">Animates a Control’s ShaderMaterial progress parameter from clear to covered or back, providing transition signals around the tween.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">Animates a Control’s ShaderMaterial progress parameter from clear to covered or back, providing transition signals around the tween.</p>
@@ -29,16 +29,16 @@
     <h3 class="detail-description-title" id="property-target"><code>target</code> : <code>Control</code></h3><p class="values-explanation">Control whose material is animated; defaults to parent if it is a Control. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-transition_time"><code>transition_time</code> : <code>float</code></h3><p class="values-explanation">Tween duration. Default: <code>1.5 s</code>.</p><h3 class="detail-description-title" id="property-ease_type"><code>ease_type</code> : <code>Tween.EaseType</code></h3><p class="values-explanation">Tween easing. Default: <code>EASE_IN</code>.</p><h3 class="detail-description-title" id="property-trans_type"><code>trans_type</code> : <code>Tween.TransitionType</code></h3><p class="values-explanation">Tween interpolation transition. Default: <code>TRANS_LINEAR</code>.</p><h3 class="detail-description-title" id="property-material"><code>material</code> : <code>ShaderMaterial</code></h3><p class="values-explanation">Optional material assigned to target before animation. Default: <code>null</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation">
+    <div>
       <h3 class="detail-description-title" id="method-transition-out">void transition_out()</h3>
-      <p>Animates shader progress from 0.0 to 1.1 to cover the screen.</p>
+      <p class="values-explanation">Animates shader progress from 0.0 to 1.1 to cover the screen.</p>
       <h3 class="detail-description-title" id="method-transition-in">void transition_in()</h3>
-      <p>Animates shader progress from 1.1 to 0.0 to reveal the screen.</p>
-      <p>Each method sets the starting shader value immediately, then starts the tween. The component exposes these signals:</p>
+      <p class="values-explanation">Animates shader progress from 1.1 to 0.0 to reveal the screen.</p>
+      <p class="values-explanation">Each method sets the starting shader value immediately, then starts the tween. The component exposes these signals:</p>
       <h3 class="detail-description-title" id="signal-transition-started">Signal: transition_started()</h3>
-      <p>Emitted after the starting shader value is set and before the tween runs.</p>
+      <p class="values-explanation">Emitted after the starting shader value is set and before the tween runs.</p>
       <h3 class="detail-description-title" id="signal-transition-finished">Signal: transition_finished()</h3>
-      <p>Emitted when the tween completes.</p>
+      <p class="values-explanation">Emitted when the tween completes.</p>
     </div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>

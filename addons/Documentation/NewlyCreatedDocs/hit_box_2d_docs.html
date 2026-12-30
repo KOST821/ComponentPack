@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">HitBox2D <img src="../../ComponentPack/HitAndHurtBox/2D/HitBox/swords.svg" alt="HitBox2D Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Area2D</p>
-    <p class="inherit">A 2D attack area that detects overlapping HurtBox2D areas and forwards its configured damage value.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html">CanvasItem</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A 2D attack area that detects overlapping HurtBox2D areas and forwards its configured damage value.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A 2D attack area that detects overlapping HurtBox2D areas and forwards its configured damage value.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-damage"><code>damage</code> : <code>float</code></h3><p class="values-explanation">Damage value passed to a detected HurtBox2D. Default: <code>10.0</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>There are no public custom methods or signals. On overlap, the internal handler ignores non-HurtBox2D areas and areas without <code>take_damage</code>; otherwise it calls the hurtbox’s damage method.</p></div>
+    <p class="values-explanation">There are no public custom methods or signals. On overlap, the internal handler ignores non-HurtBox2D areas and areas without <code>take_damage</code>; otherwise it calls the hurtbox’s damage method.</p>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

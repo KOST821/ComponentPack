@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">HurtBox3D <img src="../../ComponentPack/HitAndHurtBox/3D/HurtBox/shield.svg" alt="HurtBox3D Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Area3D</p>
-    <p class="inherit">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_area3d.html">Area3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject3d.html">CollisionObject3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node3d.html">Node3D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A 3D receiver area that accepts damage from HitBox3D, forwards it to a configured health method, and emits a damage notification.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-health_counter"><code>health_counter</code> : <code>Node</code></h3><p class="values-explanation">Object receiving the deferred damage method call. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-method"><code>method</code> : <code>String</code></h3><p class="values-explanation">Method called on health_counter; empty values fall back to take_damage. Default: <code>&quot;take_damage&quot;</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area3D)</h3><p>Schedules <code>health_counter.call_deferred(method, damage)</code> if a receiver exists, warns if it does not, and emits <code>damage_taken(damage, area)</code>.</p><p>Signal: <code>damage_taken(damage: float, area: Area3D)</code>.</p></div>
+    <div><h3 class="detail-description-title" id="method-take-damage">void take_damage(damage: float, area: Area3D)</h3><p class="values-explanation">Schedules <code>health_counter.call_deferred(method, damage)</code> if a receiver exists, warns if it does not, and emits <code>damage_taken(damage, area)</code>.</p><p class="values-explanation">Signal: <code>damage_taken(damage: float, area: Area3D)</code>.</p></div>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

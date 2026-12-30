@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">InteractiveUI <img src="../../ComponentPack/InteractiveUI/rotary_dial.svg" alt="Interactive UI Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> Node</p>
-    <p class="inherit">Adds a hover response to a Control by tweening it to a larger scale and a small random tilt, then restoring its original transform when the pointer leaves.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">Adds a hover response to a Control by tweening it to a larger scale and a small random tilt, then restoring its original transform when the pointer leaves.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">Adds a hover response to a Control by tweening it to a larger scale and a small random tilt, then restoring its original transform when the pointer leaves.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Control</code></h3><p class="values-explanation">Control whose hover events and transform are used; defaults to parent. Default: <code>null</code>.</p>    <h3 class="detail-description-title" id="property-ease_type"><code>ease_type</code> : <code>Tween.EaseType</code></h3><p class="values-explanation">Tween easing applied to enter and exit animations. Default: <code>Tween.EASE_IN</code>.</p><h3 class="detail-description-title" id="property-trans_type"><code>trans_type</code> : <code>Tween.TransitionType</code></h3><p class="values-explanation">Tween transition curve. Default: <code>Tween.TRANS_LINEAR</code>.</p><h3 class="detail-description-title" id="property-max_scale"><code>max_scale</code> : <code>Vector2</code></h3><p class="values-explanation">Scale used while hovered. Default: <code>(1.3, 1.3)</code>.</p><h3 class="detail-description-title" id="property-min_rotation"><code>min_rotation</code> : <code>float</code></h3><p class="values-explanation">Lower bound for the random hover tilt magnitude. Default: <code>17.0°</code>.</p><h3 class="detail-description-title" id="property-max_rotation"><code>max_rotation</code> : <code>float</code></h3><p class="values-explanation">Upper bound for the random hover tilt magnitude. Default: <code>21.0°</code>.</p><h3 class="detail-description-title" id="property-time"><code>time</code> : <code>float</code></h3><p class="values-explanation">Duration in seconds for each hover tween. Default: <code>0.29 s</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p>No public custom methods or signals are exposed. On ready, the component stores the Control’s starting rotation and scale, centers its pivot ratio, and connects mouse signals. Entering starts parallel scale/rotation tweens; exiting tweens back to the captured transform. An in-progress tween is killed before a replacement begins.</p></div>
+    <p class="values-explanation">No public custom methods or signals are exposed. On ready, the component stores the Control’s starting rotation and scale, centers its pivot ratio, and connects mouse signals. Entering starts parallel scale/rotation tweens; exiting tweens back to the captured transform. An in-progress tween is killed before a replacement begins.</p>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">

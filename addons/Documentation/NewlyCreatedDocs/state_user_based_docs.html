@@ -10,8 +10,8 @@
 <body>
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">State (User-Based) <img src="../../ComponentPack/FiniteStateMachine/UserBased/bot.svg" alt="User-Based State Icon" width="32" height="32" /></h1>
-    <p class="inherit"><strong>Inherits:</strong> RefCounted</p>
-    <p class="inherit">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
+    <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_refcounted.html">RefCounted</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
+    <p class="fast-desc">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
 
     <h2 class="component-title" id="description">Description</h2>
     <p class="description">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
@@ -29,7 +29,7 @@
     <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry. Default: <code>null</code>.</p>
 
     <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div class="values-explanation"><p><code>StateUB</code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</p></div>
+    <p class="values-explanation"><code>StateUB</code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</p>
 
     <h2 class="component-title" id="usage-example">Usage Example</h2>
     <div class="code-block">
