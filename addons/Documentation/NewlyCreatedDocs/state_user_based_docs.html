@@ -14,24 +14,23 @@
     <p class="fast-desc">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
 
     <h2 class="component-title" id="description">Description</h2>
-    <p class="description">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
 
-    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
-    <p class="values-explanation">Create a GDScript class extending <code>StateUB</code>. Implement the hooks required by that state, then pass the class (not an instance) into <code>FiniteStateMachineUB.change_state()</code>. The FSM assigns its actor to the state before invoking its state-entry hook.</p>
+    <p class="description">Create a GDScript class extending <code>StateUB</code>. Implement the hooks required by that state, then pass the class (not an instance) into <code>FiniteStateMachineUB.change_state()</code>. The FSM assigns its actor to the state before invoking its state-entry hook.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Actor controlled by the state; assigned by the FSM before entry.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><span style="color: var(--accent);">Node</span></td><td><code>null</code></td><td>Actor controlled by the state; assigned by the FSM before entry.</td></tr></tbody>
     </table>
 
+    <hr />
+
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry. Default: <code>null</code>.</p>
+    <h3 class="detail-description-title" id="property-user"><span style="color: var(--type-color);">Node</span>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry.</p>
 
-    <h2 class="component-title" id="api">Methods and Signals</h2>
-    <p class="values-explanation"><code>StateUB</code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</p>
+    <div class="note"><code>StateUB</code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</div>
 
-    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
       <pre><code class="language-gdscript">extends StateUB
@@ -41,7 +40,6 @@ func unhandled_input(event: InputEvent) -&gt; void:
         print(&quot;Input received by the active state&quot;)</code></pre>
     </div>
 
-    <h2 class="component-title" id="important-notes">Important Notes</h2>
     <div class="note">StateUB derives from RefCounted, not Node. It is not a scene-tree child and does not receive Node lifecycle callbacks. Keep a reference to the FSM in the actor or inject one into your state if it needs to request a transition.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>

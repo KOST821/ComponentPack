@@ -14,24 +14,24 @@
     <p class="fast-desc">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
 
     <h2 class="component-title" id="description">Description</h2>
-    <p class="description">A state machine that creates a RefCounted StateUB instance from a GDScript class on each transition and forwards frame, physics, and unhandled-input callbacks.</p>
 
-    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
-    <p class="values-explanation">Add <code>FiniteStateMachineUB</code> as a child of the actor and assign the actor to <code>user</code> (or use the parent fallback). Make each state a GDScript class extending <code>StateUB</code>, then call <code>change_state(StateClass)</code> to instantiate and enter it.</p>
+    <p class="description">Add <code>FiniteStateMachineUB</code> as a child of the actor and assign the actor to <code>user</code> (or use the parent fallback). Make each state a GDScript class extending <code>StateUB</code>, then call <code>change_state(StateClass)</code> to instantiate and enter it.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-user">user</a></td><td><code>Node</code></td><td><code>null</code></td><td>Actor or object supplied to each state; defaults to parent.</td></tr><tr><td><a href="#property-current_state">current_state</a></td><td><code>StateUB</code></td><td><code>null</code></td><td>Current RefCounted state instance; managed by the FSM.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><span style="color: var(--accent);">Node</span></td><td><code>null</code></td><td>Actor or object supplied to each state; defaults to parent.</td></tr><tr><td><a href="#property-current_state">current_state</a></td><td><span style="color: var(--accent);">StateUB</span></td><td><code>null</code></td><td>Current RefCounted state instance; managed by the FSM.</td></tr></tbody>
     </table>
 
+    <hr />
+
+    <h2 class="component-title" id="signals">Signals</h2>
+    <h3 class="detail-description-title" id="signal-state-changed">state_changed<span style="color: var(--text-muted);">()</span></h3><p class="values-explanation">Emitted after a new state instance is assigned and entered. It is not emitted when <code>change_state()</code> is called with the already-active state class.</p>
+
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-user"><code>user</code> : <code>Node</code></h3><p class="values-explanation">Actor or object supplied to each state; defaults to parent. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-current_state"><code>current_state</code> : <code>StateUB</code></h3><p class="values-explanation">Current RefCounted state instance; managed by the FSM. Default: <code>null</code>.</p>
+    <h3 class="detail-description-title" id="property-user"><span style="color: var(--type-color);">Node</span>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor or object supplied to each state; defaults to parent.</p><h3 class="detail-description-title" id="property-current_state"><span style="color: var(--type-color);">StateUB</span>&nbsp;current_state&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Current RefCounted state instance; managed by the FSM.</p>
 
-    <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div><h3 class="detail-description-title" id="method-change-state">StateUB change_state(new_state_class: GDScript)</h3><p class="values-explanation">Returns the active state instance. If the requested script is already active, it returns the existing instance without exiting or re-entering it. Otherwise it exits the current state, instantiates the supplied script, verifies it extends <code>StateUB</code>, assigns <code>user</code>, enters it, emits <code>state_changed</code>, and returns it. An invalid state script reports an error and returns <code>null</code>.</p><p class="values-explanation">The active state receives frame-update, physics-update, and <code>unhandled_input(event)</code> callbacks from the FSM.</p><h3 class="detail-description-title" id="signal-state-changed">Signal: state_changed()</h3><p class="values-explanation">Emitted after a new state instance is assigned and entered. It is not emitted when <code>change_state()</code> is called with the already-active state class.</p></div>
-
-    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <h2 class="component-title" id="methods">Methods</h2><h3 class="detail-description-title" id="method-change-state"><span style="color: var(--type-color);">StateUB</span>&nbsp;change_state<span style="color: var(--text-muted);">(new_state_class: GDScript)</span></h3><p class="values-explanation">Returns the active state instance. If the requested script is already active, it returns the existing instance without exiting or re-entering it. Otherwise it exits the current state, instantiates the supplied script, verifies it extends <code>StateUB</code>, assigns <code>user</code>, enters it, emits <code>state_changed</code>, and returns it. An invalid state script reports an error and returns <code>null</code>.</p><p class="values-explanation">The active state receives frame-update, physics-update, and <code>unhandled_input(event)</code> callbacks from the FSM.</p><h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
       <pre><code class="language-gdscript"># IdleState.gd is a GDScript class extending StateUB.
@@ -41,7 +41,6 @@ func begin_play() -&gt; void:
     state_machine.change_state(preload(&quot;res://states/idle_state.gd&quot;))</code></pre>
     </div>
 
-    <h2 class="component-title" id="important-notes">Important Notes</h2>
     <div class="note">The state argument is a GDScript class resource, not a state instance. Each transition constructs a fresh instance; switching to the same script preserves the current instance. State classes inherit RefCounted, so they are not scene-tree nodes and must not rely on Node lifecycle callbacks.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>

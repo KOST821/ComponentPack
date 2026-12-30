@@ -14,24 +14,21 @@
     <p class="fast-desc">Instantiates a configured PackedScene either as a child of a chosen parent or at the current scene root, with optional transform matching.</p>
 
     <h2 class="component-title" id="description">Description</h2>
-    <p class="description">Instantiates a configured PackedScene either as a child of a chosen parent or at the current scene root, with optional transform matching.</p>
 
-    <h2 class="component-title" id="setup-and-lifecycle">Setup and Lifecycle</h2>
-    <p class="values-explanation">Add <code>SceneSpawner</code> to the scene and assign a <code>PackedScene</code>. Call <code>instantiate()</code> when you need an unattached instance to configure before adding it, or <code>spawn(parent)</code> to instantiate and add it. By default spawn uses the component’s parent.</p>
+    <p class="description">Add <code>SceneSpawner</code> to the scene and assign a <code>PackedScene</code>. Call <code>instantiate()</code> when you need an unattached instance to configure before adding it, or <code>spawn(parent)</code> to instantiate and add it. By default spawn uses the component’s parent.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-scene">scene</a></td><td><code>PackedScene</code></td><td><code>null</code></td><td>Scene resource instantiated by the methods.</td></tr><tr><td><a href="#property-spawn_top_level">spawn_top_level</a></td><td><code>bool</code></td><td><code>false</code></td><td>When spawning, adds the instance to the current scene rather than the supplied parent.</td></tr><tr><td><a href="#property-match_transform_top_level">match_transform_top_level</a></td><td><code>bool</code></td><td><code>false</code></td><td>When top-level spawning, copies the source parent’s global transform/position/rotation where supported.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-scene">scene</a></td><td><span style="color: var(--accent);">PackedScene</span></td><td><code>null</code></td><td>Scene resource instantiated by the methods.</td></tr><tr><td><a href="#property-spawn_top_level">spawn_top_level</a></td><td><span style="color: var(--accent);">bool</span></td><td>false</td><td>When spawning, adds the instance to the current scene rather than the supplied parent.</td></tr><tr><td><a href="#property-match_transform_top_level">match_transform_top_level</a></td><td><span style="color: var(--accent);">bool</span></td><td>false</td><td>When top-level spawning, copies the source parent’s global transform/position/rotation where supported.</td></tr></tbody>
     </table>
 
+    <hr />
+
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-scene"><code>scene</code> : <code>PackedScene</code></h3><p class="values-explanation">Scene resource instantiated by the methods. Default: <code>null</code>.</p><h3 class="detail-description-title" id="property-spawn_top_level"><code>spawn_top_level</code> : <code>bool</code></h3><p class="values-explanation">When spawning, adds the instance to the current scene rather than the supplied parent. Default: <code>false</code>.</p><h3 class="detail-description-title" id="property-match_transform_top_level"><code>match_transform_top_level</code> : <code>bool</code></h3><p class="values-explanation">When top-level spawning, copies the source parent’s global transform/position/rotation where supported. Default: <code>false</code>.</p>
+    <h3 class="detail-description-title" id="property-scene"><span style="color: var(--type-color);">PackedScene</span>&nbsp;scene&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Scene resource instantiated by the methods.</p><h3 class="detail-description-title" id="property-spawn_top_level"><span style="color: var(--type-color);">bool</span>&nbsp;spawn_top_level&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">false</span></h3><p class="values-explanation">When spawning, adds the instance to the current scene rather than the supplied parent.</p><h3 class="detail-description-title" id="property-match_transform_top_level"><span style="color: var(--type-color);">bool</span>&nbsp;match_transform_top_level&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">false</span></h3><p class="values-explanation">When top-level spawning, copies the source parent’s global transform/position/rotation where supported.</p>
 
-    <h2 class="component-title" id="api">Methods and Signals</h2>
-    <div><h3 class="detail-description-title" id="method-instantiate">Node instantiate()</h3><p class="values-explanation">Returns a fresh, unattached instance of <code>scene</code>; returns <code>null</code> if no scene is assigned. Use this to configure the instance before adding it.</p><h3 class="detail-description-title" id="method-spawn">Node spawn(parent: Node = component parent)</h3><p class="values-explanation">Instantiates the configured scene and adds it to the supplied parent, or to the SceneSpawner’s parent when omitted. With <code>spawn_top_level</code>, the destination is the current scene; when transform matching is also enabled, a Node3D copies its source’s global transform, while other nodes copy global position/rotation when both expose them.</p></div>
-
-    <h2 class="component-title" id="usage-example">Usage Example</h2>
+    <h2 class="component-title" id="methods">Methods</h2><h3 class="detail-description-title" id="method-instantiate"><span style="color: var(--type-color);">Node</span>&nbsp;instantiate<span style="color: var(--text-muted);">()</span></h3><p class="values-explanation">Returns a fresh, unattached instance of <code>scene</code>; returns <code>null</code> if no scene is assigned. Use this to configure the instance before adding it.</p><h3 class="detail-description-title" id="method-spawn"><span style="color: var(--type-color);">Node</span>&nbsp;spawn<span style="color: var(--text-muted);">(parent: Node = component parent)</span></h3><p class="values-explanation">Instantiates the configured scene and adds it to the supplied parent, or to the SceneSpawner’s parent when omitted. With <code>spawn_top_level</code>, the destination is the current scene; when transform matching is also enabled, a Node3D copies its source’s global transform, while other nodes copy global position/rotation when both expose them.</p><h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
       <button type="button" class="copy-btn" aria-label="Copy code">Copy</button>
       <pre><code class="language-gdscript">@onready var spawner: SceneSpawner = $ProjectileSpawner
@@ -40,7 +37,6 @@ func fire() -&gt; void:
     var projectile: Node = spawner.spawn()</code></pre>
     </div>
 
-    <h2 class="component-title" id="important-notes">Important Notes</h2>
     <div class="note">Assign a valid PackedScene before calling spawn; unlike instantiate(), spawn has no null guard after instantiation. Non-Node3D instances are added with call_deferred; Node3D instances are added immediately. Top-level transform matching is applied only when spawn_top_level is true.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
