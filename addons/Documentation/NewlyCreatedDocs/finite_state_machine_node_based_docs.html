@@ -11,22 +11,22 @@
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">Finite State Machine (Node-Based) <img src="../../ComponentPack/FiniteStateMachine/Classic/cog.svg" alt="Node-Based State Machine Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
-    <p class="fast-desc">A node-tree finite state machine that owns StateNB child nodes and forwards frame, physics, and unhandled-input processing to its active state.</p>
+    <p class="fast-desc">A node-tree finite state machine that owns <a href="state_node_based_docs.html">StateNB</a> child nodes and forwards frame, physics, and unhandled-input processing to its active state.</p>
 
     <h2 class="component-title" id="description">Description</h2>
 
-    <p class="description">Add a <code>FiniteStateMachineNB</code> beneath the actor, add one <code>StateNB</code>-derived node per state, assign <code>initial_state</code>, and optionally assign <code>user</code>. The FSM defaults the user to its parent, assigns that same user to its direct state children, connects each child’s <code>switch_state</code> signal, and enters the initial state at ready time.</p>
+    <p class="description">Add a <code><a href="finite_state_machine_node_based_docs.html">FiniteStateMachineNB</a></code> beneath the actor, add one <code><a href="state_node_based_docs.html">StateNB</a></code>-derived node per state, assign <code><a href="#property-initial_state">initial_state</a></code>, and optionally assign <code><a href="#property-user">user</a></code>. The FSM defaults the user to its parent, assigns that same user to its direct state children, connects each child’s <code>switch_state</code> signal, and enters the initial state at ready time.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-user">user</a></td><td><span style="color: var(--accent);">Node</span></td><td><code>null</code></td><td>Actor or object controlled by the active state; defaults to parent.</td></tr><tr><td><a href="#property-initial_state">initial_state</a></td><td><span style="color: var(--accent);">StateNB</span></td><td><code>null</code></td><td>State child activated when the FSM becomes ready.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a></td><td><code>null</code></td><td>Actor or object controlled by the active state; defaults to parent.</td></tr><tr><td><a href="#property-initial_state">initial_state</a></td><td><a href="state_node_based_docs.html">StateNB</a></td><td><code>null</code></td><td>State child activated when the FSM becomes ready.</td></tr></tbody>
     </table>
 
     <hr />
 
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-user"><span style="color: var(--type-color);">Node</span>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor or object controlled by the active state; defaults to parent.</p><h3 class="detail-description-title" id="property-initial_state"><span style="color: var(--type-color);">StateNB</span>&nbsp;initial_state&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">State child activated when the FSM becomes ready.</p>
+    <h3 class="detail-description-title" id="property-user"><a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor or object controlled by the active state; defaults to parent.</p><h3 class="detail-description-title" id="property-initial_state"><a class="in-method-link" href="state_node_based_docs.html">StateNB</a>&nbsp;initial_state&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">State child activated when the FSM becomes ready.</p>
 
     <div class="note">The FSM has no custom user-callable methods or signals of its own. It forwards frame, physics, and unhandled-input processing to its active state. A child requests a transition by emitting its <code>switch_state(next_state)</code> signal; the FSM exits the old state, activates the new one, and ignores requests to activate the already-active state.</div><h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
@@ -38,7 +38,7 @@ func unhandle_input(event: InputEvent) -&gt; void:
         switch_state.emit(states_that_can_change[&amp;&quot;playing&quot;])</code></pre>
     </div>
 
-    <div class="note">Only direct children of the FSM receive the user assignment and signal connection. The base StateNB’s states_that_can_change dictionary is for your state logic to use; the FSM does not automatically resolve dictionary keys or trigger transitions from it. Implement the virtual hook methods in derived state scripts.</div>
+    <div class="note">Only direct children of the FSM receive the user assignment and signal connection. The base <a href="state_node_based_docs.html">StateNB</a>’s states_that_can_change dictionary is for your state logic to use; the FSM does not automatically resolve dictionary keys or trigger transitions from it. Implement the virtual hook methods in derived state scripts.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>

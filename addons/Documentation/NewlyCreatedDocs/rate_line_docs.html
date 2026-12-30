@@ -15,20 +15,20 @@
 
     <h2 class="component-title" id="description">Description</h2>
 
-    <p class="description">Create a RateLine resource and assign it to one named entry in <code>DropManager.editor_drop_table</code>. Add each item as a dictionary key; set the value to <code>Vector3(weight, minimum_amount, maximum_amount)</code>. Weights in the pool should total 100.</p>
+    <p class="description">Create a <a href="#component-title">RateLine</a> resource and assign it to one named entry in <code><a href="drop_manager_docs.html">DropManager</a>.editor_drop_table</code>. Add each item as a dictionary key; set the value to <code><a href="https://docs.godotengine.org/en/stable/classes/class_vector3.html">Vector3</a>(weight, minimum_amount, maximum_amount)</code>. Weights in the pool should total 100.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-global_drop_chance">global_drop_chance</a></td><td><span style="color: var(--accent);">float</span></td><td>100.0</td><td>Chance from 0 to 100 that the pool passes its overall drop check.</td></tr><tr><td><a href="#property-drops">drops</a></td><td><span style="color: var(--accent);">Dictionary[Variant, Vector3]</span></td><td><code>{}</code></td><td>Maps each item key to (weight, minimum quantity, maximum quantity).</td></tr></tbody>
+      <tbody><tr><td><a href="#property-global_drop_chance">global_drop_chance</a></td><td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a></td><td>100.0</td><td>Chance from 0 to 100 that the pool passes its overall drop check.</td></tr><tr><td><a href="#property-drops">drops</a></td><td><a href="https://docs.godotengine.org/en/stable/classes/class_dictionary.html">Dictionary</a>[<a href="https://docs.godotengine.org/en/stable/classes/class_variant.html">Variant</a>, <a href="https://docs.godotengine.org/en/stable/classes/class_vector3.html">Vector3</a>]</td><td><code>{}</code></td><td>Maps each item key to (weight, minimum quantity, maximum quantity).</td></tr></tbody>
     </table>
 
     <hr />
 
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-global_drop_chance"><span style="color: var(--type-color);">float</span>&nbsp;global_drop_chance&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">100.0</span></h3><p class="values-explanation">Chance from 0 to 100 that the pool passes its overall drop check.</p><h3 class="detail-description-title" id="property-drops"><span style="color: var(--type-color);">Dictionary[Variant, Vector3]</span>&nbsp;drops&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">{}</span></h3><p class="values-explanation">Maps each item key to (weight, minimum quantity, maximum quantity).</p>
+    <h3 class="detail-description-title" id="property-global_drop_chance"><a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>&nbsp;global_drop_chance&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">100.0</span></h3><p class="values-explanation">Chance from 0 to 100 that the pool passes its overall drop check.</p><h3 class="detail-description-title" id="property-drops"><a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_dictionary.html">Dictionary</a>[<a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_variant.html">Variant</a>, <a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_vector3.html">Vector3</a>]&nbsp;drops&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">{}</span></h3><p class="values-explanation">Maps each item key to (weight, minimum quantity, maximum quantity).</p>
 
-    <div class="note">RateLine exposes no custom methods. Changing either exported property emits the inherited Resource <code>changed</code> signal, allowing the DropManager to refresh its editor configuration warnings.</div>
+    <div class="note"><a href="#component-title">RateLine</a> exposes no custom methods. Changing either exported property emits the inherited <a href="https://docs.godotengine.org/en/stable/classes/class_resource.html">Resource</a> <code>changed</code> signal, allowing the <a href="drop_manager_docs.html">DropManager</a> to refresh its editor configuration warnings.</div>
 
     <h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
@@ -43,7 +43,7 @@ forest_chest.drops = {
 }</code></pre>
     </div>
 
-    <div class="note">The Vector3 components have distinct meanings: X is the weighted-choice percentage, Y is the minimum quantity, and Z is the maximum quantity. Weight validation is surfaced by DropManager as an editor warning; RateLine itself does not normalize weights.</div>
+    <div class="note">The <a href="https://docs.godotengine.org/en/stable/classes/class_vector3.html">Vector3</a> components have distinct meanings: X is the weighted-choice percentage, Y is the minimum quantity, and Z is the maximum quantity. Weight validation is surfaced by <a href="drop_manager_docs.html">DropManager</a> as an editor warning; <a href="#component-title">RateLine</a> itself does not normalize weights.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>

@@ -11,24 +11,24 @@
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">HitBox2D <img src="../../ComponentPack/HitAndHurtBox/2D/HitBox/swords.svg" alt="HitBox2D Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_collisionobject2d.html">CollisionObject2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node2d.html">Node2D</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html">CanvasItem</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
-    <p class="fast-desc">A 2D attack area that detects overlapping HurtBox2D areas and forwards its configured damage value.</p>
+    <p class="fast-desc">A 2D attack area that detects overlapping <a href="hurt_box_2d_docs.html">HurtBox2D</a> areas and forwards its configured damage value.</p>
 
     <h2 class="component-title" id="description">Description</h2>
 
-    <p class="description">Add <code>HitBox2D</code> to an attack/hazard scene and give the Area2D a CollisionShape2D. Configure collision layers/masks so it can detect HurtBox2D nodes. Set <code>damage</code>; on ready it becomes non-monitorable and listens for area-entered events.</p>
+    <p class="description">Add <code><a href="#component-title">HitBox2D</a></code> to an attack/hazard scene and give the <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> a CollisionShape2D. Configure collision layers/masks so it can detect <a href="hurt_box_2d_docs.html">HurtBox2D</a> nodes. Set <code><a href="#property-damage">damage</a></code>; on ready it becomes non-monitorable and listens for area-entered events.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-damage">damage</a></td><td><span style="color: var(--accent);">float</span></td><td>10.0</td><td>Damage value passed to a detected HurtBox2D.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-damage">damage</a></td><td><a href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a></td><td>10.0</td><td>Damage value passed to a detected <a href="hurt_box_2d_docs.html">HurtBox2D</a>.</td></tr></tbody>
     </table>
 
     <hr />
 
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-damage"><span style="color: var(--type-color);">float</span>&nbsp;damage&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">10.0</span></h3><p class="values-explanation">Damage value passed to a detected HurtBox2D.</p>
+    <h3 class="detail-description-title" id="property-damage"><a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_float.html">float</a>&nbsp;damage&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">10.0</span></h3><p class="values-explanation">Damage value passed to a detected <a href="hurt_box_2d_docs.html">HurtBox2D</a>.</p>
 
-    <div class="note">There are no public custom methods or signals. On overlap, the internal handler ignores non-HurtBox2D areas and areas without <code>take_damage</code>; otherwise it calls the hurtbox’s damage method.</div>
+    <div class="note">There are no public custom methods or signals. On overlap, the internal handler ignores non-<a href="hurt_box_2d_docs.html">HurtBox2D</a> areas and areas without <code>take_damage</code>; otherwise it calls the hurtbox’s damage method.</div>
 
     <h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
@@ -41,7 +41,7 @@ func enable_attack() -&gt; void:
     hit_box.damage = 15.0</code></pre>
     </div>
 
-    <div class="note">Godot Area2D overlap detection still depends on collision layers/masks and monitoring settings. The current handler passes the contacted HurtBox2D as the second take_damage argument, so its damage_taken signal’s area argument is the hurtbox itself rather than the attacking hitbox.</div>
+    <div class="note">Godot <a href="https://docs.godotengine.org/en/stable/classes/class_area2d.html">Area2D</a> overlap detection still depends on collision layers/masks and monitoring settings. The current handler passes the contacted <a href="hurt_box_2d_docs.html">HurtBox2D</a> as the second take_damage argument, so its damage_taken signal’s area argument is the hurtbox itself rather than the attacking hitbox.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>

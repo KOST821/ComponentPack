@@ -11,24 +11,24 @@
   <main id="docs-root" class="content">
     <h1 class="component-title" id="component-title">State (User-Based) <img src="../../ComponentPack/FiniteStateMachine/UserBased/bot.svg" alt="User-Based State Icon" width="32" height="32" /></h1>
     <p class="inherit"><strong>Inherits:</strong> <a href="https://docs.godotengine.org/en/stable/classes/class_refcounted.html">RefCounted</a> &lt; <a href="https://docs.godotengine.org/en/stable/classes/class_object.html">Object</a></p>
-    <p class="fast-desc">A lightweight RefCounted base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
+    <p class="fast-desc">A lightweight <a href="https://docs.godotengine.org/en/stable/classes/class_refcounted.html">RefCounted</a> base class for user-based FSM states, with lifecycle, frame, physics, and input hooks.</p>
 
     <h2 class="component-title" id="description">Description</h2>
 
-    <p class="description">Create a GDScript class extending <code>StateUB</code>. Implement the hooks required by that state, then pass the class (not an instance) into <code>FiniteStateMachineUB.change_state()</code>. The FSM assigns its actor to the state before invoking its state-entry hook.</p>
+    <p class="description">Create a <a href="https://docs.godotengine.org/en/stable/classes/class_gdscript.html">GDScript</a> class extending <code><a href="#component-title">StateUB</a></code>. Implement the hooks required by that state, then pass the class (not an instance) into <code><a href="finite_state_machine_user_based_docs.html">FiniteStateMachineUB</a>.change_state()</code>. The FSM assigns its actor to the state before invoking its state-entry hook.</p>
 
     <h2 class="component-title" id="properties">Properties</h2>
     <table class="properties-table">
       <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-      <tbody><tr><td><a href="#property-user">user</a></td><td><span style="color: var(--accent);">Node</span></td><td><code>null</code></td><td>Actor controlled by the state; assigned by the FSM before entry.</td></tr></tbody>
+      <tbody><tr><td><a href="#property-user">user</a></td><td><a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a></td><td><code>null</code></td><td>Actor controlled by the state; assigned by the FSM before entry.</td></tr></tbody>
     </table>
 
     <hr />
 
     <h2 class="component-title" id="property-descriptions">Property Descriptions</h2>
-    <h3 class="detail-description-title" id="property-user"><span style="color: var(--type-color);">Node</span>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry.</p>
+    <h3 class="detail-description-title" id="property-user"><a class="in-method-link" href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a>&nbsp;user&nbsp;&nbsp;=&nbsp;<span style="color: var(--default-value-color);">null</span></h3><p class="values-explanation">Actor controlled by the state; assigned by the FSM before entry.</p>
 
-    <div class="note"><code>StateUB</code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</div>
+    <div class="note"><code><a href="#component-title">StateUB</a></code> defines no-op state-entry, state-exit, frame-update, and physics-update hooks for derived states to override. It also exposes <code>unhandled_input(event: InputEvent)</code>, which the FSM calls when it receives an unhandled input event. The base state has no signals or transition method; request a transition through the FSM instance.</div>
 
     <h2 class="component-title" id="basic-use">Basic Use</h2>
     <div class="code-block">
@@ -40,7 +40,7 @@ func unhandled_input(event: InputEvent) -&gt; void:
         print(&quot;Input received by the active state&quot;)</code></pre>
     </div>
 
-    <div class="note">StateUB derives from RefCounted, not Node. It is not a scene-tree child and does not receive Node lifecycle callbacks. Keep a reference to the FSM in the actor or inject one into your state if it needs to request a transition.</div>
+    <div class="note"><a href="#component-title">StateUB</a> derives from <a href="https://docs.godotengine.org/en/stable/classes/class_refcounted.html">RefCounted</a>, not <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a>. It is not a scene-tree child and does not receive <a href="https://docs.godotengine.org/en/stable/classes/class_node.html">Node</a> lifecycle callbacks. Keep a reference to the FSM in the actor or inject one into your state if it needs to request a transition.</div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-gdscript.min.js"></script>
